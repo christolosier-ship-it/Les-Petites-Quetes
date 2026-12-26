@@ -14,6 +14,7 @@ interface OnboardingFlowProps {
 }
 
 export function OnboardingFlow({ app, onComplete }: OnboardingFlowProps) {
+  const [automatic, setAutomatic] = useState(true);
   const [step, setStep] = useState(0);
   const [privateUseConfirmed, setPrivateUseConfirmed] = useState(false);
   const [displayName, setDisplayName] = useState('');
@@ -54,6 +55,7 @@ export function OnboardingFlow({ app, onComplete }: OnboardingFlowProps) {
         pin,
         child: { displayName, ageBand, readingLevel, avatarId },
         defaultValidationMode: validationMode,
+        automatic,
         suggestedTemplateIds: questIds,
       });
       onComplete();
@@ -98,7 +100,10 @@ export function OnboardingFlow({ app, onComplete }: OnboardingFlowProps) {
             <h2>Préparer les premières quêtes</h2>
             <Field label="Code parent à quatre chiffres"><input inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={pin} onChange={(event) => setPin(event.target.value.replace(/\D/g, '').slice(0, 4))} /></Field>
             <Field label="Validation par défaut"><select value={validationMode} onChange={(event) => setValidationMode(event.target.value as ValidationMode)}><option value="parent">Par un adulte</option><option value="together">Ensemble</option><option value="child">Immédiate par l’enfant</option></select></Field>
-            <fieldset className="quest-choice-grid"><legend>Choisis une à trois quêtes</legend>{suggestedTemplates.map((template) => <label key={template.id}><input type="checkbox" checked={questIds.includes(template.id)} onChange={() => toggleQuest(template.id)} /><span>{template.title}</span><small>{template.instruction}</small></label>)}</fieldset>
+            <label className="toggle-row"><span>Compléter automatiquement le carnet chaque jour · 5 quêtes au total</span>
+              <input type="checkbox" checked={automatic} onChange={event => setAutomatic(event.target.checked)} /></label>
+            <details><summary>Modifier les premières quêtes ({questIds.length})</summary>
+            <fieldset className="quest-choice-grid"><legend>Choisis une à trois quêtes</legend>{suggestedTemplates.map((template) => <label key={template.id}><input type="checkbox" checked={questIds.includes(template.id)} onChange={() => toggleQuest(template.id)} /><span>{template.title}</span><small>{template.instruction}</small></label>)}</fieldset></details>
             {message && <p className="form-message" role="alert">{message}</p>}
             <div className="button-row"><Button variant="quiet" onClick={() => setStep(1)}>Retour</Button><Button type="submit" disabled={pin.length !== 4 || questIds.length === 0}>Ouvrir les univers</Button></div>
           </form>

@@ -1,3 +1,4 @@
+import { isSuggestion } from '../../application/model/DayPlan';
 import { useState } from 'react';
 import type { FamilyAppController } from '../../app/controller/FamilyAppController';
 import { Button } from '../../components/primitives/Button';
@@ -16,7 +17,7 @@ interface RoutineManagerProps {
 
 export function RoutineManager({ app }: RoutineManagerProps) {
   const [editing, setEditing] = useState<QuestSchedule>();
-  const schedules = app.state.schedules.filter((schedule) => schedule.deletedAt === undefined);
+  const schedules = app.state.schedules.filter((schedule) => schedule.deletedAt === undefined && !isSuggestion(schedule.id));
 
   if (editing !== undefined) {
     const template = findQuestTemplate(editing.questTemplateId, app.state.customQuestTemplates);

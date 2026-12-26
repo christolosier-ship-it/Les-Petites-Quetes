@@ -148,3 +148,39 @@ body {
 .house-magic { left:12%; top:54%; }
 .story-note { position:absolute; z-index:3; top:42%; left:10%; width:80%; background:#fff2cf; padding:1rem; color:#204633; border:2px solid #d59d48; border-radius:1rem; cursor:pointer; font-weight:800; }
 .living .scene-tools button:disabled { opacity:1; }
+
+/* Le même papier pour la préparation, la lecture et la validation. */
+.app-main :is(.onboarding-card,.lock-card,.quest-detail,.editor-card,.workspace[data-page=parent]) {
+  background: linear-gradient(100deg,#fff8e6,#faedce);
+  border: .35rem solid #385837;
+  box-shadow: 0 5px #bf9b68,0 10px 24px #48361524;
+  border-radius: 1.6rem;
+  padding: clamp(.65rem,2vw,1.7rem);
+  min-width: 0;
+}
+.workspace[data-page=parent] .workspace-header h2,.onboarding h2,.quest-detail h3 { font-family:Georgia,serif; color:#204633; }
+.workspace[data-page=parent] .tab-bar,.child-world-space .tab-bar { background:#eee0bd; border:none; box-shadow:none; }
+.tab-bar .tab-bar__item { color:#28422c; font-size:.91rem; }
+.tab-bar .tab-bar__item--active { color:white; background:#ab4316; box-shadow:0 3px #803610; }
+.app-main .button { border-radius:1.6rem; font-weight:800; }
+.app-main .button--primary { background:#3e6028; box-shadow:0 3px #29441a; color:white; }
+.app-main .button--secondary { background:#ffdfa0; color:#58300d; border:1px solid #d99a43; }
+.app-main .card:not(.onboarding-card,.lock-card,.quest-detail,.editor-card) { background:#fffaf0; border-color:#e2c99a; }
+.workspace .tab-bar { position:static; }
+.day-plan select { border:1px solid #ccaf83; border-radius:1rem; padding:.7rem; background:#fffcf2; color:#173c32; max-width:100%; min-width:0; }
+.day-plan > select { font-weight:800; margin-bottom:1rem; }
+.day-plan label { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:.8rem 0; font-weight:700; }
+.day-plan input { width:1.3rem; height:1.3rem; accent-color:#42612e; }
+.day-plan .button-row { gap:.4rem; }
+.day-plan [aria-pressed] { border-radius:1rem; border:1px solid #c9ab7e; min-height:44px; padding:.55rem .75rem; background:#fffbef; color:#28422c; font-weight:bold; cursor:pointer; }
+.day-plan [aria-pressed=true] { background:#416124; color:white; }
+.app-main summary { cursor:pointer; padding:.65rem; font-weight:800; color:#2d4b28; }
+.day-plan details { background:#fff7e2; border-radius:1rem; margin-bottom:.45rem; }
+.day-plan details label { padding:.5rem; justify-content:space-between; }
+.day-plan [role=status] { margin-top:.7rem; font-weight:bold; }
+.app-main fieldset,.app-main .stack,.app-main .form-grid,.app-main .panel-grid,.app-main .workspace-content { min-width:0; }
+@media(max-width:50rem) {
+  .day-plan .spread { display:block; background:#fff4da; }
+  .workspace[data-page=parent] .tab-bar { grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-flow:row; }
+  .workspace[data-page=parent] .tab-bar__item { padding:.35rem .1rem; font-size:.75rem; overflow-wrap:anywhere; }
+}

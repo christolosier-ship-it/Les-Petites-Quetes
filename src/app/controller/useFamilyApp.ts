@@ -1,3 +1,5 @@
+import { moment, prepareDay } from '../../application/services/dayPlanner';
+import { defaultPlan } from '../../application/model/DayPlan';
 import { useCallback, useEffect, useState } from 'react';
 import { createEmptyFamilyState, type FamilyState } from '../../application/model/FamilyState';
 import type { FamilyBackupSummary } from '../../application/ports/FamilyRepository';
@@ -60,6 +62,26 @@ export function useFamilyApp(): FamilyAppController {
     }
   }, [queue]);
 
+  useEffect(() => {
+    if (!ready || !state.settings.onboardingCompleted) return;
+    let last = clock.todayLocal();
+    const refresh = () => {
+      const today = clock.todayLocal();
+      if (today === last) return;
+      last = today;
+      void apply(current => refreshScheduledOccurrences(current, today, clock.nowIso(), ids))
+        .catch(() => { last = ''; });
+    };
+    const timer = window.setInterval(refresh, 30000);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [ready, state.settings.onboardingCompleted, apply]);
+
   const completeOnboarding = useCallback(async (input: OnboardingInput) => {
     assertPin(input.pin);
     if (input.suggestedTemplateIds.length < 1 || input.suggestedTemplateIds.length > 3) throw new Error('Choisis entre une et trois premières quêtes.');
@@ -69,6 +91,12 @@ export function useFamilyApp(): FamilyAppController {
       const childId = next.settings.activeChildId;
       if (!childId) throw new Error('Le premier profil n’a pas pu être sélectionné.');
       next = { ...next, settings: { ...next.settings, parentPin: input.pin, defaultValidationMode: input.defaultValidationMode, onboardingCompleted: true } };
+      if (input.automatic) {
+        const plan = { ...defaultPlan, mode: input.defaultValidationMode === 'child' ? 'alone' as const
+          : input.defaultValidationMode === 'together' ? 'guided' as const : 'trust' as const };
+        return prepareDay({ ...next, settings: { ...next.settings, plans: { [childId]: plan } } },
+          clock.todayLocal(), clock.nowIso(), ids, undefined, input.suggestedTemplateIds);
+      }
       for (const templateId of input.suggestedTemplateIds) {
         const template = builtinQuestTemplates.find((candidate) => candidate.id === templateId);
         if (!template) throw new Error('Une quête suggérée est introuvable.');
@@ -79,10 +107,9 @@ export function useFamilyApp(): FamilyAppController {
           childIds: [childId],
           kind: 'immediate',
           startDate: clock.todayLocal(),
-          dayMoment: template.worldId === 'world.firefly-forest' ? 'evening'
-            : template.worldId === 'world.mouse-house' ? 'before-meal' : 'anytime',
+          dayMoment: moment(template.familyId),
           priority: 'required',
-          validationMode: input.defaultValidationMode,
+          validationMode: template.requiresAdultHelp ? 'together' : input.defaultValidationMode,
         }, clock.nowIso(), clock.todayLocal(), ids);
       }
       return next;
@@ -111,7 +138,7 @@ export function useFamilyApp(): FamilyAppController {
   }, [apply]);
 
   const importBackup = useCallback(async (content: string) => {
-    const imported = parseFamilyBackup(content).state;
+    const imported = refreshScheduledOccurrences(parseFamilyBackup(content).state, clock.todayLocal(), clock.nowIso(), ids);
     const now = clock.nowIso();
     await queue.enqueue(() => ({ ...imported, settings: { ...imported.settings, lastBackupAt: now } }), (current, next) => repository.replaceWithBackup(current, next, 'before-import', now));
     await refreshBackups();

@@ -86,10 +86,11 @@ try {
   await clickButton(page, 'Ouvrir les univers');
   await page.waitForSelector('.world-tile-grid');
 
+  const initial = await readState(page);
+  if (initial.occurrences.filter(q => q.status === 'available').length !== 5) throw new Error('Cinq quêtes attendues au premier lancement.');
   const tileCount = await page.$$eval('[data-world-tile]', (tiles) => tiles.length);
   if (tileCount !== 8) throw new Error(`Huit univers attendus, ${tileCount} trouvés.`);
   if (!(await page.$('[data-world-tile="world.firefly-forest"] .world-notification'))) throw new Error('Pastille forêt absente.');
-  if (await page.$('[data-world-tile="world.space-station"] .world-notification')) throw new Error('Pastille indue sur la station.');
 
   const worlds = await page.$$eval('[data-world-tile]', (tiles) => tiles.map((tile) => tile.dataset.worldTile));
   for (const id of worlds) {
@@ -116,6 +117,9 @@ try {
   await clickButton(page, 'Valider');
   await waitForText(page, 'Aucune demande en attente');
 
+  await clickButton(page, 'Programme');
+  await waitForText(page, 'Découvertes et routines');
+  await assertNoOverflow(page, 'Programme');
   await clickButton(page, 'Enfants');
   const profileForm = await page.$('.panel-grid form');
   if (!profileForm) throw new Error('Formulaire de profil introuvable.');
@@ -138,11 +142,11 @@ try {
   await clickButton(page, 'Ajouter la quête');
 
   let state = await readState(page);
-  for (let attempt = 0; attempt < 30 && !state.occurrences.some(item => item.questTemplateId === 'family.morning.dress.6-8'); attempt++) {
+  for (let attempt = 0; attempt < 30 && !state.occurrences.some(item => !item.scheduleId.startsWith('daily:') && item.questTemplateId === 'family.morning.dress.6-8'); attempt++) {
     await new Promise(resolve => setTimeout(resolve, 100));
     state = await readState(page);
   }
-  const variants = new Set(state.occurrences.filter((item) => item.questFamilyId === 'family.morning.dress').map((item) => item.questTemplateId));
+  const variants = new Set(state.occurrences.filter((item) => !item.scheduleId.startsWith('daily:') && item.questFamilyId === 'family.morning.dress').map((item) => item.questTemplateId));
   if (!variants.has('family.morning.dress.3-5') || !variants.has('family.morning.dress.6-8')) throw new Error('Variantes d’âge incomplètes.');
 
   await page.setViewport({ width: 768, height: 1024, deviceScaleFactor: 1 });

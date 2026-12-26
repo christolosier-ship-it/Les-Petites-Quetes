@@ -1,3 +1,4 @@
+import type { DayPlan } from '../../application/model/DayPlan';
 import type { FamilyState } from '../../application/model/FamilyState';
 import type { FamilyBackupSummary } from '../../application/ports/FamilyRepository';
 import type { ChildProfileChanges, ChildProfileInput } from '../../domain/child/ChildProfile';
@@ -9,6 +10,7 @@ export interface OnboardingInput {
   readonly pin: string;
   readonly child: ChildProfileInput;
   readonly defaultValidationMode: ValidationMode;
+  readonly automatic: boolean;
   readonly suggestedTemplateIds: readonly string[];
 }
 
@@ -41,6 +43,8 @@ export interface FamilyAppController {
   readonly restoreCustomQuest: (templateId: string) => Promise<void>;
   readonly startQuest: (occurrenceId: string) => Promise<void>;
   readonly finishQuest: (occurrenceId: string) => Promise<void>;
+  readonly savePlan: (childId: string, plan: DayPlan) => Promise<void>;
+  readonly approveGroup: (childId: string, requested: readonly string[]) => Promise<void>;
   readonly approveQuest: (occurrenceId: string) => Promise<void>;
   readonly requestAnotherStep: (occurrenceId: string) => Promise<void>;
   readonly requestJointReview: (occurrenceId: string) => Promise<void>;

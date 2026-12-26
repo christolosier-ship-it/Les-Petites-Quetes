@@ -1,3 +1,4 @@
+import { PlanPanel } from '../../features/planning/PlanPanel';
 import { appCopy } from '../../content/validation/appCopy';
 import { useState } from 'react';
 import type { FamilyAppController } from '../../app/controller/FamilyAppController';
@@ -11,9 +12,10 @@ import { ParentTodayPanel } from '../../features/validation/ParentTodayPanel';
 import { ParentWorldsPanel } from '../../features/world-progression/ParentWorldsPanel';
 
 interface ParentHomePageProps { readonly app: FamilyAppController; readonly onBack: () => void; }
-type ParentTab = 'today' | 'quests' | 'children' | 'world' | 'settings';
+type ParentTab = 'plan' | 'today' | 'quests' | 'children' | 'world' | 'settings';
 const tabs = [
   { id: 'today', label: 'Aujourd’hui', icon: '☀️' },
+  { id: 'plan', label: 'Programme', icon: '🌱' },
   { id: 'quests', label: 'Quêtes', icon: '🗺️' },
   { id: 'children', label: 'Enfants', icon: '🧒' },
   { id: 'world', label: 'Univers', icon: '✨' },
@@ -29,7 +31,8 @@ export function ParentHomePage({ app, onBack }: ParentHomePageProps) {
       {app.error && <p className="form-message" role="alert">{app.error}</p>}
       <TabBar tabs={tabs} active={tab} onChange={setTab} label="Navigation parent" />
       <div className="workspace-content">
-        {tab === 'today' && <ParentTodayPanel app={app} onManage={() => setTab('quests')} />}
+        {tab === 'today' && <ParentTodayPanel app={app} onPlan={() => setTab('plan')} onManage={() => setTab('quests')} />}
+        {tab === 'plan' && <PlanPanel app={app} />}
         {tab === 'quests' && <QuestLibraryPanel app={app} />}
         {tab === 'children' && <ChildProfilesPanel app={app} />}
         {tab === 'world' && <ParentWorldsPanel app={app} />}

@@ -1,3 +1,5 @@
+import { defaultPlan } from '../../application/model/DayPlan';
+import { approveDay, prepareDay } from '../../application/services/dayPlanner';
 import { createEmptyFamilyState, type FamilyState } from '../../application/model/FamilyState';
 import type { Clock } from '../../application/ports/Clock';
 import type { FamilyBackupSummary, FamilyRepository } from '../../application/ports/FamilyRepository';
@@ -94,8 +96,13 @@ export function createFamilyController(runtime: ControllerRuntime): FamilyAppCon
     backups: runtime.backups,
     builtinTemplates: builtinQuestTemplates,
     completeOnboarding: runtime.completeOnboarding,
-    createChild: async (input) => apply((current) => addChildProfile(current, input, clock.nowIso(), ids)),
-    updateChild: async (childId, changes) => apply((current) => editChildProfile(current, childId, changes, clock.nowIso())),
+    createChild: async input => apply(current => {
+      const next = addChildProfile(current, input, clock.nowIso(), ids);
+      const childId = next.children[next.children.length - 1]!.id;
+      const settings = { ...next.settings, plans: { ...next.settings.plans, [childId]: defaultPlan } };
+      return prepareDay({ ...next, settings }, clock.todayLocal(), clock.nowIso(), ids);
+    }),
+    updateChild: async (childId, changes) => apply(current => prepareDay(editChildProfile(current, childId, changes, clock.nowIso()), clock.todayLocal(), clock.nowIso(), ids, childId)),
     archiveChild: async (childId) => apply((current) => archiveChild(current, childId, clock.nowIso())),
     restoreChild: async (childId) => apply((current) => restoreChild(current, childId, clock.nowIso())),
     selectChild: async (childId) => apply((current) => ({ ...current, settings: { ...current.settings, activeChildId: childId } })),
@@ -121,6 +128,15 @@ export function createFamilyController(runtime: ControllerRuntime): FamilyAppCon
     restoreCustomQuest: async (templateId) => apply((current) => restoreCustomQuestTemplate(current, templateId, clock.nowIso())),
     startQuest: async (id) => flow((current, now) => startOccurrence(current, id, now)),
     finishQuest: async (id) => flow((current, now) => finishOccurrence(current, id, now, ids)),
+    savePlan: async (childId, plan) => apply(current => {
+      if (!runtime.parentUnlocked) throw new Error('Espace parents verrouillé.');
+      const settings = { ...current.settings, plans: { ...current.settings.plans, [childId]: plan } };
+      return prepareDay({ ...current, settings }, clock.todayLocal(), clock.nowIso(), ids, childId);
+    }),
+    approveGroup: async (childId, requested) => flow((current, now) => {
+      if (!runtime.parentUnlocked) throw new Error('Espace parents verrouillé.');
+      return approveDay(current, childId, requested, clock.todayLocal(), now, ids);
+    }),
     approveQuest: async (id) => flow((current, now) => approveOccurrence(current, id, now, ids)),
     requestAnotherStep: async (id) => flow((current, now) => askAnotherStep(current, id, now)),
     requestJointReview: async (id) => flow((current, now) => askJointReview(current, id, now)),

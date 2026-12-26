@@ -1,3 +1,5 @@
+import { prepareDay } from './dayPlanner';
+import { isSuggestion } from '../model/DayPlan';
 import { findQuestVariantForAge } from '../../content/quests/builtinQuests';
 import { releaseDueQuestOccurrences, generateQuestOccurrences } from '../../domain/schedule/OccurrenceGeneration';
 import { addLocalDays } from '../../domain/shared/localDate';
@@ -14,6 +16,7 @@ export function refreshScheduledOccurrences(
   const toDate = addLocalDays(today, 14);
 
   for (const schedule of state.schedules) {
+    if (isSuggestion(schedule.id) || (schedule.kind !== 'weekly' && schedule.startDate < today)) continue;
     const generated = generateQuestOccurrences({
       schedule,
       children: state.children,
@@ -27,5 +30,5 @@ export function refreshScheduledOccurrences(
     occurrences = [...occurrences, ...generated];
   }
 
-  return { ...state, occurrences };
+  return prepareDay({ ...state, occurrences }, today, now, ids);
 }

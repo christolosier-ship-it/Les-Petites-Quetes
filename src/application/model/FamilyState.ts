@@ -1,3 +1,4 @@
+import type { DayPlan } from './DayPlan';
 import type { ChildProfile } from '../../domain/child/ChildProfile';
 import type { QuestOccurrence } from '../../domain/completion/QuestOccurrenceTypes';
 import type { Completion, RewardGrant, WorldProgress } from '../../domain/progression/ProgressionTypes';
@@ -21,6 +22,7 @@ export interface AppSettings {
   readonly reducedMotion: 'system' | 'reduce' | 'allow';
   readonly defaultValidationMode: ValidationMode;
   readonly celebrationDurationSeconds: CelebrationDurationSeconds;
+  readonly plans?: Readonly<Record<string, DayPlan>>;
   readonly decorations?: Readonly<Record<string, 'stars' | 'flowers' | 'none'>>;
   readonly lastBackupAt?: string;
 }
