@@ -74,7 +74,7 @@ export function ChildProfilesPanel({ app }: ChildProfilesPanelProps) {
     <div className="panel-grid">
       <Card as="section">
         <p className="eyebrow">Nouveau profil</p><h3>Ajouter un enfant</h3>
-        <form className="form-grid" onSubmit={(event) => void create(event)}><ProfileFields draft={draft} onChange={setDraft} /><Button type="submit">Créer le profil</Button></form>
+        <form className="form-grid" onSubmit={(event) => void create(event)}><ProfileFields draft={draft} onChange={setDraft} /><small>Le carnet automatique démarre avec cinq quêtes par jour. Tu peux le régler dans Programme.</small><Button type="submit">Créer le profil</Button></form>
       </Card>
       <section className="stack" aria-labelledby="children-title">
         <div><p className="eyebrow">Famille</p><h3 id="children-title">Profils actifs</h3></div>

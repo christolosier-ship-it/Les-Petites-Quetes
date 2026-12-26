@@ -4,6 +4,14 @@ Les Petites Quêtes est une PWA familiale, privée et local-first qui transforme
 
 > Petit effort, morceau d’aventure, univers qui grandit.
 
+## Programme quotidien
+
+Dans **Espace parent → Programme**, choisir un enfant et activer son programme. Les anciens profils restent en gestion manuelle jusqu’à cette activation. Les nouveaux profils démarrent par défaut avec cinq quêtes, routines comprises.
+
+Le carnet se prépare sur l’appareil à l’ouverture ou au changement de jour. Les missions des parents sont prioritaires. Le programme complète les places restantes selon l’âge, les jours d’école, les thèmes et les exclusions. Les découvertes non commencées de la veille disparaissent du carnet. Les missions en cours restent accessibles.
+
+En mode **Confiance**, un parent peut confirmer ensemble plusieurs propositions du jour pour un même enfant. Les missions manuelles, celles qui demandent de l’aide et les reprises avec commentaire gardent leur validation individuelle.
+
 ## État actuel
 
 Le projet possède aujourd’hui un socle multi-univers réellement implémenté, et non plus seulement planifié.

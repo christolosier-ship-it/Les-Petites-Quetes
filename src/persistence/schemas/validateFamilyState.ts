@@ -1,3 +1,6 @@
+import type { DayPlan } from '../../application/model/DayPlan';
+import { WEEKDAYS, belongsTo } from '../../domain/shared/types';
+import { isWorldId } from '../../domain/world/WorldDefinition';
 import {
   CONTENT_VERSION,
   SCHEMA_VERSION,
@@ -34,6 +37,22 @@ function celebrationDuration(source: Record<string, unknown>): 3 | 5 | 8 {
   throw new Error('La durée de célébration est inconnue.');
 }
 
+function hydratePlan(value: unknown): DayPlan {
+  const data = record(value, 'programme');
+  const target = integer(data, 'target', 1);
+  const themes = stringList(data, 'themes');
+  const schoolDays = stringList(data, 'schoolDays');
+  if (target > 10 || !themes.every(isWorldId) || !schoolDays.every(day => belongsTo(day, WEEKDAYS))) {
+    throw new Error('Programme de quêtes invalide.');
+  }
+  return {
+    enabled: boolean(data, 'enabled'), target, themes, schoolDays,
+    routines: stringList(data, 'routines'), excluded: stringList(data, 'excluded'),
+    mode: oneOf(data, 'mode', ['trust', 'alone', 'guided'] as const),
+    outdoors: boolean(data, 'outdoors'), plant: boolean(data, 'plant'),
+  };
+}
+
 function hydrateSettings(value: unknown): AppSettings {
   const source = record(value, 'réglages');
   if (integer(source, 'schemaVersion', 1) !== SCHEMA_VERSION) throw new Error(`Version de schéma attendue : ${SCHEMA_VERSION}.`);
@@ -42,6 +61,9 @@ function hydrateSettings(value: unknown): AppSettings {
   const activeChildId = optionalText(source, 'activeChildId');
   const lastBackupAt = optionalText(source, 'lastBackupAt');
   return {
+    ...(source.plans === undefined ? {} : {
+      plans: Object.fromEntries(Object.entries(record(source.plans, 'programmes')).map(([id, plan]) => [id, hydratePlan(plan)])),
+    }),
     ...(source.decorations === undefined ? {} : {
       decorations: Object.fromEntries(Object.keys(record(source.decorations, 'décorations')).map(key =>
         [key, oneOf(record(source.decorations, 'décorations'), key, ['stars', 'flowers', 'none'] as const)])),
