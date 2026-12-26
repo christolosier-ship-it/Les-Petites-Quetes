@@ -14,7 +14,7 @@ export const gnomeQuestFamilies: readonly QuestFamilySeed[] = [
     id: 'family.school.homework-space', worldId: GNOME_WORLD_ID, categoryId: 'autonomy', illustrationId: 'quest.gnome.desk', rewardDefinitionId: 'reward.gnome-village.desk', requiresAdultHelp: false, defaultValidation: 'parent',
     variants: {
       '3-5': { title: 'La table du lutin', instruction: 'Pose ton crayon et ton cahier.', readingLevel: 'visual', estimatedMinutes: 3 },
-      '6-8': { title: 'Le bureau de Pico', instruction: 'Libère ton espace et prépare le matériel nécessaire.', readingLevel: 'short-text', estimatedMinutes: 5 },
+      '6-8': { title: 'Le bureau de Biscotte', instruction: 'Libère ton espace et prépare le matériel nécessaire.', readingLevel: 'short-text', estimatedMinutes: 5 },
       '9-10': { title: 'L’atelier de concentration', instruction: 'Range les distractions et organise ton espace avant de commencer.', readingLevel: 'independent', estimatedMinutes: 6 },
     },
   },
@@ -29,7 +29,7 @@ export const gnomeQuestFamilies: readonly QuestFamilySeed[] = [
   {
     id: 'family.school.pencil-case', worldId: GNOME_WORLD_ID, categoryId: 'autonomy', illustrationId: 'quest.gnome.pencil-case', rewardDefinitionId: 'reward.gnome-village.pencil', requiresAdultHelp: false, defaultValidation: 'child',
     variants: {
-      '3-5': { title: 'La trousse de Pico', instruction: 'Range tes crayons dans la trousse.', readingLevel: 'visual', estimatedMinutes: 3 },
+      '3-5': { title: 'La trousse de Biscotte', instruction: 'Range tes crayons dans la trousse.', readingLevel: 'visual', estimatedMinutes: 3 },
       '6-8': { title: 'La trousse enchantée', instruction: 'Vérifie tes crayons, ta gomme et ton taille-crayon.', readingLevel: 'short-text', estimatedMinutes: 5 },
       '9-10': { title: 'Le contrôle du matériel', instruction: 'Complète et organise ta trousse selon les besoins de la journée.', readingLevel: 'independent', estimatedMinutes: 6 },
     },

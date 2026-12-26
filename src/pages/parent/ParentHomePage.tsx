@@ -25,11 +25,11 @@ export function ParentHomePage({ app, onBack }: ParentHomePageProps) {
   if (!app.parentUnlocked) return <ParentLock hasPin={app.state.settings.parentPin.length > 0} onSetPin={app.setParentPin} onUnlock={app.unlockParent} onBack={onBack} />;
   return (
     <section className="workspace" data-page="parent">
-      <header className="workspace-header"><div><p className="eyebrow">{appCopy.parentSpaceLabel}</p><h2>Préparer les petites aventures</h2></div><div className="button-row"><Button variant="quiet" onClick={app.lockParent}>Verrouiller</Button><Button variant="quiet" onClick={onBack}>Accueil</Button></div></header>
+      <header className="workspace-header"><div><p className="eyebrow">{appCopy.parentSpaceLabel}</p><h2>Espace parents</h2></div><div className="button-row"><Button variant="quiet" onClick={app.lockParent}>Verrouiller</Button><Button variant="quiet" onClick={onBack}>Accueil</Button></div></header>
       {app.error && <p className="form-message" role="alert">{app.error}</p>}
       <TabBar tabs={tabs} active={tab} onChange={setTab} label="Navigation parent" />
       <div className="workspace-content">
-        {tab === 'today' && <ParentTodayPanel app={app} />}
+        {tab === 'today' && <ParentTodayPanel app={app} onManage={() => setTab('quests')} />}
         {tab === 'quests' && <QuestLibraryPanel app={app} />}
         {tab === 'children' && <ChildProfilesPanel app={app} />}
         {tab === 'world' && <ParentWorldsPanel app={app} />}

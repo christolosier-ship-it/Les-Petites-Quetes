@@ -79,14 +79,15 @@ export function useFamilyApp(): FamilyAppController {
           childIds: [childId],
           kind: 'immediate',
           startDate: clock.todayLocal(),
-          dayMoment: 'anytime',
+          dayMoment: template.worldId === 'world.firefly-forest' ? 'evening'
+            : template.worldId === 'world.mouse-house' ? 'before-meal' : 'anytime',
           priority: 'required',
           validationMode: input.defaultValidationMode,
         }, clock.nowIso(), clock.todayLocal(), ids);
       }
       return next;
     });
-    setParentUnlocked(true);
+    setParentUnlocked(false);
   }, [apply]);
 
   const flow = useCallback(async (command: (current: FamilyState, now: string) => FamilyState) => {

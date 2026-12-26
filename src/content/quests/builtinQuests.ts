@@ -8,6 +8,8 @@ import { dragonQuestFamilies } from './families/dragonFamilies';
 import { fireflyQuestFamilies } from './families/fireflyFamilies';
 import { gnomeQuestFamilies } from './families/gnomeFamilies';
 import { natureQuestFamilies } from './families/natureFamilies';
+import { mouseQuestFamilies } from './families/mouseFamilies';
+import { emotionQuestFamilies } from './families/emotionFamilies';
 import { spaceQuestFamilies } from './families/spaceFamilies';
 
 export const builtinQuestFamilies: readonly QuestFamilySeed[] = [
@@ -17,6 +19,8 @@ export const builtinQuestFamilies: readonly QuestFamilySeed[] = [
   ...gnomeQuestFamilies,
   ...natureQuestFamilies,
   ...creativityQuestFamilies,
+  ...emotionQuestFamilies,
+  ...mouseQuestFamilies,
 ];
 
 export const builtinQuestTemplates: readonly QuestTemplate[] = buildQuestTemplates(builtinQuestFamilies);

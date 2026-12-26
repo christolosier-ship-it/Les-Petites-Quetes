@@ -10,9 +10,9 @@ Le projet possède aujourd’hui un socle multi-univers réellement implémenté
 
 Sont en place :
 
-- six univers typés avec une mascotte et une progression propres ;
+- huit univers typés avec une mascotte et une progression propres ;
 - six avatars enfants, deux par tranche d’âge ;
-- 30 familles de quêtes intégrées et 90 variantes d’âge ;
+- 40 familles de quêtes intégrées et 120 variantes d’âge ;
 - profils enfants, planifications, occurrences, validation et récompenses ;
 - progression indépendante par couple enfant-univers ;
 - onboarding, espace enfant, carrefour des univers et espace parent protégé par code local ;
@@ -24,16 +24,18 @@ Sont en place :
 
 Production : https://les-petites-quetes.vercel.app
 
-## Les six univers
+## Les huit univers
 
 | ID stable | Univers | Mascotte | Périmètre |
 |---|---|---|---|
 | `world.firefly-forest` | La Forêt des Lucioles | Luma | soirée, calme et coucher |
-| `world.dragon-mountain` | La Montagne du Dragon | Flammèche | réveil et routines du matin |
-| `world.space-station` | La Station Spatiale | Nova | sorties et défis de journée |
-| `world.gnome-village` | Le Village des Lutins | Pico | école, lecture et organisation |
-| `world.nature-discovery` | Nature et découvertes | Brindille | jardin, animaux et observation |
-| `world.creativity-workshop` | L’Atelier créatif | Mimo | dessin, musique et imagination |
+| `world.dragon-mountain` | La Colline des Réveils | Cocorico | réveil et routines du matin |
+| `world.space-station` | Le Port des Explorateurs | Ficelle | sorties et défis de journée |
+| `world.gnome-village` | L’École des Lutins | Biscotte | école, lecture et organisation |
+| `world.nature-discovery` | Le Jardin des Merveilles | Brindille | jardin, animaux et observation |
+| `world.creativity-workshop` | La Fabrique à Bidules | Boulon | dessin, musique et imagination |
+| `world.mouse-house` | La Maison des Souris | Tartine | vie à la maison |
+| `world.emotion-village` | Le Village des Émotions | Nounou | émotions et relations |
 
 Les identifiants techniques sont stables. Les libellés et contenus narratifs peuvent évoluer sans migration de données.
 
@@ -42,7 +44,7 @@ Les identifiants techniques sont stables. Les libellés et contenus narratifs pe
 ```text
 Le parent prépare ou planifie une quête
 → l’enfant choisit son profil
-→ il ouvre un univers
+→ il ouvre le carnet ou un univers
 → il réalise une quête adaptée
 → la quête est validée
 → une récompense est attribuée
@@ -79,7 +81,9 @@ FamilyState V3 → données privées de la famille
 
 ### Scènes de monde
 
-Les six univers partagent le composant `ParallaxScene`. Chaque tableau affiche les calques du stade atteint par l’enfant. Les illustrations de fond sont encore provisoires et plusieurs univers partagent le même décor.
+Les huit panoramas utilisent des illustrations WebP locales. Le carnet sépare les moments de la journée des quêtes libres. Dans chaque univers, le compteur de validations ouvre un premier trésor à 1, le choix de décoration à 5, une animation à 10, un compagnon à 20 et une extension tous les 30 jusqu’à 150. Les sept panoramas hors Maison des Souris s’élargissent par étapes. La maison révèle progressivement ses pièces.
+
+Les stades historiques et les chapitres du schéma V3 restent inchangés pour préserver les sauvegardes. L’affichage du livre découle du nombre de validations par profil et univers. Le champ facultatif `settings.decorations` conserve le choix de guirlande dans les exports. Les deux nouveaux univers démarrent sans progression pour les familles existantes.
 
 ## Données
 

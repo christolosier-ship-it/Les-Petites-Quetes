@@ -1,14 +1,17 @@
-import { useReducer } from 'react';
+import { lazy, Suspense, useReducer, useState } from 'react';
 import { AppShell } from '../components/layout/AppShell';
 import { OnboardingFlow } from '../features/onboarding/OnboardingFlow';
 import { ChildHomePage } from '../pages/child/ChildHomePage';
-import { ParentHomePage } from '../pages/parent/ParentHomePage';
+
 import { WelcomePage } from '../pages/WelcomePage';
 import { useFamilyApp } from './controller/useFamilyApp';
 import { initialSessionState, sessionReducer } from './state/session';
 
+const ParentHomePage = lazy(async () => ({ default: (await import('../pages/parent/ParentHomePage')).ParentHomePage }));
+
 export function App() {
   const [session, dispatch] = useReducer(sessionReducer, initialSessionState);
+  const [journal, setJournal] = useState(false);
   const app = useFamilyApp();
 
   return (
@@ -18,13 +21,13 @@ export function App() {
         <OnboardingFlow app={app} onComplete={() => dispatch({ type: 'OPEN_CHILD_SPACE' })} />
       )}
       {app.ready && app.state.settings.onboardingCompleted && session.activeSpace === 'welcome' && (
-        <WelcomePage app={app} onOpenChild={() => dispatch({ type: 'OPEN_CHILD_SPACE' })} onOpenParent={() => dispatch({ type: 'OPEN_PARENT_SPACE' })} />
+        <WelcomePage app={app} onOpenChild={open => { setJournal(open); dispatch({ type: 'OPEN_CHILD_SPACE' }); }} onOpenParent={() => dispatch({ type: 'OPEN_PARENT_SPACE' })} />
       )}
       {app.ready && app.state.settings.onboardingCompleted && session.activeSpace === 'child' && (
-        <ChildHomePage app={app} onBack={() => dispatch({ type: 'GO_HOME' })} />
+        <ChildHomePage initialJournal={journal} app={app} onBack={() => { app.lockParent(); dispatch({ type: 'GO_HOME' }); }} />
       )}
       {app.ready && app.state.settings.onboardingCompleted && session.activeSpace === 'parent' && (
-        <ParentHomePage app={app} onBack={() => dispatch({ type: 'GO_HOME' })} />
+        <Suspense fallback={<p role="status">Ouverture de l’espace parents…</p>}><ParentHomePage app={app} onBack={() => { app.lockParent(); dispatch({ type: 'GO_HOME' }); }} /></Suspense>
       )}
     </AppShell>
   );

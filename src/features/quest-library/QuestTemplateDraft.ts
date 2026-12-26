@@ -1,4 +1,4 @@
-import { defaultRewardForWorld } from '../../content/world/worldCatalog';
+import { defaultRewardForWorld, findWorldDefinition } from '../../content/world/worldCatalog';
 import type { QuestTemplate, QuestTemplateInput } from '../../domain/quest/QuestTemplate';
 import type { AgeBand, QuestCategoryId, ReadingLevel, ValidationMode } from '../../domain/shared/types';
 import type { WorldId } from '../../domain/world/WorldDefinition';
@@ -48,7 +48,7 @@ export function inputFromDraft(draft: QuestTemplateDraft): Omit<QuestTemplateInp
     title: draft.title,
     instruction: draft.instruction,
     categoryId: draft.categoryId,
-    illustrationId: `quest.${draft.worldId.slice(6)}.${draft.categoryId}`,
+    illustrationId: findWorldDefinition(draft.worldId).coverAssetId,
     ageBands: draft.ageBands,
     readingLevel: draft.readingLevel,
     estimatedMinutes: Number(draft.estimatedMinutes),

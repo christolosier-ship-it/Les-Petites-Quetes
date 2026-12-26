@@ -8,6 +8,9 @@ export const GNOME_WORLD_ID: WorldId = 'world.gnome-village';
 export const NATURE_WORLD_ID: WorldId = 'world.nature-discovery';
 export const CREATIVITY_WORLD_ID: WorldId = 'world.creativity-workshop';
 
+export const MOUSE_WORLD_ID: WorldId = 'world.mouse-house';
+export const EMOTION_WORLD_ID: WorldId = 'world.emotion-village';
+
 const VERSION = '3.0.0';
 
 function stages(prefix: string): readonly [string, string, string, string] {
@@ -16,11 +19,13 @@ function stages(prefix: string): readonly [string, string, string, string] {
 
 export const worldCatalog: readonly WorldDefinition[] = [
   { id: FIREFLY_WORLD_ID, slug: 'firefly-forest', name: 'La Forêt des Lucioles', shortName: 'Forêt', focus: 'soirée, calme et coucher', mascotId: 'mascot.luma', mascotName: 'Luma', coverAssetId: 'world.firefly-forest-cover', stageAssetIds: stages('firefly-forest'), version: VERSION },
-  { id: DRAGON_WORLD_ID, slug: 'dragon-mountain', name: 'La Montagne du Dragon', shortName: 'Montagne', focus: 'réveil et routines du matin', mascotId: 'mascot.flammeche', mascotName: 'Flammèche', coverAssetId: 'world.dragon-mountain-cover', stageAssetIds: stages('dragon-mountain'), version: VERSION },
-  { id: SPACE_WORLD_ID, slug: 'space-station', name: 'La Station Spatiale', shortName: 'Station', focus: 'sorties et défis de journée', mascotId: 'mascot.nova', mascotName: 'Nova', coverAssetId: 'world.space-station-cover', stageAssetIds: stages('space-station'), version: VERSION },
-  { id: GNOME_WORLD_ID, slug: 'gnome-village', name: 'Le Village des Lutins', shortName: 'Village', focus: 'école, lecture et organisation', mascotId: 'mascot.pico', mascotName: 'Pico', coverAssetId: 'world.gnome-village-cover', stageAssetIds: stages('gnome-village'), version: VERSION },
-  { id: NATURE_WORLD_ID, slug: 'nature-discovery', name: 'Nature et découvertes', shortName: 'Nature', focus: 'jardin, animaux et observation', mascotId: 'mascot.brindille', mascotName: 'Brindille', coverAssetId: 'world.nature-discovery-cover', stageAssetIds: stages('nature-discovery'), version: VERSION },
-  { id: CREATIVITY_WORLD_ID, slug: 'creativity-workshop', name: 'L’Atelier créatif', shortName: 'Atelier', focus: 'dessin, musique et imagination', mascotId: 'mascot.mimo', mascotName: 'Mimo', coverAssetId: 'world.creativity-workshop-cover', stageAssetIds: stages('creativity-workshop'), version: VERSION },
+  { id: DRAGON_WORLD_ID, slug: 'dragon-mountain', name: 'La Colline des Réveils', shortName: 'Colline', focus: 'réveil et routines du matin', mascotId: 'mascot.flammeche', mascotName: 'Cocorico', coverAssetId: 'world.dragon-mountain-cover', stageAssetIds: stages('dragon-mountain'), version: VERSION },
+  { id: SPACE_WORLD_ID, slug: 'space-station', name: 'Le Port des Explorateurs', shortName: 'Port', focus: 'sorties et défis de journée', mascotId: 'mascot.nova', mascotName: 'Ficelle', coverAssetId: 'world.space-station-cover', stageAssetIds: stages('space-station'), version: VERSION },
+  { id: GNOME_WORLD_ID, slug: 'gnome-village', name: 'L’École des Lutins', shortName: 'École', focus: 'école, lecture et organisation', mascotId: 'mascot.pico', mascotName: 'Biscotte', coverAssetId: 'world.gnome-village-cover', stageAssetIds: stages('gnome-village'), version: VERSION },
+  { id: NATURE_WORLD_ID, slug: 'nature-discovery', name: 'Le Jardin des Merveilles', shortName: 'Nature', focus: 'jardin, animaux et observation', mascotId: 'mascot.brindille', mascotName: 'Brindille', coverAssetId: 'world.nature-discovery-cover', stageAssetIds: stages('nature-discovery'), version: VERSION },
+  { id: CREATIVITY_WORLD_ID, slug: 'creativity-workshop', name: 'La Fabrique à Bidules', shortName: 'Atelier', focus: 'dessin, musique et imagination', mascotId: 'mascot.mimo', mascotName: 'Boulon', coverAssetId: 'world.creativity-workshop-cover', stageAssetIds: stages('creativity-workshop'), version: VERSION },
+  { id: MOUSE_WORLD_ID, slug: 'mouse-house', name: 'La Maison des Souris', shortName: 'Maison', focus: 'vie à la maison', mascotId: 'mascot.tartine', mascotName: 'Tartine', coverAssetId: 'world.mouse-house-cover', stageAssetIds: stages('mouse-house'), version: VERSION },
+  { id: EMOTION_WORLD_ID, slug: 'emotion-village', name: 'Le Village des Émotions', shortName: 'Émotions', focus: 'émotions et relations', mascotId: 'mascot.nounou', mascotName: 'Nounou', coverAssetId: 'world.emotion-village-cover', stageAssetIds: stages('emotion-village'), version: VERSION },
 ];
 
 function reward(worldId: WorldId, suffix: string, kind: RewardDefinition['kind'], label: string, description: string): RewardDefinition {
@@ -43,19 +48,29 @@ const fireflyRewards: readonly RewardDefinition[] = [
 ];
 
 const generatedRewards: readonly RewardDefinition[] = [
+  reward(EMOTION_WORLD_ID, 'help', 'decoration', 'Ruban du village', 'Une nouvelle décoration pour ton univers.'),
+  reward(EMOTION_WORLD_ID, 'listen', 'decoration', 'Coquillage', 'Une nouvelle décoration pour ton univers.'),
+  reward(EMOTION_WORLD_ID, 'thanks', 'decoration', 'Fleur en papier', 'Une nouvelle décoration pour ton univers.'),
+  reward(EMOTION_WORLD_ID, 'share', 'decoration', 'Pomme rouge', 'Une nouvelle décoration pour ton univers.'),
+  reward(EMOTION_WORLD_ID, 'mood', 'decoration', 'Soleil de poche', 'Une nouvelle décoration pour ton univers.'),
+  reward(MOUSE_WORLD_ID, 'bed', 'decoration', 'Oreiller moelleux', 'Une nouvelle décoration pour ton univers.'),
+  reward(MOUSE_WORLD_ID, 'books', 'decoration', 'Livre miniature', 'Une nouvelle décoration pour ton univers.'),
+  reward(MOUSE_WORLD_ID, 'socks', 'decoration', 'Paire rayée', 'Une nouvelle décoration pour ton univers.'),
+  reward(MOUSE_WORLD_ID, 'toys', 'decoration', 'Panier tressé', 'Une nouvelle décoration pour ton univers.'),
+  reward(MOUSE_WORLD_ID, 'table', 'decoration', 'Serviette à carreaux', 'Une nouvelle décoration pour ton univers.'),
   reward(DRAGON_WORLD_ID, 'sunstone', 'resource', 'Pierre de soleil', 'La montagne gagne une nouvelle lueur.'),
   reward(DRAGON_WORLD_ID, 'flag', 'decoration', 'Fanion du sommet', 'Un fanion flotte près du refuge.'),
-  reward(DRAGON_WORLD_ID, 'goat', 'resident', 'Chèvre des crêtes', 'Une petite chèvre rejoint Flammèche.'),
+  reward(DRAGON_WORLD_ID, 'goat', 'resident', 'Chèvre des crêtes', 'Une petite chèvre rejoint Cocorico.'),
   reward(DRAGON_WORLD_ID, 'bridge', 'decoration', 'Pont des nuages', 'Un passage relie deux rochers.'),
   reward(DRAGON_WORLD_ID, 'scale', 'story-fragment', 'Écaille dorée', 'Une ancienne histoire de dragon se révèle.'),
-  reward(SPACE_WORLD_ID, 'star-map', 'story-fragment', 'Carte stellaire', 'Une nouvelle route apparaît dans la station.'),
+  reward(SPACE_WORLD_ID, 'star-map', 'story-fragment', 'Carte stellaire', 'Une nouvelle route apparaît dans le port.'),
   reward(SPACE_WORLD_ID, 'module', 'decoration', 'Module d’observation', 'Une salle s’allume près du hublot.'),
-  reward(SPACE_WORLD_ID, 'bot', 'resident', 'Petit robot', 'Un assistant rejoint Nova.'),
-  reward(SPACE_WORLD_ID, 'crystal', 'resource', 'Cristal cosmique', 'Le réacteur gagne une étincelle colorée.'),
-  reward(SPACE_WORLD_ID, 'antenna', 'decoration', 'Antenne des messages', 'La station capte un signal amical.'),
+  reward(SPACE_WORLD_ID, 'bot', 'resident', 'Petit robot', 'Un assistant rejoint Ficelle.'),
+  reward(SPACE_WORLD_ID, 'crystal', 'resource', 'Cristal cosmique', 'Le phare gagne une étincelle colorée.'),
+  reward(SPACE_WORLD_ID, 'antenna', 'decoration', 'Antenne des messages', 'Le port capte un signal amical.'),
   reward(GNOME_WORLD_ID, 'book', 'story-fragment', 'Livre minuscule', 'Une page rejoint la bibliothèque des lutins.'),
   reward(GNOME_WORLD_ID, 'desk', 'decoration', 'Petit bureau', 'Un coin de travail apparaît dans l’école.'),
-  reward(GNOME_WORLD_ID, 'gnome', 'resident', 'Lutin messager', 'Un nouveau lutin rejoint Pico.'),
+  reward(GNOME_WORLD_ID, 'gnome', 'resident', 'Lutin messager', 'Un nouveau lutin rejoint Biscotte.'),
   reward(GNOME_WORLD_ID, 'pencil', 'resource', 'Crayon enchanté', 'Un crayon lumineux entre dans la trousse.'),
   reward(GNOME_WORLD_ID, 'bell', 'decoration', 'Cloche des découvertes', 'Une cloche tinte au centre du village.'),
   reward(NATURE_WORLD_ID, 'seed', 'resource', 'Graine curieuse', 'Une pousse apparaît dans le jardin.'),
@@ -65,7 +80,7 @@ const generatedRewards: readonly RewardDefinition[] = [
   reward(NATURE_WORLD_ID, 'pond', 'decoration', 'Petite mare', 'Une mare accueille de nouvelles traces de vie.'),
   reward(CREATIVITY_WORLD_ID, 'paint', 'resource', 'Couleur nouvelle', 'Une couleur rejoint la grande palette.'),
   reward(CREATIVITY_WORLD_ID, 'stage', 'decoration', 'Petite scène', 'Un espace apparaît pour montrer les créations.'),
-  reward(CREATIVITY_WORLD_ID, 'paper-bird', 'resident', 'Oiseau de papier', 'Un oiseau inventé rejoint Mimo.'),
+  reward(CREATIVITY_WORLD_ID, 'paper-bird', 'resident', 'Oiseau de papier', 'Un oiseau inventé rejoint Boulon.'),
   reward(CREATIVITY_WORLD_ID, 'melody', 'story-fragment', 'Mélodie secrète', 'Quelques notes ouvrent une nouvelle histoire.'),
   reward(CREATIVITY_WORLD_ID, 'toolbox', 'decoration', 'Boîte à idées', 'De nouveaux outils attendent la prochaine création.'),
 ];

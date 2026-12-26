@@ -18,37 +18,15 @@ const entries = Object.entries(manifest);
 const appEntry = entries.find(([, value]) => value.isEntry);
 if (!appEntry) throw new Error('Le manifeste Vite ne contient aucune entrée applicative.');
 
-function staticClosure(rootKey) {
-  const visited = new Set();
-  const stack = [rootKey];
-  while (stack.length > 0) {
-    const key = stack.pop();
-    if (!key || visited.has(key)) continue;
-    visited.add(key);
-    for (const imported of manifest[key]?.imports ?? []) stack.push(imported);
-  }
-  return visited;
-}
-
-const coreKeys = staticClosure(appEntry[0]);
-const coreJavaScript = new Set(
-  [...coreKeys]
-    .map((key) => manifest[key]?.file)
-    .filter((file) => typeof file === 'string' && file.endsWith('.js')),
-);
-
+// Parent tools are loaded on demand, but must be available offline on first use.
 const files = walk(dist)
   .filter((path) => !path.endsWith(`${sep}sw.js`))
   .filter((path) => !path.endsWith('.map'))
   .filter((path) => !path.endsWith(`${sep}.vite${sep}manifest.json`))
-  .filter((path) => {
-    const relativePath = relative(dist, path).split(sep).join('/');
-    return !relativePath.endsWith('.js') || coreJavaScript.has(relativePath);
-  })
   .map((path) => `./${relative(dist, path).split(sep).join('/')}`)
   .sort();
 const signature = files
-  .map((path) => `${path}:${statSync(join(dist, path.slice(2))).size}`)
+  .map((path) => `${path}:${createHash('sha256').update(readFileSync(join(dist, path.slice(2)))).digest('hex')}`)
   .join('|');
 const version = createHash('sha256').update(signature).digest('hex').slice(0, 12);
 const cacheName = `les-petites-quetes-${version}`;

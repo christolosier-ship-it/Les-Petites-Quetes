@@ -10,7 +10,7 @@ const familyDir = join(root, 'src/content/quests/families');
 const familySources = readdirSync(familyDir).filter((name) => name.endsWith('.ts')).map((name) => readFileSync(join(familyDir, name), 'utf8'));
 const worldSource = readFileSync(join(root, 'src/content/world/worldCatalog.ts'), 'utf8');
 const requiredCopy = ['appName', 'tagline', 'welcomeTitle', 'welcomeBody', 'childSpaceLabel', 'parentSpaceLabel', 'backLabel'];
-const worldIds = ['world.firefly-forest', 'world.dragon-mountain', 'world.space-station', 'world.gnome-village', 'world.nature-discovery', 'world.creativity-workshop'];
+const worldIds = ['world.firefly-forest', 'world.dragon-mountain', 'world.space-station', 'world.gnome-village', 'world.nature-discovery', 'world.creativity-workshop', 'world.mouse-house', 'world.emotion-village'];
 const assetIds = new Set(assets.map((asset) => asset.id));
 const errors = [];
 const forbiddenPatterns = [/tu as échoué/i, /série perdue/i, /moins bien que/i, /mauvais enfant/i, /paresseu/i, /désobéissant/i, /dépêche-toi/i];
@@ -39,10 +39,10 @@ for (const [index, source] of familySources.entries()) {
   if (variant35 !== variant68 || variant35 !== variant910) errors.push(`Variantes d’âge incomplètes dans ${index + 1}.`);
 }
 
-if (familyIds.length !== 30) errors.push(`Le catalogue doit contenir 30 familles (${familyIds.length}).`);
+if (familyIds.length !== 40) errors.push(`Le catalogue doit contenir 40 familles (${familyIds.length}).`);
 if (new Set(familyIds).size !== familyIds.length) errors.push('Des identifiants de familles sont dupliqués.');
-if (familyWorlds.length !== 30) errors.push('Chaque famille doit référencer un univers.');
-if (familyIds.length * 3 !== 90) errors.push('Le catalogue doit produire 90 variantes d’âge.');
+if (familyWorlds.length !== 40) errors.push('Chaque famille doit référencer un univers.');
+if (familyIds.length * 3 !== 120) errors.push('Le catalogue doit produire 120 variantes d’âge.');
 for (const id of illustrationIds) if (!assetIds.has(id)) errors.push(`Illustration inconnue : ${id}`);
 for (const id of rewardIds) {
   const explicitDefinition = worldSource.includes(`id: '${id}'`) || worldSource.includes(`id: "${id}"`);
@@ -66,4 +66,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`${requiredCopy.length} textes, 6 univers, 30 familles et 90 variantes validés.`);
+console.log(`${requiredCopy.length} textes, 8 univers, 40 familles et 120 variantes validés.`);

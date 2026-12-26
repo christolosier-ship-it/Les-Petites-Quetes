@@ -49,7 +49,7 @@ export function QuestLibraryPanel({ app }: QuestLibraryPanelProps) {
       {mode === 'routines' && <RoutineManager app={app} />}
       {mode === 'library' && (
         <section className="stack" aria-labelledby="library-title">
-          <div className="section-heading"><div><p className="eyebrow">30 familles · 90 variantes</p><h3 id="library-title">Bibliothèque de quêtes</h3></div><Button onClick={() => setCustomOpen(true)}>Créer depuis zéro</Button></div>
+          <div className="section-heading"><div><p className="eyebrow">40 familles · 120 variantes</p><h3 id="library-title">Bibliothèque de quêtes</h3></div><Button onClick={() => setCustomOpen(true)}>Créer depuis zéro</Button></div>
           <div className="filter-panel">
             <label>Univers<select value={worldId} onChange={(event) => setWorldId(event.target.value as 'all' | WorldId)}><option value="all">Tous les univers</option>{worldCatalog.map((world) => <option key={world.id} value={world.id}>{world.name}</option>)}</select></label>
             <label>Tranche d’âge<select value={ageBand} onChange={(event) => setAgeBand(event.target.value as AgeBand)}><option value="3-5">3 à 5 ans</option><option value="6-8">6 à 8 ans</option><option value="9-10">9 à 10 ans</option></select></label>
@@ -57,8 +57,8 @@ export function QuestLibraryPanel({ app }: QuestLibraryPanelProps) {
           <div className="filter-row" role="group" aria-label="Filtrer par catégorie"><button className={category === 'all' ? 'chip chip--active' : 'chip'} type="button" onClick={() => setCategory('all')}>Toutes</button>{Object.entries(categoryLabels).map(([id, label]) => <button key={id} className={category === id ? 'chip chip--active' : 'chip'} type="button" onClick={() => setCategory(id as QuestCategoryId)}>{label}</button>)}</div>
           <div className="quest-library-grid">
             {templates.map((template) => {
-              const asset = getAsset(template.illustrationId);
               const world = worldCatalog.find((candidate) => candidate.id === template.worldId)!;
+              const asset = getAsset(template.illustrationId);
               return <Card key={template.id} className="quest-template-card"><img src={getAssetUrl(asset.id)} alt={asset.alt} /><div><span className="category-tag">{world.shortName} · {ageBand} ans</span><h4>{template.title}</h4><p>{template.instruction}</p></div><div className="button-row"><Button variant="secondary" onClick={() => choose(template, 'schedule')}>Préparer</Button><Button variant="quiet" onClick={() => choose(template, 'customize')}>Personnaliser</Button></div></Card>;
             })}
           </div>
