@@ -3,7 +3,9 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const appCopy = JSON.parse(readFileSync(join(root, 'src/content/copy/app-copy.json'), 'utf8'));
-const assets = JSON.parse(readFileSync(join(root, 'src/assets/registry/assets.json'), 'utf8'));
+const assets = ['assets.json', 'avatars.json'].flatMap((file) =>
+  JSON.parse(readFileSync(join(root, 'src/assets/registry', file), 'utf8')),
+);
 const familyDir = join(root, 'src/content/quests/families');
 const familySources = readdirSync(familyDir).filter((name) => name.endsWith('.ts')).map((name) => readFileSync(join(familyDir, name), 'utf8'));
 const worldSource = readFileSync(join(root, 'src/content/world/worldCatalog.ts'), 'utf8');

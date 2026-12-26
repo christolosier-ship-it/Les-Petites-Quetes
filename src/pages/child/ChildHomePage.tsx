@@ -1,3 +1,4 @@
+import { appCopy } from '../../content/validation/appCopy';
 import { useState } from 'react';
 import type { FamilyAppController } from '../../app/controller/FamilyAppController';
 import { AvatarImage } from '../../components/profile/AvatarImage';
@@ -20,13 +21,13 @@ export function ChildHomePage({ app, onBack }: ChildHomePageProps) {
   const [worldId, setWorldId] = useState<WorldId>();
 
   if (activeChildId === undefined) {
-    return <section className="centered-panel" data-page="child"><Card className="empty-card"><div aria-hidden="true">🌱</div><h2>Les univers attendent leur explorateur</h2><p>Un adulte doit d’abord créer un profil dans l’espace parent.</p><Button onClick={onBack}>Revenir à l’accueil</Button></Card></section>;
+    return <section className="centered-panel" data-page="child"><Card className="empty-card"><div aria-hidden="true">🌱</div><h2>Les univers attendent leur explorateur</h2><p>Un adulte doit d’abord créer un profil dans l’espace parent.</p><Button onClick={onBack}>{appCopy.backLabel}</Button></Card></section>;
   }
 
   const activeChild = children.find((child) => child.id === activeChildId)!;
   return (
     <section className="workspace workspace--child" data-page="child" data-age-band={activeChild.ageBand}>
-      {worldId === undefined && <header className="workspace-header child-header"><div><p className="eyebrow">Espace enfant</p><h1>Les Petites Quêtes</h1></div><Button variant="quiet" onClick={onBack}>Accueil</Button></header>}
+      {worldId === undefined && <header className="workspace-header child-header"><div><p className="eyebrow">{appCopy.childSpaceLabel}</p><h1>{appCopy.appName}</h1></div><Button variant="quiet" onClick={onBack}>Accueil</Button></header>}
       {children.length > 1 && (
         <div className="profile-picker" aria-label="Choisir un profil">
           {children.map((child) => {

@@ -42,7 +42,6 @@ Les données familiales ne sont jamais mélangées aux catalogues intégrés.
 - TypeScript 6 en mode strict ;
 - Vite 8 ;
 - Vitest ;
-- Three.js 0.185 pour le renderer vivant de La Forêt des Lucioles ;
 - IndexedDB pour la persistance ;
 - Node.js 24 pour l’installation, la CI et le build ;
 - Vercel pour previews et production.
@@ -183,7 +182,7 @@ Le catalogue intégré représente actuellement une « famille » par un `family
 - 90 `QuestTemplate` intégrés, soit une variante par tranche d’âge dans chaque famille ;
 - au moins 37 définitions de récompenses ;
 - 48 chapitres d’histoire ;
-- définitions de scènes génériques et catalogue de renderers.
+- définitions des calques de chaque scène.
 
 Ces contenus ne sont pas copiés dans `FamilyState`.
 
@@ -204,90 +203,13 @@ Les anciens identifiants documentaires `world.elven-village` et `world.creative-
 
 ## 10. Architecture des scènes
 
-### 10.1 Orchestrateur
+Les six univers partagent le composant `ParallaxScene`. Chaque tableau affiche les calques du stade atteint par l’enfant. Les illustrations de fond sont encore provisoires et plusieurs univers partagent le même décor.
 
-`ParallaxScene` est un dispatcher minimal :
-
-```text
-world.id
-→ sceneRendererForWorld(...)
-→ renderer déclaré
-```
-
-Il ne contient aucune branche du type :
-
-```ts
-if (world.id === 'world.firefly-forest') { ... }
-```
-
-### 10.2 Catalogue de renderers
-
-`sceneRendererCatalog.ts` connaît les associations monde-renderer.
-
-Renderers disponibles :
-
-- `generic-parallax` ;
-- `firefly-diorama`.
-
-Tous les mondes utilisent `generic-parallax` par défaut. La Forêt déclare l’override `firefly-diorama`.
-
-Un futur monde spécialisé doit ajouter un renderer et une association dans ce catalogue, sans ajouter une exception à `ParallaxScene`.
-
-### 10.3 Renderer générique
-
-`GenericParallaxScene` :
-
-- construit la définition de scène depuis le monde et ses assets de stade ;
-- filtre les calques selon le stade 0 à 3 ;
-- applique un léger déplacement au pointeur ;
-- coupe ce déplacement lorsque les mouvements sont réduits ;
-- résout les images via le registre d’assets.
-
-### 10.4 Renderer de La Forêt
-
-`FireflyForestDiorama` porte la composition spécifique de La Forêt :
-
-- décor illustré 2.5D ;
-- parallaxe illustré ;
-- plein écran ;
-- chargement lazy de la couche Three.js ;
-- fallback visuel pendant le chargement.
-
-`FireflyForestScene` ne porte plus le décor général. Sa responsabilité est limitée à la couche Three.js vivante :
-
-- enfant ;
-- Luma ;
-- étoiles ;
-- lune ;
-- lucioles ;
-- animation de ces éléments.
-
-Les anciens constructeurs Three.js d’arbres, champignons, lanterne, banc et la logique `sparkleGroups` ont été supprimés.
-
-### 10.5 CSS
-
-- `world.css` contient les styles communs ;
-- `firefly-world.css` contient les styles spécifiques au diorama de La Forêt.
-
-Un nouveau renderer spécialisé ne doit pas déposer ses règles visuelles dans le CSS générique.
+Le carrefour utilise le format compact. Les espaces enfant et parent affichent le tableau complet avec le stade propre au profil. Le déplacement des calques au pointeur est désactivé lorsque la réduction des mouvements est activée.
 
 ## 11. Assets
 
-Tous les composants doivent utiliser des identifiants d’assets et `getAssetUrl` lorsque l’asset appartient au registre.
-
-Le registre courant fusionne :
-
-- `assets.json` ;
-- `avatars.json` ;
-- `firefly-assets.json`.
-
-Les cinq ressources CC0 illustrées actuellement utilisées dans le diorama Firefly sont locales dans :
-
-```text
-public/worlds/firefly-forest/
-```
-
-Aucune image du décor Firefly n’est téléchargée depuis Openclipart à l’exécution.
+`assets.json` contient les illustrations et l’icône. `avatars.json` est la seule source des avatars. Le contrôle `check:assets` refuse les doublons dans chaque fichier et entre les fichiers. Les composants utilisent `getAssetUrl` pour ces ressources.
 
 ## 12. Persistance et schéma
 
@@ -359,7 +281,7 @@ Le service worker :
 - met en cache les ressources locales récupérées au runtime ;
 - ne contient aucune liste d’hôtes graphiques externes.
 
-Les chunks dynamiques, dont Three.js/Firefly, sont récupérés et cachés à la première ouverture.
+Les tableaux sont inclus dans le chargement initial.
 
 ## 15. Qualité et CI
 

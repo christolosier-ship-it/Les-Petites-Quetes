@@ -1,3 +1,4 @@
+import { appCopy } from '../../content/validation/appCopy';
 import { useState, type FormEvent } from 'react';
 import { Button } from '../../components/primitives/Button';
 import { Card } from '../../components/primitives/Card';
@@ -36,7 +37,7 @@ export function ParentLock({ hasPin, onSetPin, onUnlock, onBack }: ParentLockPro
     <section className="centered-panel" data-page="parent-lock">
       <Card className="lock-card">
         <div className="space-symbol" aria-hidden="true">🧭</div>
-        <p className="eyebrow">Espace parent</p>
+        <p className="eyebrow">{appCopy.parentSpaceLabel}</p>
         <h2>{hasPin ? 'Entre ton code' : 'Crée le code parent'}</h2>
         <p>Ce code sépare simplement les écrans adulte et enfant sur cet appareil familial.</p>
         <form className="stack" onSubmit={(event) => void submit(event)}>

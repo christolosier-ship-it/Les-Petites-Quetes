@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, normalize, relative, resolve } from 'node:path';
+import { dirname, join, normalize, relative, resolve, sep } from 'node:path';
+import ts from 'typescript';
 
 const root = process.cwd();
 const sourceRoot = join(root, 'src');
@@ -27,8 +28,8 @@ function resolveImport(fromFile, specifier) {
 const files = walk(sourceRoot).filter((path) => /\.(ts|tsx)$/.test(path) && !/\.test\.(ts|tsx)$/.test(path));
 for (const file of files) {
   const content = readFileSync(file, 'utf8');
-  const imports = [...content.matchAll(/(?:import|export)\s+(?:[^'";]+?\s+from\s+)?['"]([^'"]+)['"]/g)]
-    .map((match) => resolveImport(file, match[1]))
+  const imports = ts.preProcessFile(content, true, true).importedFiles
+    .map(({ fileName }) => resolveImport(file, fileName))
     .filter(Boolean)
     .map(normalize);
   graph.set(normalize(file), imports);
@@ -55,10 +56,19 @@ function visit(file) {
   visited.add(file);
 }
 
+visit(join(sourceRoot, 'main.tsx'));
+const unreachable = files.filter((file) =>
+  !visited.has(file) && !file.endsWith('.d.ts') && !file.startsWith(join(sourceRoot, 'tests') + sep),
+);
 for (const file of graph.keys()) visit(file);
 
 if (cycle) {
   console.error(`Cycle de dépendances détecté :\n${cycle.map((file) => relative(root, file)).join(' -> ')}`);
+  process.exit(1);
+}
+
+if (unreachable.length) {
+  console.error('Modules inaccessibles depuis main.tsx', unreachable.map((file) => relative(root, file)));
   process.exit(1);
 }
 

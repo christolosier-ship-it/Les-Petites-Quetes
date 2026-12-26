@@ -53,7 +53,7 @@ Elle ne redessine pas un produit V4 théorique. Les briques déjà livrées sont
 - [x] service worker unique généré au build ;
 - [x] aucun SW enregistré en développement ;
 - [x] cache limité aux ressources locales ;
-- [x] assets du diorama Firefly rapatriés dans le dépôt ;
+- [x] ancien panorama Firefly retiré du précache ;
 - [x] suppression de GitHub Pages ;
 - [x] previews Vercel sur branches/PR ;
 - [x] production Vercel sur `main` ;
@@ -65,74 +65,19 @@ Elle ne redessine pas un produit V4 théorique. Les briques déjà livrées sont
 - [x] lint bloquant à zéro warning ;
 - [x] contrôle des cycles ;
 - [x] contrôle des assets ;
-- [x] 85 tests automatisés ;
+- [x] tests automatisés ;
 - [x] budget de bundle ;
 - [x] CI GitHub essentielle, courte et lisible ;
 - [x] audit lourd conservé en commande séparée.
 
-## 3. Consolidation des scènes, acquise
+## 3. Socle commun des tableaux
 
-L’architecture permettant d’étendre les univers sans copier les exceptions du premier monde est maintenant en place.
+- [x] Un composant partagé par les six univers.
+- [x] Quatre stades de progression vérifiés pour chaque univers.
+- [x] Contrôle de l’ouverture des six tableaux dans le navigateur.
+- [x] Détection des modules déconnectés du point d’entrée pendant la CI.
 
-- [x] `ParallaxScene` réduit à un dispatcher ;
-- [x] catalogue déclaratif de renderers ;
-- [x] `GenericParallaxScene` commun ;
-- [x] `FireflyForestDiorama` spécialisé ;
-- [x] `FireflyForestScene` limité à la couche Three.js vivante ;
-- [x] décor illustré séparé des acteurs ;
-- [x] CSS générique séparé du CSS Firefly ;
-- [x] suppression des anciens objets Three.js de décor inutilisés ;
-- [x] suppression de la logique `sparkleGroups` morte.
-
-Le prochain monde spécialisé ne doit pas réintroduire de `if (world.id === ...)` dans l’orchestrateur.
-
-## 4. Prochain lot prioritaire : finir La Forêt des Lucioles
-
-La Forêt est le premier monde ayant dépassé le stade du placeholder générique. Elle doit maintenant devenir la référence qualitative du projet.
-
-### À faire
-
-- [ ] harmoniser définitivement le style entre décor illustré, enfant et Luma ;
-- [ ] remplacer les éléments visuels encore provisoires de la Forêt ;
-- [ ] vérifier les quatre stades visuellement à taille réelle ;
-- [ ] vérifier le plein écran sur smartphone et tablette ;
-- [ ] contrôler les mouvements réduits ;
-- [ ] contrôler le fonctionnement hors ligne après première ouverture ;
-- [ ] vérifier les performances sur appareil iOS modeste ;
-- [ ] supprimer toute ressource Firefly restante qui ne contribue plus au rendu final.
-
-### Porte de sortie
-
-La Forêt doit pouvoir servir de référence visuelle et technique sans documentation spéciale nécessaire pour comprendre ses exceptions.
-
-## 5. Deuxième priorité : construire un monde 2 complet
-
-Le meilleur test de l’architecture n’est plus un document, c’est un deuxième monde réel.
-
-Ordre recommandé : **La Montagne du Dragon**.
-
-### Objectifs
-
-- [ ] définir si le renderer générique suffit ou si un renderer spécialisé est réellement justifié ;
-- [ ] produire ses assets sans dépendance réseau ;
-- [ ] utiliser les IDs déjà existants ;
-- [ ] remplacer couverture et quatre stades placeholders ;
-- [ ] intégrer Flammèche ;
-- [ ] vérifier qu’aucune modification spécifique n’est requise dans `ParallaxScene` ;
-- [ ] valider le cache, les budgets et les mouvements réduits.
-
-### Porte de sortie
-
-Un deuxième monde complet doit pouvoir être livré principalement par contenu, assets et éventuellement un renderer déclaré, sans duplication du moteur Firefly.
-
-## 6. Remplacement progressif des placeholders
-
-Après validation du monde 2, poursuivre monde par monde :
-
-1. La Station Spatiale ;
-2. Le Village des Lutins ;
-3. Nature et découvertes ;
-4. L’Atelier créatif.
+## 4. Remplacement progressif des illustrations provisoires
 
 Pour chaque univers :
 
@@ -149,7 +94,7 @@ Pour chaque univers :
 
 Il n’est pas nécessaire de produire six mondes en parallèle.
 
-## 7. Illustrations de quêtes
+## 5. Illustrations de quêtes
 
 Le modèle métier 30 × 3 est déjà stable. Le chantier restant est surtout graphique et éditorial.
 
@@ -161,7 +106,7 @@ Le modèle métier 30 × 3 est déjà stable. Le chantier restant est surtout gr
 
 La production graphique ne doit pas provoquer une nouvelle refonte du domaine.
 
-## 8. PWA et finition mobile
+## 6. PWA et finition mobile
 
 Le socle PWA est consolidé. Les finitions restantes concernent surtout la qualité d’installation et les appareils réels.
 
@@ -169,12 +114,12 @@ Le socle PWA est consolidé. Les finitions restantes concernent surtout la quali
 - [ ] tester installation et mise à jour sur Safari iOS ;
 - [ ] tester reprise après changement de service worker ;
 - [ ] tester un premier lancement hors connexion après installation ;
-- [ ] mesurer les temps d’ouverture du chunk Firefly ;
+- [ ] mesurer les temps d’ouverture des six tableaux ;
 - [ ] vérifier le comportement après plusieurs versions mises en cache.
 
 Aucune deuxième stratégie de service worker ne doit être ajoutée pour résoudre ces points.
 
-## 9. Accessibilité et sécurité enfant
+## 7. Accessibilité et sécurité enfant
 
 Avant pilote élargi :
 
@@ -190,7 +135,7 @@ Avant pilote élargi :
 
 Les règles de `CHILD-SAFETY.md` et `CONTENT-GUIDELINES.md` restent les références produit.
 
-## 10. Audit avant pilote
+## 8. Audit avant pilote
 
 L’audit lourd n’est pas exécuté à chaque PR, mais devient obligatoire avant un jalon de diffusion.
 
@@ -210,7 +155,7 @@ npm run audit
 - vérification Vercel production ;
 - revue documentaire.
 
-## 11. Pilote familial
+## 9. Pilote familial
 
 Quand La Forêt et au moins un deuxième monde sont visuellement représentatifs :
 
@@ -225,7 +170,7 @@ Quand La Forêt et au moins un deuxième monde sont visuellement représentatifs
 
 Le pilote doit décider des priorités suivantes à partir de l’usage réel, pas déclencher automatiquement une nouvelle refonte générale.
 
-## 12. Évolutions de modèle possibles, mais non engagées
+## 10. Évolutions de modèle possibles, mais non engagées
 
 Le modèle V3 fonctionne actuellement sans les concepts suivants :
 
@@ -239,7 +184,7 @@ Ces sujets ne constituent **pas** une V4 planifiée.
 
 Ils ne doivent être ouverts que si un besoin utilisateur, une limite technique ou une migration concrète le justifie.
 
-## 13. Règle pour les prochaines PR
+## 11. Règle pour les prochaines PR
 
 Une PR future doit pouvoir répondre simplement à trois questions :
 

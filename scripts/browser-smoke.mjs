@@ -6,8 +6,8 @@ import puppeteer from 'puppeteer-core';
 const executablePath = process.env.CHROME_BIN ?? ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(existsSync);
 if (!executablePath) throw new Error('Chrome ou Chromium est requis.');
 
-const preview = spawn(process.execPath, [join(process.cwd(), 'node_modules', 'vite', 'bin', 'vite.js'), 'preview', '--host', '127.0.0.1'], { stdio: 'ignore' });
-const url = 'http://127.0.0.1:4173/Les-Petites-Quetes/';
+const preview = spawn(process.execPath, [join(process.cwd(), 'node_modules', 'vite', 'bin', 'vite.js'), 'preview', '--host', '127.0.0.1', '--strictPort'], { stdio: 'ignore' });
+const url = 'http://127.0.0.1:4173/';
 
 async function waitForPreview() {
   for (let attempt = 0; attempt < 40; attempt += 1) {
@@ -90,7 +90,16 @@ try {
   if (!(await page.$('[data-world-tile="world.firefly-forest"] .world-notification'))) throw new Error('Pastille forêt absente.');
   if (await page.$('[data-world-tile="world.space-station"] .world-notification')) throw new Error('Pastille indue sur la station.');
 
+  const worlds = await page.$$eval('[data-world-tile]', (tiles) => tiles.map((tile) => tile.dataset.worldTile));
+  for (const id of worlds) {
+    await page.click(`[data-world-tile="${id}"]`);
+    await page.waitForSelector(`[data-world-space="${id}"] .parallax-scene[data-world-id="${id}"]`);
+    if (await page.$('iframe')) throw new Error(`Contenu embarqué inattendu dans ${id}.`);
+    await clickButton(page, 'Tous les univers');
+    await page.waitForSelector('.world-tile-grid');
+  }
   await page.click('[data-world-tile="world.firefly-forest"]');
+  if (await page.$('[data-dev-scene-tools]')) throw new Error('Outils de développement visibles.');
   await clickButton(page, 'Mes quêtes');
   await page.click('.child-quest-card');
   await clickButton(page, 'Je commence');

@@ -32,7 +32,7 @@ Ils ne doivent pas être utilisés pour affirmer qu’une structure technique ex
 
 - [Sources et licences de La Forêt des Lucioles](./FIREFLY-FOREST-ASSETS.md)
 
-Ce document conserve notamment la provenance des ressources CC0 désormais embarquées localement dans le dépôt.
+Le document ci-dessus conserve les crédits du panorama retiré.
 
 ## 4. Décisions structurantes
 
@@ -62,8 +62,8 @@ Sont effectivement présents :
 - accueil familial, espace enfant et espace parent ;
 - PWA local-first ;
 - service worker unique généré au build ;
-- assets Firefly CC0 locaux ;
-- renderer générique + renderer diorama Firefly ;
+- deux registres distincts pour les illustrations et avatars
+- six tableaux en parallaxe.
 - CI GitHub essentielle ;
 - déploiement Vercel.
 

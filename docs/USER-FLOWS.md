@@ -271,21 +271,11 @@ Après chargement et mise en cache des ressources nécessaires :
 - la navigation applicative ne dépend pas d’un backend ;
 - les données métier restent dans IndexedDB ;
 - le service worker fournit les ressources locales mises en cache ;
-- une scène lourde chargée dynamiquement est mise en cache à sa première récupération ;
 - aucune image essentielle de La Forêt ne dépend d’un hôte externe.
 
-## 24. La Forêt des Lucioles
+## 24. Ouverture des univers
 
-Dans La Forêt :
-
-- le diorama illustré local est rendu par `FireflyForestDiorama` ;
-- la couche Three.js est chargée à la demande ;
-- la scène peut être agrandie hors mode compact ;
-- les quatre stades modifient le rendu ;
-- les mouvements réduits sont respectés ;
-- un fallback visuel existe pendant le chargement de la couche Three.js.
-
-Les autres mondes passent actuellement par le renderer parallaxe générique.
+L’enfant choisit un univers dans le carrefour. Le tableau affiche son stade actuel. Les onglets « Mes quêtes » et « Mon trésor » donnent accès aux actions et aux récompenses de cet univers.
 
 ## 25. Ce qui n’est pas un parcours actuel
 

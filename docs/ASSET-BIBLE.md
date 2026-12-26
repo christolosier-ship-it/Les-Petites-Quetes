@@ -14,22 +14,7 @@ Elle ne suppose pas que les six mondes possèdent déjà leur production graphiq
 
 ## 2. État actuel
 
-Le build valide actuellement **171 assets effectifs répartis dans trois registres** :
-
-```text
-src/assets/registry/assets.json
-src/assets/registry/avatars.json
-src/assets/registry/firefly-assets.json
-```
-
-La situation graphique est volontairement asymétrique :
-
-- les six univers, leurs quatre stades, les quêtes et de nombreuses récompenses disposent déjà d’identifiants stables ;
-- une partie importante de ces entrées pointe encore vers des SVG de placeholder ;
-- La Forêt des Lucioles possède un premier diorama illustré réellement intégré ;
-- les cinq images CC0 utilisées par ce diorama sont locales en WebP ;
-- la couche vivante de La Forêt est générée avec Three.js ;
-- les autres mondes utilisent actuellement le renderer parallaxe générique et leurs assets de stade enregistrés.
+Le registre de l’application contient 166 entrées. Les six avatars viennent de `src/assets/registry/avatars.json`. Les autres entrées viennent de `src/assets/registry/assets.json`. Plusieurs illustrations de quête ou de stade sont encore provisoires.
 
 Un placeholder enregistré et explicite est préférable à un faux statut « asset final » dans la documentation.
 
@@ -127,7 +112,7 @@ Les chemins bruts ne doivent pas devenir une seconde API d’assets parallèle.
 
 ## 8. Validation automatique
 
-`npm run check:assets` contrôle les trois registres.
+`npm run check:assets` contrôle les deux registres.
 
 Il vérifie notamment :
 
@@ -146,12 +131,12 @@ Ce contrôle fait partie de la CI GitHub essentielle.
 Le catalogue contient six avatars :
 
 ```text
-avatar.child.3-5.boy
-avatar.child.3-5.girl
-avatar.child.6-8.boy
-avatar.child.6-8.girl
-avatar.child.9-10.boy
-avatar.child.9-10.girl
+avatar.boy.3-5
+avatar.girl.3-5
+avatar.boy.6-8
+avatar.girl.6-8
+avatar.boy.9-10
+avatar.girl.9-10
 ```
 
 Règles :
@@ -188,50 +173,9 @@ Principes visuels :
 
 ## 11. Scènes de monde
 
-### Renderer générique
+Les six univers partagent le composant `ParallaxScene`. Chaque tableau affiche les calques du stade atteint par l’enfant. Les illustrations de fond sont encore provisoires et plusieurs univers partagent le même décor.
 
-Les mondes sans renderer spécialisé utilisent `GenericParallaxScene`.
-
-Une définition générique assemble des calques à profondeur variable et les révèle selon le stade de progression.
-
-Les assets doivent donc prévoir suffisamment de marge pour de petits déplacements sans révéler de bord vide.
-
-### La Forêt des Lucioles
-
-La Forêt utilise `FireflyForestDiorama`, composé de deux couches distinctes :
-
-```text
-FireflyForestIllustratedBackdrop
-+ FireflyForestScene (Three.js lazy)
-```
-
-Le décor 2.5D contient actuellement cinq ressources locales :
-
-```text
-public/worlds/firefly-forest/meadow.webp
-public/worlds/firefly-forest/cottage.webp
-public/worlds/firefly-forest/rustic-house.webp
-public/worlds/firefly-forest/tree-house.webp
-public/worlds/firefly-forest/foliage.webp
-```
-
-Elles sont enregistrées sous les IDs :
-
-```text
-world.firefly-forest.diorama-meadow
-world.firefly-forest.diorama-cottage
-world.firefly-forest.diorama-rustic-house
-world.firefly-forest.diorama-tree-house
-world.firefly-forest.diorama-foliage
-```
-
-La couche Three.js ne doit pas reconstruire un second décor concurrent. Elle porte actuellement :
-
-- l’enfant ;
-- Luma ;
-- les étoiles ;
-- la lune ;
-- les lucioles.
+Prévoir une marge autour des calques pour que les déplacements ne révèlent aucun bord vide.
 
 ## 12. États de progression
 
@@ -356,7 +300,7 @@ Exemples actuels :
 world.firefly-forest-cover
 world.dragon-mountain-stage-2
 quest.firefly.brush-teeth
-world.firefly-forest.diorama-cottage
+world.firefly-forest-stage-1
 ```
 
 Pour les nouveaux fichiers physiques, préférer :

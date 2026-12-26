@@ -297,16 +297,7 @@ Règles actuelles :
 
 ## 18. Scènes
 
-L’orchestrateur générique `ParallaxScene` sélectionne un renderer déclaré.
-
-Deux renderers existent :
-
-- `generic-parallax` ;
-- `firefly-diorama`.
-
-La Forêt des Lucioles combine un décor illustré local 2.5D et une couche Three.js chargée à la demande.
-
-Les autres mondes utilisent actuellement le renderer générique avec des assets de stade dont plusieurs sont encore des placeholders.
+Les six univers partagent le composant `ParallaxScene`. Chaque tableau affiche les calques du stade atteint par l’enfant. Les illustrations de fond sont encore provisoires et plusieurs univers partagent le même décor.
 
 Le mode mouvements réduits doit conserver toute information de progression sans dépendre du mouvement.
 

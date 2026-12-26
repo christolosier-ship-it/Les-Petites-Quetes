@@ -79,19 +79,7 @@ FamilyState V3 → données privées de la famille
 
 ### Scènes de monde
 
-`ParallaxScene` ne contient plus d’exception codée en dur pour un univers. Il choisit un renderer depuis `sceneRendererCatalog` :
-
-- `generic-parallax` est le renderer par défaut ;
-- `firefly-diorama` est le renderer spécialisé de La Forêt des Lucioles.
-
-La Forêt combine :
-
-- un décor illustré 2.5D local ;
-- des acteurs, étoiles, lune et lucioles rendus avec Three.js ;
-- un chargement différé de la couche Three.js ;
-- un comportement adapté aux mouvements réduits.
-
-Cette séparation permet de créer un second renderer spécialisé sans polluer l’orchestrateur générique.
+Les six univers partagent le composant `ParallaxScene`. Chaque tableau affiche les calques du stade atteint par l’enfant. Les illustrations de fond sont encore provisoires et plusieurs univers partagent le même décor.
 
 ## Données
 
@@ -118,9 +106,7 @@ La stratégie PWA est unique : le service worker est généré pendant le build 
 - aucun service worker n’est enregistré en développement ;
 - l’ancien `public/sw.js` n’existe plus ;
 - le precache ne contient que des ressources locales ;
-- les chunks dynamiques sont mis en cache à leur première utilisation ;
-- les assets graphiques utilisés par La Forêt sont embarqués dans le dépôt ;
-- Openclipart reste uniquement une provenance documentaire des ressources CC0, jamais une dépendance réseau d’exécution.
+- les tableaux utilisent les ressources locales du précache.
 
 Les assets applicatifs passent par le registre typé de `src/assets/registry` et par les contrôles de budget.
 
@@ -129,7 +115,6 @@ Les assets applicatifs passent par le registre typé de `src/assets/registry` et
 - React 18.3 ;
 - TypeScript 6 ;
 - Vite 8 ;
-- Three.js 0.185 pour la couche vivante de la Forêt ;
 - Vitest ;
 - IndexedDB ;
 - Vercel ;
@@ -217,6 +202,6 @@ Documents principaux :
 - [Parcours utilisateurs](./docs/USER-FLOWS.md)
 - [Sécurité enfant](./docs/CHILD-SAFETY.md)
 - [Règles éditoriales](./docs/CONTENT-GUIDELINES.md)
-- [Sources des assets de La Forêt](./docs/FIREFLY-FOREST-ASSETS.md)
+- [Archives du panorama de La Forêt](./docs/FIREFLY-FOREST-ASSETS.md)
 
 Les ADR conservent l’historique des décisions. Ils ne remplacent pas la documentation courante lorsqu’une architecture a depuis été implémentée ou consolidée.
