@@ -32,7 +32,7 @@ Ils ne doivent pas être utilisés pour affirmer qu’une structure technique ex
 
 - [Sources et licences de La Forêt des Lucioles](./FIREFLY-FOREST-ASSETS.md)
 
-Le document ci-dessus conserve les crédits du panorama retiré. Voir [Beyond Fable](./BEYOND-FABLE-INTEGRATION.md) pour le jeu actuel.
+Le document ci-dessus conserve les crédits du panorama retiré.
 
 ## 4. Décisions structurantes
 
@@ -63,7 +63,7 @@ Sont effectivement présents :
 - PWA local-first ;
 - service worker unique généré au build ;
 - deux registres distincts pour les illustrations et avatars
-- parallaxe générique et trois jeux reliés au carrefour.
+- six tableaux en parallaxe.
 - CI GitHub essentielle ;
 - déploiement Vercel.
 

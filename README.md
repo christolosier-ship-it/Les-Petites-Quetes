@@ -79,18 +79,7 @@ FamilyState V3 → données privées de la famille
 
 ### Scènes de monde
 
-`sceneRendererCatalog.ts` associe chaque univers à sa scène. Le carrefour affiche des aperçus sans démarrer les jeux.
-
-| Univers | Scène | Jeu |
-|---|---|---|
-| Forêt des Lucioles | `beyond-fable` | Beyond Fable |
-| Montagne du Dragon | `dragon-mountain-game` | Origin |
-| Village des Lutins | `vroom-scadoodles-game` | Vroom Scadoodles |
-| Station Spatiale, Nature et découvertes, Atelier créatif | `generic-parallax` | Aucun jeu lancé |
-
-Galaxy Explorer est disponible sous `/games/galaxy-explorer/index.html` après compilation. La Station Spatiale ne le lance pas encore.
-
-Les quatre jeux ont leurs sources dans `vendor/`. La commande `npm run prepare:games` produit les fichiers servis dans `public/games/` avant le démarrage et le build. Modifier les sources ou les scripts de préparation, car la prochaine génération remplacera les sorties.
+Les six univers partagent le composant `ParallaxScene`. Chaque tableau affiche les calques du stade atteint par l’enfant. Les illustrations de fond sont encore provisoires et plusieurs univers partagent le même décor.
 
 ## Données
 
@@ -117,8 +106,7 @@ La stratégie PWA est unique : le service worker est généré pendant le build 
 - aucun service worker n’est enregistré en développement ;
 - l’ancien `public/sw.js` n’existe plus ;
 - le precache ne contient que des ressources locales ;
-- les chunks dynamiques sont mis en cache à leur première utilisation ;
-- les fichiers lourds de Vroom et les ressources de Galaxy Explorer sont téléchargés à la demande.
+- les tableaux utilisent les ressources locales du précache.
 
 Les assets applicatifs passent par le registre typé de `src/assets/registry` et par les contrôles de budget.
 
@@ -215,6 +203,5 @@ Documents principaux :
 - [Sécurité enfant](./docs/CHILD-SAFETY.md)
 - [Règles éditoriales](./docs/CONTENT-GUIDELINES.md)
 - [Archives du panorama de La Forêt](./docs/FIREFLY-FOREST-ASSETS.md)
-- [Beyond Fable](./docs/BEYOND-FABLE-INTEGRATION.md) et [Origin](./docs/ORIGIN-INTEGRATION.md)
 
 Les ADR conservent l’historique des décisions. Ils ne remplacent pas la documentation courante lorsqu’une architecture a depuis été implémentée ou consolidée.

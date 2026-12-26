@@ -173,19 +173,9 @@ Principes visuels :
 
 ## 11. Scènes de monde
 
-### Renderer générique
+Les six univers partagent le composant `ParallaxScene`. Chaque tableau affiche les calques du stade atteint par l’enfant. Les illustrations de fond sont encore provisoires et plusieurs univers partagent le même décor.
 
-Les mondes sans renderer spécialisé utilisent `GenericParallaxScene`.
-
-Une définition générique assemble des calques à profondeur variable et les révèle selon le stade de progression.
-
-Les assets doivent donc prévoir suffisamment de marge pour de petits déplacements sans révéler de bord vide.
-
-### Jeux intégrés
-
-La Forêt des Lucioles ouvre Beyond Fable, la Montagne du Dragon ouvre Origin et le Village des Lutins ouvre Vroom Scadoodles. La Station Spatiale, Nature et découvertes et l’Atelier créatif utilisent encore la parallaxe générique.
-
-Les ressources propres aux jeux proviennent de `vendor/`. Leurs fichiers générés ne font pas partie des deux registres applicatifs.
+Prévoir une marge autour des calques pour que les déplacements ne révèlent aucun bord vide.
 
 ## 12. États de progression
 

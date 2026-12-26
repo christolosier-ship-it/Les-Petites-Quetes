@@ -182,7 +182,7 @@ Le catalogue intégré représente actuellement une « famille » par un `family
 - 90 `QuestTemplate` intégrés, soit une variante par tranche d’âge dans chaque famille ;
 - au moins 37 définitions de récompenses ;
 - 48 chapitres d’histoire ;
-- définitions de scènes génériques et catalogue de renderers.
+- définitions des calques de chaque scène.
 
 Ces contenus ne sont pas copiés dans `FamilyState`.
 
@@ -203,50 +203,9 @@ Les anciens identifiants documentaires `world.elven-village` et `world.creative-
 
 ## 10. Architecture des scènes
 
-### 10.1 Orchestrateur
+Les six univers partagent le composant `ParallaxScene`. Chaque tableau affiche les calques du stade atteint par l’enfant. Les illustrations de fond sont encore provisoires et plusieurs univers partagent le même décor.
 
-`ParallaxScene` est un dispatcher minimal :
-
-```text
-world.id
-→ sceneRendererForWorld(...)
-→ renderer déclaré
-```
-
-Il ne contient aucune branche du type :
-
-```ts
-if (world.id === 'world.firefly-forest') { ... }
-```
-
-### 10.2 Catalogue de renderers
-
-`sceneRendererCatalog.ts` associe chaque univers à sa scène. Le carrefour affiche des aperçus sans démarrer les jeux.
-
-| Univers | Scène | Jeu |
-|---|---|---|
-| Forêt des Lucioles | `beyond-fable` | Beyond Fable |
-| Montagne du Dragon | `dragon-mountain-game` | Origin |
-| Village des Lutins | `vroom-scadoodles-game` | Vroom Scadoodles |
-| Station Spatiale, Nature et découvertes, Atelier créatif | `generic-parallax` | Aucun jeu lancé |
-
-Galaxy Explorer est disponible sous `/games/galaxy-explorer/index.html` après compilation. La Station Spatiale ne le lance pas encore.
-
-Les quatre jeux ont leurs sources dans `vendor/`. La commande `npm run prepare:games` produit les fichiers servis dans `public/games/` avant le démarrage et le build. Modifier les sources ou les scripts de préparation, car la prochaine génération remplacera les sorties.
-
-### 10.3 Renderer générique
-
-`GenericParallaxScene` :
-
-- construit la définition de scène depuis le monde et ses assets de stade ;
-- filtre les calques selon le stade 0 à 3 ;
-- applique un léger déplacement au pointeur ;
-- coupe ce déplacement lorsque les mouvements sont réduits ;
-- résout les images via le registre d’assets.
-
-### 10.4 Jeux embarqués
-
-`BeyondFableForest` conserve son aperçu et sa légende. `ArcadeGame` partage le cadre de jeu entre Origin et Vroom. Les deux composants utilisent `useGameDisplay` pour restaurer le défilement en quittant le grand écran et charger leurs styles avec leur module.
+Le carrefour utilise le format compact. Les espaces enfant et parent affichent le tableau complet avec le stade propre au profil. Le déplacement des calques au pointeur est désactivé lorsque la réduction des mouvements est activée.
 
 ## 11. Assets
 
@@ -322,7 +281,7 @@ Le service worker :
 - met en cache les ressources locales récupérées au runtime ;
 - ne contient aucune liste d’hôtes graphiques externes.
 
-Les chunks dynamiques des scènes sont récupérés et cachés à la première ouverture.
+Les tableaux sont inclus dans le chargement initial.
 
 ## 15. Qualité et CI
 

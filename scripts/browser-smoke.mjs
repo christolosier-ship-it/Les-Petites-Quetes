@@ -90,10 +90,15 @@ try {
   if (!(await page.$('[data-world-tile="world.firefly-forest"] .world-notification'))) throw new Error('Pastille forêt absente.');
   if (await page.$('[data-world-tile="world.space-station"] .world-notification')) throw new Error('Pastille indue sur la station.');
 
-  await page.waitForSelector('[data-world-tile="world.dragon-mountain"] .arcade-game--compact');
-  if (await page.$('[data-world-tile] iframe')) throw new Error('Un aperçu a lancé un jeu.');
+  const worlds = await page.$$eval('[data-world-tile]', (tiles) => tiles.map((tile) => tile.dataset.worldTile));
+  for (const id of worlds) {
+    await page.click(`[data-world-tile="${id}"]`);
+    await page.waitForSelector(`[data-world-space="${id}"] .parallax-scene[data-world-id="${id}"]`);
+    if (await page.$('iframe')) throw new Error(`Contenu embarqué inattendu dans ${id}.`);
+    await clickButton(page, 'Tous les univers');
+    await page.waitForSelector('.world-tile-grid');
+  }
   await page.click('[data-world-tile="world.firefly-forest"]');
-  await page.waitForSelector('iframe[src="/games/beyond-fable/index.html"]');
   if (await page.$('[data-dev-scene-tools]')) throw new Error('Outils de développement visibles.');
   await clickButton(page, 'Mes quêtes');
   await page.click('.child-quest-card');

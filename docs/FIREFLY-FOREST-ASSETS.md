@@ -1,4 +1,4 @@
-> **Archive** — Ce document décrit le panorama retiré après son remplacement par [Beyond Fable](./BEYOND-FABLE-INTEGRATION.md). Les anciens fichiers restent dans l’historique Git.
+> **Archive** — Ce document décrit le panorama retiré. Les anciens fichiers restent dans l’historique Git.
 
 # La Forêt des Lucioles — sources d’assets
 

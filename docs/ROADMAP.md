@@ -65,31 +65,19 @@ Elle ne redessine pas un produit V4 théorique. Les briques déjà livrées sont
 - [x] lint bloquant à zéro warning ;
 - [x] contrôle des cycles ;
 - [x] contrôle des assets ;
-- [x] 85 tests automatisés ;
+- [x] tests automatisés ;
 - [x] budget de bundle ;
 - [x] CI GitHub essentielle, courte et lisible ;
 - [x] audit lourd conservé en commande séparée.
 
-## 3. Consolidation des scènes, acquise
+## 3. Socle commun des tableaux
 
-L’architecture permettant d’étendre les univers sans copier les exceptions du premier monde est maintenant en place.
-
-- [x] `ParallaxScene` réduit à un dispatcher ;
-- [x] catalogue déclaratif de renderers ;
-- [x] `GenericParallaxScene` commun ;
-- [x] Aperçus sans lancement de jeu dans le carrefour.
-- [x] Gestion commune du grand écran et du retour à la page.
+- [x] Un composant partagé par les six univers.
+- [x] Quatre stades de progression vérifiés pour chaque univers.
+- [x] Contrôle de l’ouverture des six tableaux dans le navigateur.
 - [x] Détection des modules déconnectés du point d’entrée pendant la CI.
 
-## 4. Jeux reliés aux univers
-
-La Forêt des Lucioles ouvre Beyond Fable, la Montagne du Dragon ouvre Origin et le Village des Lutins ouvre Vroom Scadoodles. La Station Spatiale, Nature et découvertes et l’Atelier créatif utilisent encore la parallaxe générique.
-
-## 5. Station Spatiale
-
-Galaxy Explorer est préparé par le build. La traduction et le raccordement à la Station restent à valider séparément.
-
-## 6. Remplacement progressif des illustrations provisoires
+## 4. Remplacement progressif des illustrations provisoires
 
 Pour chaque univers :
 
@@ -106,7 +94,7 @@ Pour chaque univers :
 
 Il n’est pas nécessaire de produire six mondes en parallèle.
 
-## 7. Illustrations de quêtes
+## 5. Illustrations de quêtes
 
 Le modèle métier 30 × 3 est déjà stable. Le chantier restant est surtout graphique et éditorial.
 
@@ -118,7 +106,7 @@ Le modèle métier 30 × 3 est déjà stable. Le chantier restant est surtout gr
 
 La production graphique ne doit pas provoquer une nouvelle refonte du domaine.
 
-## 8. PWA et finition mobile
+## 6. PWA et finition mobile
 
 Le socle PWA est consolidé. Les finitions restantes concernent surtout la qualité d’installation et les appareils réels.
 
@@ -126,12 +114,12 @@ Le socle PWA est consolidé. Les finitions restantes concernent surtout la quali
 - [ ] tester installation et mise à jour sur Safari iOS ;
 - [ ] tester reprise après changement de service worker ;
 - [ ] tester un premier lancement hors connexion après installation ;
-- [ ] mesurer les temps d’ouverture des jeux intégrés ;
+- [ ] mesurer les temps d’ouverture des six tableaux ;
 - [ ] vérifier le comportement après plusieurs versions mises en cache.
 
 Aucune deuxième stratégie de service worker ne doit être ajoutée pour résoudre ces points.
 
-## 9. Accessibilité et sécurité enfant
+## 7. Accessibilité et sécurité enfant
 
 Avant pilote élargi :
 
@@ -147,7 +135,7 @@ Avant pilote élargi :
 
 Les règles de `CHILD-SAFETY.md` et `CONTENT-GUIDELINES.md` restent les références produit.
 
-## 10. Audit avant pilote
+## 8. Audit avant pilote
 
 L’audit lourd n’est pas exécuté à chaque PR, mais devient obligatoire avant un jalon de diffusion.
 
@@ -167,7 +155,7 @@ npm run audit
 - vérification Vercel production ;
 - revue documentaire.
 
-## 11. Pilote familial
+## 9. Pilote familial
 
 Quand La Forêt et au moins un deuxième monde sont visuellement représentatifs :
 
@@ -182,7 +170,7 @@ Quand La Forêt et au moins un deuxième monde sont visuellement représentatifs
 
 Le pilote doit décider des priorités suivantes à partir de l’usage réel, pas déclencher automatiquement une nouvelle refonte générale.
 
-## 12. Évolutions de modèle possibles, mais non engagées
+## 10. Évolutions de modèle possibles, mais non engagées
 
 Le modèle V3 fonctionne actuellement sans les concepts suivants :
 
@@ -196,7 +184,7 @@ Ces sujets ne constituent **pas** une V4 planifiée.
 
 Ils ne doivent être ouverts que si un besoin utilisateur, une limite technique ou une migration concrète le justifie.
 
-## 13. Règle pour les prochaines PR
+## 11. Règle pour les prochaines PR
 
 Une PR future doit pouvoir répondre simplement à trois questions :
 

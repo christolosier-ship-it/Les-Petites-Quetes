@@ -271,14 +271,11 @@ Après chargement et mise en cache des ressources nécessaires :
 - la navigation applicative ne dépend pas d’un backend ;
 - les données métier restent dans IndexedDB ;
 - le service worker fournit les ressources locales mises en cache ;
-- une scène lourde chargée dynamiquement est mise en cache à sa première récupération ;
 - aucune image essentielle de La Forêt ne dépend d’un hôte externe.
 
 ## 24. Ouverture des univers
 
-La Forêt des Lucioles ouvre Beyond Fable, la Montagne du Dragon ouvre Origin et le Village des Lutins ouvre Vroom Scadoodles. La Station Spatiale, Nature et découvertes et l’Atelier créatif utilisent encore la parallaxe générique.
-
-Le carrefour ne lance aucun jeu. Ouvrir un univers permet de jouer en grand écran. Les récompenses et les chapitres suivent les quêtes de l’enfant.
+L’enfant choisit un univers dans le carrefour. Le tableau affiche son stade actuel. Les onglets « Mes quêtes » et « Mon trésor » donnent accès aux actions et aux récompenses de cet univers.
 
 ## 25. Ce qui n’est pas un parcours actuel
 
