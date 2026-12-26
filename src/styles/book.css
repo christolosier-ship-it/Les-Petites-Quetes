@@ -139,3 +139,12 @@ body {
   .workspace-header > h2 { text-align:center; }
   .quest-choice-grid label { flex-wrap:wrap; }
 }
+
+.family-spread .pending-art { width: 23%; max-width: 7rem; float: left; margin: 0 .8rem 0 0; }
+.family-spread section:first-child img { clip-path: inset(14% 0 0 round 1rem); }
+.paper-task img,.timeline-row .paper-task img { object-fit: contain; background:#fff8e9; }
+.picture-book.cover .book-profile { min-height: 2rem; }
+.house-stage .secret { width:14%; height:12%; }
+.house-magic { left:12%; top:54%; }
+.story-note { position:absolute; z-index:3; top:42%; left:10%; width:80%; background:#fff2cf; padding:1rem; color:#204633; border:2px solid #d59d48; border-radius:1rem; cursor:pointer; font-weight:800; }
+.living .scene-tools button:disabled { opacity:1; }

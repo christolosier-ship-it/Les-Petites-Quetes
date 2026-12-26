@@ -58,7 +58,7 @@ export function QuestLibraryPanel({ app }: QuestLibraryPanelProps) {
           <div className="quest-library-grid">
             {templates.map((template) => {
               const world = worldCatalog.find((candidate) => candidate.id === template.worldId)!;
-              const asset = getAsset(world.coverAssetId);
+              const asset = getAsset(template.illustrationId);
               return <Card key={template.id} className="quest-template-card"><img src={getAssetUrl(asset.id)} alt={asset.alt} /><div><span className="category-tag">{world.shortName} · {ageBand} ans</span><h4>{template.title}</h4><p>{template.instruction}</p></div><div className="button-row"><Button variant="secondary" onClick={() => choose(template, 'schedule')}>Préparer</Button><Button variant="quiet" onClick={() => choose(template, 'customize')}>Personnaliser</Button></div></Card>;
             })}
           </div>

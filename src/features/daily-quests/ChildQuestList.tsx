@@ -63,12 +63,11 @@ export function ChildQuestList({ app, childId, worldId }: ChildQuestListProps) {
   if (selected !== undefined) {
     const template = templateFor(selected);
     if (!template) return null;
-    const world = findWorldDefinition(template.worldId);
     const schedule = scheduleFor(selected);
     const currentStep = child?.ageBand === '3-5' ? template.steps[stepIndex] : undefined;
     return (
       <Card as="section" className="quest-detail" data-quest-detail>
-        <img src={getAssetUrl(world.coverAssetId)} alt={world.name} />
+        <img src={getAssetUrl(template.illustrationId)} alt="" />
         <p className="eyebrow">{schedule?.priority === 'optional' ? 'Quête à choisir' : 'Petite quête'}</p>
         <h3>{template.title}</h3><p className="quest-instruction">{template.instruction}</p>
         {currentStep && <Card className="single-step"><strong>Étape {stepIndex + 1}</strong><p>{currentStep.instruction}</p>{stepIndex < template.steps.length - 1 && <Button variant="secondary" onClick={() => setStepIndex((current) => current + 1)}>Étape suivante</Button>}</Card>}
@@ -92,7 +91,7 @@ export function ChildQuestList({ app, childId, worldId }: ChildQuestListProps) {
     const world = findWorldDefinition(q.worldId);
     return <button key={q.id} className="child-quest-card paper-task" data-occurrence-id={q.id}
       disabled={complete} onClick={() => openQuest(q.id)}>
-      <img src={getAssetUrl(world.coverAssetId)} alt="" />
+      <img src={getAssetUrl(template.illustrationId)} alt="" />
       <span><strong>{template.title}</strong>
         <small>{complete ? '✓ Validée' : q.status === 'validation-requested' ? 'En attente de ton adulte'
           : scheduleFor(q)?.priority === 'optional' ? 'À choisir' : world.shortName}</small>

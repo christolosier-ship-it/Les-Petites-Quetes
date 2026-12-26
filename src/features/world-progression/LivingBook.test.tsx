@@ -30,6 +30,8 @@ describe('Livre et progression', () => {
       rerender(scene(count));
       expect(container.querySelectorAll('.room-cover')).toHaveLength(covers);
     }
+    fireEvent.click(screen.getByRole('button', { name: 'Le fauteuil' }));
+    expect(screen.getByText(/Papi raconte/)).toBeInTheDocument();
     expect(screen.getByText('Ton tableau est complet !')).toBeInTheDocument();
   });
 });

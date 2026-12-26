@@ -35,7 +35,7 @@ export function ChildWorldSpace({ app, childId, worldId, onBack, onHome, onJourn
       </header>
       <TabBar tabs={tabs} active={tab} onChange={setTab} label={`Navigation ${world.name}`} />
       <div className="workspace-content">
-        {tab === 'world' && <WorldView app={app} childId={childId} worldId={worldId} onJournal={onJournal} compact />}
+        {tab === 'world' && <WorldView app={app} childId={childId} worldId={worldId} onJournal={onJournal} onBack={onBack} compact />}
         {tab === 'quests' && <ChildQuestList app={app} childId={childId} worldId={worldId} />}
         {tab === 'treasure' && <TreasurePanel app={app} childId={childId} worldId={worldId} />}
       </div>

@@ -1,3 +1,4 @@
+import { getAssetUrl } from '../../assets/registry/catalog';
 import type { FamilyAppController } from '../../app/controller/FamilyAppController';
 import { Button } from '../../components/primitives/Button';
 import { Card } from '../../components/primitives/Card';
@@ -71,7 +72,7 @@ export function ParentTodayPanel({ app, onManage }: ParentTodayPanelProps) {
             : 'heure inconnue';
           return (
             <Card key={item.id} className="action-card">
-              <div><strong>{quest?.title ?? 'Quête'}</strong><p>{child?.displayName} · demande à {requestedAt}</p><small>{quest?.instruction}</small></div>
+              <div>{quest && <img className="pending-art" alt="" src={getAssetUrl(quest.illustrationId)} />}<strong>{quest?.title ?? 'Quête'}</strong><p>{child?.displayName} · demande à {requestedAt}</p><small>{quest?.instruction}</small></div>
               <div className="button-row"><Button onClick={() => void app.approveQuest(item.id)}>Valider</Button><Button variant="secondary" onClick={() => void app.requestJointReview(item.id)}>Regarder ensemble</Button><Button variant="quiet" onClick={() => void app.requestAnotherStep(item.id)}>Petite étape restante</Button></div>
             </Card>
           );

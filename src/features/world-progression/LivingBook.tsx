@@ -10,6 +10,7 @@ interface Props {
   childId: string;
   world: WorldDefinition;
   count: number;
+  onBack?: (() => void) | undefined;
   onJournal: (() => void) | undefined;
 }
 
@@ -19,8 +20,9 @@ const milestones = [
   [90, 'Troisième extension'], [120, 'Quatrième extension'], [150, 'Tableau complet'],
 ] as const;
 
-export function LivingBook({ app, childId, world, count, onJournal }: Props) {
+export function LivingBook({ app, childId, world, count, onJournal, onBack }: Props) {
   const [editing, setEditing] = useState(false);
+  const [surprise, setSurprise] = useState('');
   const [spark, setSpark] = useState(0);
   const settings = app.state.settings;
   const key = childId + ':' + world.id;
@@ -42,12 +44,23 @@ export function LivingBook({ app, childId, world, count, onJournal }: Props) {
         {rooms < 4 && <div className="room-cover attic">Grenier · 120</div>}
         {rooms < 3 && <div className="room-cover bedroom">Chambres · 90</div>}
         {rooms < 2 && <div className="room-cover cellar">Réserve · 60</div>}
+        <button className="hit paper-back" aria-label="Retour à la carte" onClick={onBack} />
+        {([
+          [30, 25, 56, 'La poêle', 'La crêpe a fait trois tours avant de retomber dans la poêle !'],
+          [60, 33, 75, 'La réserve', 'Une souris a rangé les noisettes par taille.'],
+          [90, 38, 37, 'Le lit', 'Chut… un souriceau rêve de confiture.'],
+          [120, 45, 16, 'Le grenier', 'Une étoile s’est glissée entre deux livres.'],
+          [150, 69, 57, 'Le fauteuil', 'Papi raconte le premier goûter de la famille.'],
+        ] as const).map(([goal, x, y, label, story]) => count >= goal && <button key={goal} className="hit secret"
+          style={{ left: x + '%', top: y + '%' }} aria-label={label}
+          onClick={() => { setSpark(value => value + 1); setSurprise(story); }} />)}
+        {surprise && <button className="story-note" onClick={() => setSurprise('')}>{surprise} ×</button>}
         <button className="hit paper-journal" aria-label="Mon carnet" onClick={onJournal} />
       </>}
       {count >= 5 && decoration !== 'none' && <div className="garland" aria-hidden="true">
         {Array.from({ length: 9 }, (_, i) => <span key={i} style={{ marginTop: Math.sin(i * Math.PI / 8) * 18 }}>{decoration === 'stars' ? '★' : '✿'}</span>)}
       </div>}
-      {count >= 1 && <button className="magic" aria-label="Faire briller le décor" onClick={() => setSpark(value => value + 1)}>✦</button>}
+      {count >= 1 && <button className={expanded ? "magic house-magic" : "magic"} aria-label="Faire briller le décor" onClick={() => setSpark(value => value + 1)}>✦</button>}
       {count >= 20 && <span className="little-friend" aria-label="Un nouvel ami" role="img">{house ? '🐭' : '🐦'}</span>}
       {spark > 0 && <div className="shower" key={spark} aria-hidden="true">
         {Array.from({ length: count >= 10 ? 15 : 3 }, (_, i) => <i key={i} style={{ left: (i * 37 + 8) % 93 + '%', animationDelay: i * 0.06 + 's' }}>★</i>)}
