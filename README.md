@@ -79,19 +79,18 @@ FamilyState V3 → données privées de la famille
 
 ### Scènes de monde
 
-`ParallaxScene` ne contient plus d’exception codée en dur pour un univers. Il choisit un renderer depuis `sceneRendererCatalog` :
+`sceneRendererCatalog.ts` associe chaque univers à sa scène. Le carrefour affiche des aperçus sans démarrer les jeux.
 
-- `generic-parallax` est le renderer par défaut ;
-- `firefly-diorama` est le renderer spécialisé de La Forêt des Lucioles.
+| Univers | Scène | Jeu |
+|---|---|---|
+| Forêt des Lucioles | `beyond-fable` | Beyond Fable |
+| Montagne du Dragon | `dragon-mountain-game` | Origin |
+| Village des Lutins | `vroom-scadoodles-game` | Vroom Scadoodles |
+| Station Spatiale, Nature et découvertes, Atelier créatif | `generic-parallax` | Aucun jeu lancé |
 
-La Forêt combine :
+Galaxy Explorer est disponible sous `/games/galaxy-explorer/index.html` après compilation. La Station Spatiale ne le lance pas encore.
 
-- un décor illustré 2.5D local ;
-- des acteurs, étoiles, lune et lucioles rendus avec Three.js ;
-- un chargement différé de la couche Three.js ;
-- un comportement adapté aux mouvements réduits.
-
-Cette séparation permet de créer un second renderer spécialisé sans polluer l’orchestrateur générique.
+Les quatre jeux ont leurs sources dans `vendor/`. La commande `npm run prepare:games` produit les fichiers servis dans `public/games/` avant le démarrage et le build. Modifier les sources ou les scripts de préparation, car la prochaine génération remplacera les sorties.
 
 ## Données
 
@@ -119,8 +118,7 @@ La stratégie PWA est unique : le service worker est généré pendant le build 
 - l’ancien `public/sw.js` n’existe plus ;
 - le precache ne contient que des ressources locales ;
 - les chunks dynamiques sont mis en cache à leur première utilisation ;
-- les assets graphiques utilisés par La Forêt sont embarqués dans le dépôt ;
-- Openclipart reste uniquement une provenance documentaire des ressources CC0, jamais une dépendance réseau d’exécution.
+- les fichiers lourds de Vroom et les ressources de Galaxy Explorer sont téléchargés à la demande.
 
 Les assets applicatifs passent par le registre typé de `src/assets/registry` et par les contrôles de budget.
 
@@ -129,7 +127,6 @@ Les assets applicatifs passent par le registre typé de `src/assets/registry` et
 - React 18.3 ;
 - TypeScript 6 ;
 - Vite 8 ;
-- Three.js 0.185 pour la couche vivante de la Forêt ;
 - Vitest ;
 - IndexedDB ;
 - Vercel ;
@@ -217,6 +214,7 @@ Documents principaux :
 - [Parcours utilisateurs](./docs/USER-FLOWS.md)
 - [Sécurité enfant](./docs/CHILD-SAFETY.md)
 - [Règles éditoriales](./docs/CONTENT-GUIDELINES.md)
-- [Sources des assets de La Forêt](./docs/FIREFLY-FOREST-ASSETS.md)
+- [Archives du panorama de La Forêt](./docs/FIREFLY-FOREST-ASSETS.md)
+- [Beyond Fable](./docs/BEYOND-FABLE-INTEGRATION.md) et [Origin](./docs/ORIGIN-INTEGRATION.md)
 
 Les ADR conservent l’historique des décisions. Ils ne remplacent pas la documentation courante lorsqu’une architecture a depuis été implémentée ou consolidée.

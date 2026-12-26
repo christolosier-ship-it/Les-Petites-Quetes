@@ -53,7 +53,7 @@ Elle ne redessine pas un produit V4 théorique. Les briques déjà livrées sont
 - [x] service worker unique généré au build ;
 - [x] aucun SW enregistré en développement ;
 - [x] cache limité aux ressources locales ;
-- [x] assets du diorama Firefly rapatriés dans le dépôt ;
+- [x] ancien panorama Firefly retiré du précache ;
 - [x] suppression de GitHub Pages ;
 - [x] previews Vercel sur branches/PR ;
 - [x] production Vercel sur `main` ;
@@ -77,62 +77,19 @@ L’architecture permettant d’étendre les univers sans copier les exceptions 
 - [x] `ParallaxScene` réduit à un dispatcher ;
 - [x] catalogue déclaratif de renderers ;
 - [x] `GenericParallaxScene` commun ;
-- [x] `FireflyForestDiorama` spécialisé ;
-- [x] `FireflyForestScene` limité à la couche Three.js vivante ;
-- [x] décor illustré séparé des acteurs ;
-- [x] CSS générique séparé du CSS Firefly ;
-- [x] suppression des anciens objets Three.js de décor inutilisés ;
-- [x] suppression de la logique `sparkleGroups` morte.
+- [x] Aperçus sans lancement de jeu dans le carrefour.
+- [x] Gestion commune du grand écran et du retour à la page.
+- [x] Détection des modules déconnectés du point d’entrée pendant la CI.
 
-Le prochain monde spécialisé ne doit pas réintroduire de `if (world.id === ...)` dans l’orchestrateur.
+## 4. Jeux reliés aux univers
 
-## 4. Prochain lot prioritaire : finir La Forêt des Lucioles
+La Forêt des Lucioles ouvre Beyond Fable, la Montagne du Dragon ouvre Origin et le Village des Lutins ouvre Vroom Scadoodles. La Station Spatiale, Nature et découvertes et l’Atelier créatif utilisent encore la parallaxe générique.
 
-La Forêt est le premier monde ayant dépassé le stade du placeholder générique. Elle doit maintenant devenir la référence qualitative du projet.
+## 5. Station Spatiale
 
-### À faire
+Galaxy Explorer est préparé par le build. La traduction et le raccordement à la Station restent à valider séparément.
 
-- [ ] harmoniser définitivement le style entre décor illustré, enfant et Luma ;
-- [ ] remplacer les éléments visuels encore provisoires de la Forêt ;
-- [ ] vérifier les quatre stades visuellement à taille réelle ;
-- [ ] vérifier le plein écran sur smartphone et tablette ;
-- [ ] contrôler les mouvements réduits ;
-- [ ] contrôler le fonctionnement hors ligne après première ouverture ;
-- [ ] vérifier les performances sur appareil iOS modeste ;
-- [ ] supprimer toute ressource Firefly restante qui ne contribue plus au rendu final.
-
-### Porte de sortie
-
-La Forêt doit pouvoir servir de référence visuelle et technique sans documentation spéciale nécessaire pour comprendre ses exceptions.
-
-## 5. Deuxième priorité : construire un monde 2 complet
-
-Le meilleur test de l’architecture n’est plus un document, c’est un deuxième monde réel.
-
-Ordre recommandé : **La Montagne du Dragon**.
-
-### Objectifs
-
-- [ ] définir si le renderer générique suffit ou si un renderer spécialisé est réellement justifié ;
-- [ ] produire ses assets sans dépendance réseau ;
-- [ ] utiliser les IDs déjà existants ;
-- [ ] remplacer couverture et quatre stades placeholders ;
-- [ ] intégrer Flammèche ;
-- [ ] vérifier qu’aucune modification spécifique n’est requise dans `ParallaxScene` ;
-- [ ] valider le cache, les budgets et les mouvements réduits.
-
-### Porte de sortie
-
-Un deuxième monde complet doit pouvoir être livré principalement par contenu, assets et éventuellement un renderer déclaré, sans duplication du moteur Firefly.
-
-## 6. Remplacement progressif des placeholders
-
-Après validation du monde 2, poursuivre monde par monde :
-
-1. La Station Spatiale ;
-2. Le Village des Lutins ;
-3. Nature et découvertes ;
-4. L’Atelier créatif.
+## 6. Remplacement progressif des illustrations provisoires
 
 Pour chaque univers :
 
@@ -169,7 +126,7 @@ Le socle PWA est consolidé. Les finitions restantes concernent surtout la quali
 - [ ] tester installation et mise à jour sur Safari iOS ;
 - [ ] tester reprise après changement de service worker ;
 - [ ] tester un premier lancement hors connexion après installation ;
-- [ ] mesurer les temps d’ouverture du chunk Firefly ;
+- [ ] mesurer les temps d’ouverture des jeux intégrés ;
 - [ ] vérifier le comportement après plusieurs versions mises en cache.
 
 Aucune deuxième stratégie de service worker ne doit être ajoutée pour résoudre ces points.

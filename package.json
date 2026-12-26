@@ -7,9 +7,10 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "predev": "node scripts/materialize-origin-game.mjs && node scripts/materialize-beyond-fable.mjs && node scripts/materialize-vroom-scadoodles.mjs && node scripts/materialize-galaxy-explorer.mjs",
+    "prepare:games": "node scripts/materialize-origin-game.mjs && node scripts/materialize-beyond-fable.mjs && node scripts/materialize-vroom-scadoodles.mjs && node scripts/materialize-galaxy-explorer.mjs",
+    "predev": "npm run prepare:games",
     "dev": "vite --host 0.0.0.0",
-    "prebuild": "node scripts/materialize-origin-game.mjs && node scripts/materialize-beyond-fable.mjs && node scripts/materialize-vroom-scadoodles.mjs && node scripts/materialize-galaxy-explorer.mjs",
+    "prebuild": "npm run prepare:games",
     "build": "tsc -b && vite build && node scripts/generate-service-worker.mjs && npm run check:bundle",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "eslint . --max-warnings=0",
@@ -29,8 +30,7 @@
   },
   "dependencies": {
     "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "three": "0.185.1"
+    "react-dom": "18.3.1"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -40,7 +40,6 @@
     "@types/node": "25.6.2",
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
-    "@types/three": "0.185.4",
     "@vitejs/plugin-react": "6.0.3",
     "@vitest/coverage-v8": "4.1.10",
     "eslint": "10.7.0",

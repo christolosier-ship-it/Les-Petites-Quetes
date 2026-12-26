@@ -42,7 +42,6 @@ Les données familiales ne sont jamais mélangées aux catalogues intégrés.
 - TypeScript 6 en mode strict ;
 - Vite 8 ;
 - Vitest ;
-- Three.js 0.185 pour le renderer vivant de La Forêt des Lucioles ;
 - IndexedDB pour la persistance ;
 - Node.js 24 pour l’installation, la CI et le build ;
 - Vercel pour previews et production.
@@ -222,16 +221,18 @@ if (world.id === 'world.firefly-forest') { ... }
 
 ### 10.2 Catalogue de renderers
 
-`sceneRendererCatalog.ts` connaît les associations monde-renderer.
+`sceneRendererCatalog.ts` associe chaque univers à sa scène. Le carrefour affiche des aperçus sans démarrer les jeux.
 
-Renderers disponibles :
+| Univers | Scène | Jeu |
+|---|---|---|
+| Forêt des Lucioles | `beyond-fable` | Beyond Fable |
+| Montagne du Dragon | `dragon-mountain-game` | Origin |
+| Village des Lutins | `vroom-scadoodles-game` | Vroom Scadoodles |
+| Station Spatiale, Nature et découvertes, Atelier créatif | `generic-parallax` | Aucun jeu lancé |
 
-- `generic-parallax` ;
-- `firefly-diorama`.
+Galaxy Explorer est disponible sous `/games/galaxy-explorer/index.html` après compilation. La Station Spatiale ne le lance pas encore.
 
-Tous les mondes utilisent `generic-parallax` par défaut. La Forêt déclare l’override `firefly-diorama`.
-
-Un futur monde spécialisé doit ajouter un renderer et une association dans ce catalogue, sans ajouter une exception à `ParallaxScene`.
+Les quatre jeux ont leurs sources dans `vendor/`. La commande `npm run prepare:games` produit les fichiers servis dans `public/games/` avant le démarrage et le build. Modifier les sources ou les scripts de préparation, car la prochaine génération remplacera les sorties.
 
 ### 10.3 Renderer générique
 
@@ -243,51 +244,13 @@ Un futur monde spécialisé doit ajouter un renderer et une association dans ce 
 - coupe ce déplacement lorsque les mouvements sont réduits ;
 - résout les images via le registre d’assets.
 
-### 10.4 Renderer de La Forêt
+### 10.4 Jeux embarqués
 
-`FireflyForestDiorama` porte la composition spécifique de La Forêt :
-
-- décor illustré 2.5D ;
-- parallaxe illustré ;
-- plein écran ;
-- chargement lazy de la couche Three.js ;
-- fallback visuel pendant le chargement.
-
-`FireflyForestScene` ne porte plus le décor général. Sa responsabilité est limitée à la couche Three.js vivante :
-
-- enfant ;
-- Luma ;
-- étoiles ;
-- lune ;
-- lucioles ;
-- animation de ces éléments.
-
-Les anciens constructeurs Three.js d’arbres, champignons, lanterne, banc et la logique `sparkleGroups` ont été supprimés.
-
-### 10.5 CSS
-
-- `world.css` contient les styles communs ;
-- `firefly-world.css` contient les styles spécifiques au diorama de La Forêt.
-
-Un nouveau renderer spécialisé ne doit pas déposer ses règles visuelles dans le CSS générique.
+`BeyondFableForest` conserve son aperçu et sa légende. `ArcadeGame` partage le cadre de jeu entre Origin et Vroom. Les deux composants utilisent `useGameDisplay` pour restaurer le défilement en quittant le grand écran et charger leurs styles avec leur module.
 
 ## 11. Assets
 
-Tous les composants doivent utiliser des identifiants d’assets et `getAssetUrl` lorsque l’asset appartient au registre.
-
-Le registre courant fusionne :
-
-- `assets.json` ;
-- `avatars.json` ;
-- `firefly-assets.json`.
-
-Les cinq ressources CC0 illustrées actuellement utilisées dans le diorama Firefly sont locales dans :
-
-```text
-public/worlds/firefly-forest/
-```
-
-Aucune image du décor Firefly n’est téléchargée depuis Openclipart à l’exécution.
+`assets.json` contient les illustrations et l’icône. `avatars.json` est la seule source des avatars. Le contrôle `check:assets` refuse les doublons dans chaque fichier et entre les fichiers. Les composants utilisent `getAssetUrl` pour ces ressources.
 
 ## 12. Persistance et schéma
 
@@ -359,7 +322,7 @@ Le service worker :
 - met en cache les ressources locales récupérées au runtime ;
 - ne contient aucune liste d’hôtes graphiques externes.
 
-Les chunks dynamiques, dont Three.js/Firefly, sont récupérés et cachés à la première ouverture.
+Les chunks dynamiques des scènes sont récupérés et cachés à la première ouverture.
 
 ## 15. Qualité et CI
 

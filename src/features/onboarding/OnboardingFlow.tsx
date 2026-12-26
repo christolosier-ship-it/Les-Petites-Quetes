@@ -1,3 +1,4 @@
+import { appCopy } from '../../content/validation/appCopy';
 import { useState, type FormEvent } from 'react';
 import type { FamilyAppController } from '../../app/controller/FamilyAppController';
 import { AvatarImage } from '../../components/profile/AvatarImage';
@@ -59,8 +60,8 @@ export function OnboardingFlow({ app, onComplete }: OnboardingFlowProps) {
         <p className="eyebrow">Première aventure · étape {step + 1} sur 3</p>
         {step === 0 && (
           <div className="stack">
-            <h2>Bienvenue dans Les Petites Quêtes</h2>
-            <p>Les petites actions font grandir six univers, chacun avec sa mascotte et ses aventures.</p>
+            <h2>{appCopy.welcomeTitle}</h2>
+            <p>{appCopy.welcomeBody}</p>
             <ul className="gentle-list"><li>Aucun compte, aucune publicité.</li><li>Aucun classement ni série à préserver.</li><li>Les données restent sur cet appareil.</li></ul>
             <label className="toggle-row"><span>Je confirme un usage familial privé.</span><input type="checkbox" checked={privateUseConfirmed} onChange={(event) => setPrivateUseConfirmed(event.target.checked)} /></label>
             <Button disabled={!privateUseConfirmed} onClick={() => setStep(1)}>Créer le premier profil</Button>

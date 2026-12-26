@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useGameDisplay } from './useGameDisplay';
 import type { WorldSceneRendererProps } from './WorldSceneProps';
 import '../../styles/beyond-fable-frame.css';
 
@@ -18,16 +18,7 @@ function BeyondFablePreview({ name, focus }: { readonly name: string; readonly f
 }
 
 export function BeyondFableForest({ world, compact = false }: WorldSceneRendererProps) {
-  const [expanded, setExpanded] = useState(false);
-
-  useEffect(() => {
-    if (!expanded) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [expanded]);
+  const { expanded, frameRef, toggle } = useGameDisplay();
 
   if (compact) {
     return (
@@ -45,6 +36,7 @@ export function BeyondFableForest({ world, compact = false }: WorldSceneRenderer
     >
       <div className="beyond-fable-scene__viewport">
         <iframe
+          ref={frameRef}
           className="beyond-fable-scene__frame"
           src="/games/beyond-fable/index.html"
           title={`${world.name} · Beyond Fable`}
@@ -57,7 +49,8 @@ export function BeyondFableForest({ world, compact = false }: WorldSceneRenderer
         type="button"
         className="beyond-fable-scene__expand"
         aria-label={expanded ? 'Quitter le grand écran' : 'Mettre Beyond Fable en grand écran'}
-        onClick={() => setExpanded((value) => !value)}
+        aria-pressed={expanded}
+        onClick={toggle}
       >
         <span aria-hidden="true">{expanded ? '✕' : '⛶'}</span>
         <span>{expanded ? 'Réduire' : 'Grand écran'}</span>

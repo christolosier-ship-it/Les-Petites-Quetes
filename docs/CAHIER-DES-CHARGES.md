@@ -299,14 +299,7 @@ Règles actuelles :
 
 L’orchestrateur générique `ParallaxScene` sélectionne un renderer déclaré.
 
-Deux renderers existent :
-
-- `generic-parallax` ;
-- `firefly-diorama`.
-
-La Forêt des Lucioles combine un décor illustré local 2.5D et une couche Three.js chargée à la demande.
-
-Les autres mondes utilisent actuellement le renderer générique avec des assets de stade dont plusieurs sont encore des placeholders.
+La Forêt des Lucioles ouvre Beyond Fable, la Montagne du Dragon ouvre Origin et le Village des Lutins ouvre Vroom Scadoodles. La Station Spatiale, Nature et découvertes et l’Atelier créatif utilisent encore la parallaxe générique.
 
 Le mode mouvements réduits doit conserver toute information de progression sans dépendre du mouvement.
 

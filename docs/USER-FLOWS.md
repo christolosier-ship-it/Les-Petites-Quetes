@@ -274,18 +274,11 @@ Après chargement et mise en cache des ressources nécessaires :
 - une scène lourde chargée dynamiquement est mise en cache à sa première récupération ;
 - aucune image essentielle de La Forêt ne dépend d’un hôte externe.
 
-## 24. La Forêt des Lucioles
+## 24. Ouverture des univers
 
-Dans La Forêt :
+La Forêt des Lucioles ouvre Beyond Fable, la Montagne du Dragon ouvre Origin et le Village des Lutins ouvre Vroom Scadoodles. La Station Spatiale, Nature et découvertes et l’Atelier créatif utilisent encore la parallaxe générique.
 
-- le diorama illustré local est rendu par `FireflyForestDiorama` ;
-- la couche Three.js est chargée à la demande ;
-- la scène peut être agrandie hors mode compact ;
-- les quatre stades modifient le rendu ;
-- les mouvements réduits sont respectés ;
-- un fallback visuel existe pendant le chargement de la couche Three.js.
-
-Les autres mondes passent actuellement par le renderer parallaxe générique.
+Le carrefour ne lance aucun jeu. Ouvrir un univers permet de jouer en grand écran. Les récompenses et les chapitres suivent les quêtes de l’enfant.
 
 ## 25. Ce qui n’est pas un parcours actuel
 

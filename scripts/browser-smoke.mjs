@@ -6,8 +6,8 @@ import puppeteer from 'puppeteer-core';
 const executablePath = process.env.CHROME_BIN ?? ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(existsSync);
 if (!executablePath) throw new Error('Chrome ou Chromium est requis.');
 
-const preview = spawn(process.execPath, [join(process.cwd(), 'node_modules', 'vite', 'bin', 'vite.js'), 'preview', '--host', '127.0.0.1'], { stdio: 'ignore' });
-const url = 'http://127.0.0.1:4173/Les-Petites-Quetes/';
+const preview = spawn(process.execPath, [join(process.cwd(), 'node_modules', 'vite', 'bin', 'vite.js'), 'preview', '--host', '127.0.0.1', '--strictPort'], { stdio: 'ignore' });
+const url = 'http://127.0.0.1:4173/';
 
 async function waitForPreview() {
   for (let attempt = 0; attempt < 40; attempt += 1) {
@@ -90,7 +90,11 @@ try {
   if (!(await page.$('[data-world-tile="world.firefly-forest"] .world-notification'))) throw new Error('Pastille forêt absente.');
   if (await page.$('[data-world-tile="world.space-station"] .world-notification')) throw new Error('Pastille indue sur la station.');
 
+  await page.waitForSelector('[data-world-tile="world.dragon-mountain"] .arcade-game--compact');
+  if (await page.$('[data-world-tile] iframe')) throw new Error('Un aperçu a lancé un jeu.');
   await page.click('[data-world-tile="world.firefly-forest"]');
+  await page.waitForSelector('iframe[src="/games/beyond-fable/index.html"]');
+  if (await page.$('[data-dev-scene-tools]')) throw new Error('Outils de développement visibles.');
   await clickButton(page, 'Mes quêtes');
   await page.click('.child-quest-card');
   await clickButton(page, 'Je commence');
