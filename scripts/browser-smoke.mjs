@@ -81,12 +81,13 @@ try {
   await clickButton(page, 'Créer le premier profil');
   await page.type('input[maxlength="30"]', 'Maddie');
   await clickButton(page, 'Continuer');
+  await page.waitForSelector('input[pattern="[0-9]{4}"]');
   await page.type('input[pattern="[0-9]{4}"]', '1234');
   await clickButton(page, 'Ouvrir les univers');
   await page.waitForSelector('.world-tile-grid');
 
   const tileCount = await page.$$eval('[data-world-tile]', (tiles) => tiles.length);
-  if (tileCount !== 6) throw new Error(`Six univers attendus, ${tileCount} trouvés.`);
+  if (tileCount !== 8) throw new Error(`Huit univers attendus, ${tileCount} trouvés.`);
   if (!(await page.$('[data-world-tile="world.firefly-forest"] .world-notification'))) throw new Error('Pastille forêt absente.');
   if (await page.$('[data-world-tile="world.space-station"] .world-notification')) throw new Error('Pastille indue sur la station.');
 
@@ -108,6 +109,10 @@ try {
 
   await clickButton(page, 'Accueil');
   await clickButton(page, 'Espace parent');
+  await page.waitForSelector('input[pattern="[0-9]{4}"]');
+  await page.type('input[pattern="[0-9]{4}"]', '1234');
+  await clickButton(page, 'Ouvrir');
+  await waitForText(page, 'À valider en famille');
   await clickButton(page, 'Valider');
   await waitForText(page, 'Aucune demande en attente');
 
@@ -132,7 +137,11 @@ try {
   await clickLabel(page, 'Nais');
   await clickButton(page, 'Ajouter la quête');
 
-  const state = await readState(page);
+  let state = await readState(page);
+  for (let attempt = 0; attempt < 30 && !state.occurrences.some(item => item.questTemplateId === 'family.morning.dress.6-8'); attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    state = await readState(page);
+  }
   const variants = new Set(state.occurrences.filter((item) => item.questFamilyId === 'family.morning.dress').map((item) => item.questTemplateId));
   if (!variants.has('family.morning.dress.3-5') || !variants.has('family.morning.dress.6-8')) throw new Error('Variantes d’âge incomplètes.');
 

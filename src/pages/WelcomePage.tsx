@@ -1,37 +1,29 @@
-import { appCopy } from '../content/validation/appCopy';
 import type { FamilyAppController } from '../app/controller/FamilyAppController';
-import { Button } from '../components/primitives/Button';
-import { Card } from '../components/primitives/Card';
 
 interface WelcomePageProps {
   readonly app: FamilyAppController;
-  readonly onOpenChild: () => void;
+  readonly onOpenChild: (journal: boolean) => void;
   readonly onOpenParent: () => void;
 }
 
 export function WelcomePage({ app, onOpenChild, onOpenParent }: WelcomePageProps) {
-  const activeChildren = app.state.children.filter((child) => !child.isArchived && child.deletedAt === undefined);
-  const available = app.state.occurrences.filter((item) => item.deletedAt === undefined && item.status === 'available').length;
-  const pending = app.state.occurrences.filter((item) => item.deletedAt === undefined && item.status === 'validation-requested').length;
-
+  const profiles = app.state.children.filter(child => !child.isArchived && !child.deletedAt);
+  const current = profiles.find(child => child.id === app.state.settings.activeChildId) ?? profiles[0];
+  const pending = app.state.occurrences.filter(q => !q.deletedAt && q.status === 'validation-requested').length;
   return (
-    <section className="family-gateway" data-page="welcome" aria-label="Choisir un espace">
-      <button type="button" className="gateway-pane gateway-pane--child" onClick={onOpenChild} disabled={activeChildren.length === 0}>
-        <span className="gateway-pane__illustration" aria-hidden="true">🌍</span>
-        <span className="eyebrow">À gauche</span>
-        <strong>{appCopy.childSpaceLabel}</strong>
-        <span>Choisir son avatar, découvrir les six univers et voir les quêtes disponibles.</span>
-        {available > 0 && <span className="gateway-notice">{available} quête{available > 1 ? 's' : ''} disponible{available > 1 ? 's' : ''}</span>}
+    <section className="picture-book cover" data-page="welcome" aria-label="Les Petites Quêtes">
+      <img src="/book/home.webp" alt="Les Petites Quêtes" />
+      {current ? <select aria-label="Choisir un profil" className="book-profile" value={current.id}
+        onChange={event => void app.selectChild(event.target.value)}>
+        {profiles.map(child => <option key={child.id} value={child.id}>{child.displayName}</option>)}
+      </select> : <button className="book-profile" onClick={onOpenParent}>Créer un profil</button>}
+      <button className="hit parents-link" onClick={onOpenParent}><span className="sr-label">Espace parent</span>
+        {pending > 0 && <b className="paper-count">{pending}</b>}
       </button>
-      <button type="button" className="gateway-pane gateway-pane--parent" onClick={onOpenParent}>
-        <span className="gateway-pane__illustration" aria-hidden="true">🧭</span>
-        <span className="eyebrow">À droite</span>
-        <strong>{appCopy.parentSpaceLabel}</strong>
-        <span>Créer les profils, préparer les quêtes et suivre chaque univers.</span>
-        {pending > 0 && <span className="gateway-notice gateway-notice--parent">{pending} validation{pending > 1 ? 's' : ''}</span>}
-      </button>
-      {activeChildren.length === 0 && <Card className="gateway-help"><p>Commence par l’espace parent pour créer le premier profil.</p><Button onClick={onOpenParent}>Créer un profil</Button></Card>}
-      {app.error && <Card className="form-message"><p role="alert">{app.error}</p></Card>}
+      <button className="hit journal-link" disabled={!current} aria-label="Mon carnet" onClick={() => onOpenChild(true)} />
+      <button className="hit map-link" disabled={!current} aria-label="Mes univers" onClick={() => onOpenChild(false)} />
+      <i className="light window-one" /><i className="light window-two" /><i className="wake" />
+      {app.error && <p role="alert">{app.error}</p>}
     </section>
   );
 }

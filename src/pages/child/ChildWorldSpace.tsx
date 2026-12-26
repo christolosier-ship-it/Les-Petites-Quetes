@@ -13,6 +13,7 @@ interface ChildWorldSpaceProps {
   readonly childId: string;
   readonly worldId: WorldId;
   readonly onBack: () => void;
+  readonly onJournal: () => void;
   readonly onHome: () => void;
 }
 
@@ -23,18 +24,18 @@ const tabs = [
   { id: 'treasure', label: 'Mon trésor', icon: '🎒' },
 ] as const;
 
-export function ChildWorldSpace({ app, childId, worldId, onBack, onHome }: ChildWorldSpaceProps) {
+export function ChildWorldSpace({ app, childId, worldId, onBack, onHome, onJournal }: ChildWorldSpaceProps) {
   const [tab, setTab] = useState<ChildTab>('world');
   const world = findWorldDefinition(worldId);
   return (
     <section className="child-world-space" data-world-space={worldId}>
       <header className="workspace-header child-header child-world-header">
         <div className="child-world-heading"><span className="eyebrow">Avec {world.mascotName}</span><h2>{world.name}</h2></div>
-        <div className="child-world-actions"><Button variant="quiet" onClick={onHome}>Accueil</Button><Button variant="quiet" onClick={onBack}>Tous les univers</Button></div>
+        <div className="child-world-actions"><Button variant="quiet" onClick={onJournal}>Mon carnet</Button><Button variant="quiet" onClick={onHome}>Accueil</Button><Button variant="quiet" onClick={onBack}>Tous les univers</Button></div>
       </header>
       <TabBar tabs={tabs} active={tab} onChange={setTab} label={`Navigation ${world.name}`} />
       <div className="workspace-content">
-        {tab === 'world' && <WorldView app={app} childId={childId} worldId={worldId} compact />}
+        {tab === 'world' && <WorldView app={app} childId={childId} worldId={worldId} onJournal={onJournal} compact />}
         {tab === 'quests' && <ChildQuestList app={app} childId={childId} worldId={worldId} />}
         {tab === 'treasure' && <TreasurePanel app={app} childId={childId} worldId={worldId} />}
       </div>

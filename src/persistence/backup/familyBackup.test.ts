@@ -12,6 +12,13 @@ describe('sauvegarde familiale', () => {
     expect(restored.state).toEqual(state);
   });
 
+  it('conserve les décorations par profil et univers', () => {
+    const state = createEmptyFamilyState();
+    const decorations = { 'child-1:world.mouse-house': 'stars', 'child-2:world.mouse-house': 'flowers' } as const;
+    const data = serializeFamilyBackup({ ...state, settings: { ...state.settings, decorations } }, '2026-12-26T10:00:00.000Z');
+    expect(parseFamilyBackup(data).state.settings.decorations).toEqual(decorations);
+  });
+
   it('refuse un JSON étranger ou incomplet', () => {
     expect(() => parseFamilyBackup('{')).toThrow(/JSON valide/);
     expect(() => parseFamilyBackup('{"format":"autre"}')).toThrow(/Les Petites Quêtes/);

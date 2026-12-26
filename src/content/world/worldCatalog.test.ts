@@ -3,10 +3,10 @@ import { avatarCatalog } from '../avatars/avatarCatalog';
 import { allRewards, allStoryChapters, findRewardDefinition, findWorldDefinition, worldCatalog } from './worldCatalog';
 
 describe('catalogue des univers', () => {
-  it('déclare exactement six univers avec des identifiants uniques', () => {
-    expect(worldCatalog).toHaveLength(6);
-    expect(new Set(worldCatalog.map((world) => world.id)).size).toBe(6);
-    expect(new Set(worldCatalog.map((world) => world.mascotId)).size).toBe(6);
+  it('déclare exactement huit univers avec des identifiants uniques', () => {
+    expect(worldCatalog).toHaveLength(8);
+    expect(new Set(worldCatalog.map((world) => world.id)).size).toBe(8);
+    expect(new Set(worldCatalog.map((world) => world.mascotId)).size).toBe(8);
     for (const world of worldCatalog) {
       expect(world.stageAssetIds).toHaveLength(4);
       expect(findWorldDefinition(world.id)).toBe(world);
@@ -23,7 +23,7 @@ describe('catalogue des univers', () => {
   it('rattache chaque récompense et chaque chapitre à un univers existant', () => {
     const worldIds = new Set<string>(worldCatalog.map((world) => world.id));
     expect(allRewards.length).toBeGreaterThanOrEqual(37);
-    expect(allStoryChapters).toHaveLength(48);
+    expect(allStoryChapters).toHaveLength(64);
     for (const reward of allRewards) {
       expect(worldIds.has(reward.worldId)).toBe(true);
       expect(findRewardDefinition(reward.id)).toBe(reward);

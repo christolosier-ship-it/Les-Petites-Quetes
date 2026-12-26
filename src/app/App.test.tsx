@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { App } from './App';
 
 describe('App', () => {
-  it('termine l’onboarding et ouvre le carrefour des six univers', async () => {
+  it('termine l’onboarding et ouvre le carrefour des huit univers', async () => {
     render(<App />);
 
     expect(await screen.findByRole('heading', { name: 'Bienvenue dans Les Petites Quêtes' })).toBeInTheDocument();
@@ -18,10 +18,32 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', { name: 'Choisis ton univers' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /La Forêt des Lucioles/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /La Montagne du Dragon/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /La Station Spatiale/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Le Village des Lutins/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Nature et découvertes/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /L’Atelier créatif/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /La Colline des Réveils/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Le Port des Explorateurs/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /L’École des Lutins/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Le Jardin des Merveilles/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /La Fabrique à Bidules/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Village des Émotions/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Maison des Souris/ }));
+    expect(screen.getByText('0 / 150')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Mon carnet' }));
+    expect(screen.getByText('Quand je veux')).toBeInTheDocument();
+    expect(screen.getByText('Repas')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Je mets la table/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Je commence/ }));
+    await screen.findByText('J’ai terminé', { exact: false });
+    fireEvent.click(screen.getByRole('button', { name: /J’ai terminé/ }));
+    await screen.findByText(/Ta demande est partie/);
+    fireEvent.click(screen.getByRole('button', { name: 'Accueil' }));
+    fireEvent.click(screen.getByRole('button', { name: /Espace parent/ }));
+    const code = await screen.findByLabelText('Code à quatre chiffres');
+    fireEvent.change(code, { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Valider' }));
+    await screen.findByText(/Aucune demande en attente/);
+    fireEvent.click(screen.getByRole('button', { name: 'Accueil' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mes univers' }));
+    fireEvent.click(screen.getByRole('button', { name: /Maison des Souris/ }));
+    expect(screen.getByText('1 / 150')).toBeInTheDocument();
   });
 });

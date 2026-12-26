@@ -43,3 +43,6 @@ jobs:
 
       - name: Vérifier le build de production
         run: npm run build
+
+      - name: Tester le parcours familial et le mode hors ligne dans Chrome
+        run: npm run check:browser

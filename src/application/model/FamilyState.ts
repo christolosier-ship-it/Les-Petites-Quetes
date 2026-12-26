@@ -21,6 +21,7 @@ export interface AppSettings {
   readonly reducedMotion: 'system' | 'reduce' | 'allow';
   readonly defaultValidationMode: ValidationMode;
   readonly celebrationDurationSeconds: CelebrationDurationSeconds;
+  readonly decorations?: Readonly<Record<string, 'stars' | 'flowers' | 'none'>>;
   readonly lastBackupAt?: string;
 }
 

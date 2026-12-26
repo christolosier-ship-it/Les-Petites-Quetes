@@ -7,6 +7,7 @@ import './styles/app.css';
 import './styles/forms.css';
 import './styles/world.css';
 import './styles/finalization.css';
+import './styles/book.css';
 import { registerServiceWorker } from './platform/pwa/registerServiceWorker';
 
 createRoot(document.getElementById('root')!).render(

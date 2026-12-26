@@ -21,7 +21,7 @@
 .tab-bar__item { display: grid; min-height: 3.5rem; place-items: center; gap: 0.15rem; padding: var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-muted); font-size: 0.75rem; font-weight: 800; cursor: pointer; }
 .tab-bar__item span:first-child { font-size: 1.3rem; }
 .tab-bar__item--active { background: var(--color-forest-800); color: white; }
-.welcome-stats, .filter-row, .profile-picker, .button-row, .inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.welcome-stats, .filter-row, .button-row, .inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .welcome-stats { margin-top: var(--space-5); color: var(--color-forest-800); font-weight: 800; }
 .welcome-hint, .muted, .compact-list, .field__hint, .field-hint { color: var(--color-muted); }
 .quest-library-grid, .child-quest-grid, .reward-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
@@ -38,33 +38,18 @@
 .child-world-heading h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .child-world-actions { display: flex; flex: 0 0 auto; align-items: center; gap: var(--space-2); }
 
-.family-gateway { position: relative; display: grid; width: min(100%, 78rem); min-height: min(70vh, 44rem); overflow: hidden; border: 1px solid var(--color-border); border-radius: clamp(1.2rem, 3vw, 2rem); box-shadow: var(--shadow-soft); }
-.gateway-pane { display: grid; align-content: center; justify-items: start; gap: var(--space-3); min-height: 20rem; padding: clamp(2rem, 7vw, 5rem); border: 0; color: var(--color-forest-900); text-align: left; cursor: pointer; transition: transform 180ms ease, filter 180ms ease; }
-.gateway-pane:hover { transform: translateY(-0.2rem); filter: brightness(1.03); }
-.gateway-pane:disabled { opacity: 0.62; cursor: not-allowed; }
-.gateway-pane--child { background: linear-gradient(145deg, #dff4eb, #f9eab3); }
-.gateway-pane--parent { background: linear-gradient(145deg, #e4e5ff, #ffe6d6); }
-.gateway-pane__illustration { font-size: clamp(4rem, 12vw, 8rem); }
-.gateway-pane strong { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1; }
-.gateway-notice { display: inline-flex; padding: 0.45rem 0.75rem; border-radius: 999px; background: #c93845; color: white; font-weight: 900; }
-.gateway-notice--parent { background: var(--color-forest-800); }
-.gateway-help { position: absolute; right: 1rem; bottom: 1rem; left: 1rem; text-align: center; }
 .filter-panel { display: grid; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); background: rgb(255 253 247 / 0.8); }
 .filter-panel label { display: grid; gap: var(--space-2); font-weight: 800; }
 .profile-summary { display: flex; align-items: center; gap: var(--space-3); }
 .avatar-token { display: inline-grid; width: 4rem; height: 4.75rem; flex: 0 0 auto; overflow: hidden; place-items: end center; padding: 0.15rem; border: 1px solid var(--color-border); border-radius: 1rem; background: linear-gradient(180deg, #fff9dc, #f1f7e6); }
 .avatar-token--large { width: 5.5rem; height: 6.5rem; }
 .avatar-image { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-.profile-chip { display: inline-flex; min-height: 3rem; align-items: center; gap: var(--space-2); padding: 0.4rem 0.85rem 0.4rem 0.45rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-paper); cursor: pointer; }
-.profile-chip__avatar { width: 2.2rem; height: 2.6rem; object-fit: contain; object-position: center bottom; }
-.profile-chip--active { background: var(--color-forest-800); color: white; }
 
 @keyframes pulse-firefly { 50% { transform: scale(1.18); filter: drop-shadow(0 0 1rem #f8df84); } }
 
 @media (min-width: 48rem) {
   .panel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tab-bar { position: static; }
-  .family-gateway { grid-template-columns: 1fr 1fr; }
   .filter-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -75,6 +60,4 @@
   .child-world-actions { width: 100%; }
   .child-world-actions .button { flex: 1; }
   .app-main { place-items: start center; }
-  .family-gateway { min-height: auto; }
-  .gateway-pane { min-height: 18rem; padding: 2rem; }
 }

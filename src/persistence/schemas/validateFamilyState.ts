@@ -42,6 +42,10 @@ function hydrateSettings(value: unknown): AppSettings {
   const activeChildId = optionalText(source, 'activeChildId');
   const lastBackupAt = optionalText(source, 'lastBackupAt');
   return {
+    ...(source.decorations === undefined ? {} : {
+      decorations: Object.fromEntries(Object.keys(record(source.decorations, 'décorations')).map(key =>
+        [key, oneOf(record(source.decorations, 'décorations'), key, ['stars', 'flowers', 'none'] as const)])),
+    }),
     schemaVersion: SCHEMA_VERSION,
     contentVersion: typeof source.contentVersion === 'string' ? source.contentVersion : CONTENT_VERSION,
     ...(activeChildId !== undefined ? { activeChildId } : {}),

@@ -13,7 +13,7 @@ export const creativityQuestFamilies: readonly QuestFamilySeed[] = [
   {
     id: 'family.creativity.build', worldId: CREATIVITY_WORLD_ID, categoryId: 'creativity', illustrationId: 'quest.creativity.build', rewardDefinitionId: 'reward.creativity-workshop.toolbox', requiresAdultHelp: false, defaultValidation: 'child',
     variants: {
-      '3-5': { title: 'La tour de Mimo', instruction: 'Construis une tour avec tes jouets.', readingLevel: 'visual', estimatedMinutes: 10 },
+      '3-5': { title: 'La tour de Boulon', instruction: 'Construis une tour avec tes jouets.', readingLevel: 'visual', estimatedMinutes: 10 },
       '6-8': { title: 'Le refuge miniature', instruction: 'Construis un refuge qui tient debout tout seul.', readingLevel: 'short-text', estimatedMinutes: 18 },
       '9-10': { title: 'Le prototype secret', instruction: 'Construis un objet simple, teste-le puis améliore un détail.', readingLevel: 'independent', estimatedMinutes: 25 },
     },
@@ -22,7 +22,7 @@ export const creativityQuestFamilies: readonly QuestFamilySeed[] = [
     id: 'family.creativity.story', worldId: CREATIVITY_WORLD_ID, categoryId: 'creativity', illustrationId: 'quest.creativity.story', rewardDefinitionId: 'reward.creativity-workshop.paper-bird', requiresAdultHelp: false, defaultValidation: 'child',
     variants: {
       '3-5': { title: 'L’histoire de trois objets', instruction: 'Choisis trois objets et raconte leur aventure.', readingLevel: 'visual', estimatedMinutes: 8 },
-      '6-8': { title: 'Le récit de Mimo', instruction: 'Invente un début, un problème et une fin.', readingLevel: 'short-text', estimatedMinutes: 15 },
+      '6-8': { title: 'Le récit de Boulon', instruction: 'Invente un début, un problème et une fin.', readingLevel: 'short-text', estimatedMinutes: 15 },
       '9-10': { title: 'Le scénario de l’atelier', instruction: 'Écris ou raconte une scène avec un personnage, un but et un obstacle.', readingLevel: 'independent', estimatedMinutes: 20 },
     },
   },

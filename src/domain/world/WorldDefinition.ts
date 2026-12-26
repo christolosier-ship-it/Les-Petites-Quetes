@@ -7,6 +7,8 @@ export const WORLD_IDS = [
   'world.gnome-village',
   'world.nature-discovery',
   'world.creativity-workshop',
+  'world.mouse-house',
+  'world.emotion-village',
 ] as const;
 
 export type WorldId = (typeof WORLD_IDS)[number];

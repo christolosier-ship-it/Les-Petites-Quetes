@@ -4,7 +4,10 @@ import { Card } from '../../components/primitives/Card';
 import { findQuestTemplate } from '../../content/quests/builtinQuests';
 import type { QuestOccurrence } from '../../domain/completion/QuestOccurrenceTypes';
 
+import { SystemClock } from '../../platform/clock/SystemClock';
+
 interface ParentTodayPanelProps {
+  readonly onManage: () => void;
   readonly app: FamilyAppController;
 }
 
@@ -18,7 +21,12 @@ const statusLabels: Readonly<Record<QuestOccurrence['status'], string>> = {
   ignored: 'laissée de côté',
 };
 
-export function ParentTodayPanel({ app }: ParentTodayPanelProps) {
+export function ParentTodayPanel({ app, onManage }: ParentTodayPanelProps) {
+  const profiles = app.state.children.filter(child => !child.deletedAt && !child.isArchived);
+  const current = profiles.find(child => child.id === app.state.settings.activeChildId) ?? profiles[0];
+  const today = new SystemClock().todayLocal();
+  const total = app.state.occurrences.filter(q => !q.deletedAt && q.childId === current?.id &&
+    q.status === 'completed' && q.localDate === today).length;
   const activeSchedule = (item: QuestOccurrence) => {
     const schedule = app.state.schedules.find((candidate) => candidate.id === item.scheduleId);
     return schedule !== undefined && !schedule.isSuspended && schedule.deletedAt === undefined;
@@ -43,8 +51,18 @@ export function ParentTodayPanel({ app }: ParentTodayPanelProps) {
 
   return (
     <div className="stack">
+      <div className="spread family-spread">
+      <section><h3>Aujourd’hui</h3>
+        {current && <select aria-label="Changer de profil" value={current.id} onChange={event => void app.selectChild(event.target.value)}>
+          {profiles.map(child => <option key={child.id} value={child.id}>{child.displayName}</option>)}
+        </select>}
+        <p>{total} quête{total === 1 ? ' validée' : 's validées'}</p>
+        <img src="/book/tree.webp" alt="" />
+        <Button onClick={onManage}>Gérer les quêtes</Button>
+        <Button variant="quiet" onClick={() => document.getElementById('history-title')?.scrollIntoView()}>Historique</Button>
+      </section>
       <section className="stack" aria-labelledby="validation-title">
-        <div><p className="eyebrow">À regarder</p><h3 id="validation-title">Demandes de validation</h3></div>
+        <h3 id="validation-title">À valider en famille</h3>
         {pending.length === 0 && <Card><p>Aucune demande en attente. Le sentier est calme.</p></Card>}
         {pending.map((item) => {
           const { quest, child } = labels(item);
@@ -60,6 +78,7 @@ export function ParentTodayPanel({ app }: ParentTodayPanelProps) {
         })}
       </section>
 
+      </div>
       <section className="stack" aria-labelledby="planned-title">
         <div><p className="eyebrow">Calendrier léger</p><h3 id="planned-title">Quêtes ouvertes</h3></div>
         {open.length === 0 && <Card><p>Aucune quête ouverte.</p></Card>}

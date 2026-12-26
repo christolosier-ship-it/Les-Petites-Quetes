@@ -3,11 +3,11 @@ import { allRewards } from '../world/worldCatalog';
 import { builtinQuestFamilies, builtinQuestTemplates, findQuestVariantForAge } from './builtinQuests';
 
 describe('catalogue des quêtes multi-univers', () => {
-  it('contient 30 familles et 90 variantes', () => {
-    expect(builtinQuestFamilies).toHaveLength(30);
-    expect(builtinQuestTemplates).toHaveLength(90);
-    expect(new Set(builtinQuestFamilies.map((family) => family.id)).size).toBe(30);
-    expect(new Set(builtinQuestTemplates.map((template) => template.id)).size).toBe(90);
+  it('contient 40 familles et 120 variantes', () => {
+    expect(builtinQuestFamilies).toHaveLength(40);
+    expect(builtinQuestTemplates).toHaveLength(120);
+    expect(new Set(builtinQuestFamilies.map((family) => family.id)).size).toBe(40);
+    expect(new Set(builtinQuestTemplates.map((template) => template.id)).size).toBe(120);
   });
 
   it('propose exactement une variante par âge dans chaque famille', () => {

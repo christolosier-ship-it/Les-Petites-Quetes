@@ -22,14 +22,22 @@ export function OnboardingFlow({ app, onComplete }: OnboardingFlowProps) {
   const [avatarId, setAvatarId] = useState(defaultAvatarForAge('3-5'));
   const [pin, setPin] = useState('');
   const [validationMode, setValidationMode] = useState<ValidationMode>('parent');
-  const [questIds, setQuestIds] = useState<readonly string[]>(() => app.builtinTemplates.filter((template) => template.ageBands[0] === '3-5').slice(0, 3).map((template) => template.id));
+  function suggestions(band: AgeBand) {
+    const seen = new Set<string>();
+    return app.builtinTemplates.filter(template => {
+      if (template.ageBands[0] !== band || seen.has(template.worldId)) return false;
+      seen.add(template.worldId);
+      return true;
+    }).sort((a, b) => Number(b.worldId === 'world.mouse-house') - Number(a.worldId === 'world.mouse-house'));
+  }
+  const [questIds, setQuestIds] = useState<readonly string[]>(() => suggestions('3-5').slice(0, 3).map(template => template.id));
   const [message, setMessage] = useState('');
-  const suggestedTemplates = app.builtinTemplates.filter((template) => template.ageBands[0] === ageBand).slice(0, 6);
+  const suggestedTemplates = suggestions(ageBand);
 
   function changeAgeBand(nextAgeBand: AgeBand) {
     setAgeBand(nextAgeBand);
     setAvatarId(defaultAvatarForAge(nextAgeBand));
-    setQuestIds(app.builtinTemplates.filter((template) => template.ageBands[0] === nextAgeBand).slice(0, 3).map((template) => template.id));
+    setQuestIds(suggestions(nextAgeBand).slice(0, 3).map((template) => template.id));
   }
 
   function toggleQuest(id: string) {
