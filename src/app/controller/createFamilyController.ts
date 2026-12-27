@@ -107,9 +107,10 @@ export function createFamilyController(runtime: ControllerRuntime): FamilyAppCon
     restoreChild: async (childId) => apply((current) => restoreChild(current, childId, clock.nowIso())),
     selectChild: async (childId) => apply((current) => ({ ...current, settings: { ...current.settings, activeChildId: childId } })),
     setParentPin: async (pin) => {
-      if (!/^\d{4}$/.test(pin)) throw new Error('Le code parent doit contenir quatre chiffres.');
+      if (!runtime.parentUnlocked) throw new Error('Espace parents verrouillé.');
+      if (pin !== null && !/^\d{4}$/.test(pin)) throw new Error('Le code parent doit contenir quatre chiffres.');
       await apply((current) => ({ ...current, settings: { ...current.settings, parentPin: pin } }));
-      runtime.setParentUnlocked(true);
+      runtime.setParentUnlocked(pin !== null);
     },
     unlockParent: (pin) => {
       const valid = queue.current().settings.parentPin === pin;
@@ -157,6 +158,7 @@ export function createFamilyController(runtime: ControllerRuntime): FamilyAppCon
         await repository.save(refreshed);
         return refreshed;
       });
+      runtime.setParentUnlocked(false);
       await runtime.refreshBackups();
     },
     resetAll: async () => {

@@ -57,7 +57,7 @@ function hydrateSettings(value: unknown): AppSettings {
   const source = record(value, 'réglages');
   if (integer(source, 'schemaVersion', 1) !== SCHEMA_VERSION) throw new Error(`Version de schéma attendue : ${SCHEMA_VERSION}.`);
   const parentPin = source.parentPin;
-  if (typeof parentPin !== 'string' || !/^$|^\d{4}$/.test(parentPin)) throw new Error('Le code parent doit être vide ou contenir quatre chiffres.');
+  if (parentPin !== null && (typeof parentPin !== 'string' || !/^$|^\d{4}$/.test(parentPin))) throw new Error('Le code parent doit être vide ou contenir quatre chiffres.');
   const activeChildId = optionalText(source, 'activeChildId');
   const lastBackupAt = optionalText(source, 'lastBackupAt');
   return {
@@ -117,7 +117,7 @@ function assertFamilySettings(state: FamilyState): void {
     const active = state.children.find((child) => child.id === state.settings.activeChildId);
     if (active === undefined || active.isArchived || active.deletedAt !== undefined) throw new Error('Le profil actif est absent ou archivé.');
   }
-  if (state.settings.onboardingCompleted && (state.settings.parentPin === '' || state.children.length === 0)) throw new Error('Un onboarding terminé nécessite un code parent et un profil enfant.');
+  if (state.settings.onboardingCompleted && (state.settings.parentPin === '' || state.children.length === 0)) throw new Error('Un onboarding terminé nécessite un choix d’accès parental et un profil enfant.');
 }
 
 export function validateFamilyState(value: unknown): FamilyState {

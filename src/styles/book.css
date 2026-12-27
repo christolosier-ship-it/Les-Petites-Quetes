@@ -146,7 +146,7 @@ body {
 .living .scene-tools button:disabled { opacity:1; }
 
 /* Le même papier pour la préparation, la lecture et la validation. */
-.app-main :is(.onboarding-card,.lock-card,.quest-detail,.parent-book,.child-world-space) {
+.app-main :is(.quest-detail,.parent-book,.child-world-space) {
   background: linear-gradient(100deg,#fff8e6,#faedce);
   border: .35rem solid #385837;
   box-shadow: 0 5px #bf9b68,0 10px 24px #48361524;
@@ -173,11 +173,7 @@ body {
 /* Cadre et commandes communs aux pages du livre */
 .app-main:has(.workspace):not(:has(.atlas)) { align-items:start; }
 .book-mark { width:5.5rem; border-radius:28%; margin:0 auto 1rem; box-shadow:0 4px #d5b87e; }
-.lock-card .button-row { justify-content:center; }
-.lock-card input { text-align:center; font-size:1.55rem; letter-spacing:.45em; }
 .app-main :is(h2,h3) { font-family:Georgia,serif; text-wrap:balance; }
-.app-main :is(.onboarding-card,.lock-card) h2 { font-size:clamp(1.6rem,3vw,2.4rem); margin-bottom:.55em; }
-.onboarding-card :is(h2,.eyebrow) { text-align:center; }
 .app-main .button { border-radius:1.8rem; padding:.65rem 1rem; line-height:1.2; }
 .button--primary { box-shadow:0 3px #213c15; }
 .button--secondary { box-shadow:0 3px #d3aa5e; color:#59380e; }

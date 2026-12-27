@@ -15,7 +15,8 @@ export interface AppSettings {
   readonly schemaVersion: typeof SCHEMA_VERSION;
   readonly contentVersion: string;
   readonly activeChildId?: string;
-  readonly parentPin: string;
+  /** null = accès libre choisi, chaîne vide = premier lancement inachevé. */
+  readonly parentPin: string | null;
   readonly onboardingCompleted: boolean;
   readonly soundEnabled: boolean;
   readonly narrationEnabled: boolean;

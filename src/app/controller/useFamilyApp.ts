@@ -83,7 +83,7 @@ export function useFamilyApp(): FamilyAppController {
   }, [ready, state.settings.onboardingCompleted, apply]);
 
   const completeOnboarding = useCallback(async (input: OnboardingInput) => {
-    assertPin(input.pin);
+    if (input.pin !== null) assertPin(input.pin);
     if (input.suggestedTemplateIds.length < 1 || input.suggestedTemplateIds.length > 3) throw new Error('Choisis entre une et trois premières quêtes.');
     await apply((current) => {
       if (current.settings.onboardingCompleted) throw new Error('Le premier lancement est déjà terminé.');
@@ -141,6 +141,7 @@ export function useFamilyApp(): FamilyAppController {
     const imported = refreshScheduledOccurrences(parseFamilyBackup(content).state, clock.todayLocal(), clock.nowIso(), ids);
     const now = clock.nowIso();
     await queue.enqueue(() => ({ ...imported, settings: { ...imported.settings, lastBackupAt: now } }), (current, next) => repository.replaceWithBackup(current, next, 'before-import', now));
+    setParentUnlocked(false);
     await refreshBackups();
   }, [queue, refreshBackups]);
 
@@ -148,7 +149,7 @@ export function useFamilyApp(): FamilyAppController {
     state,
     ready,
     ...(error !== undefined ? { error } : {}),
-    parentUnlocked,
+    parentUnlocked: parentUnlocked || state.settings.parentPin === null,
     backups,
     queue,
     repository,
