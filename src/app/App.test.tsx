@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from './App';
 
@@ -33,10 +33,16 @@ describe('App', () => {
     expect(screen.getByText('Quand je veux')).toBeInTheDocument();
     expect(screen.getByText('Repas')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Je mets la table/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Je commence/ }));
-    await screen.findByText('J’ai terminé', { exact: false });
-    fireEvent.click(screen.getByRole('button', { name: /J’ai terminé/ }));
+    const sheet = within(screen.getByRole('dialog'));
+    expect(sheet.getAllByRole('button').map(button => button.textContent)).toEqual(['Écouter', 'Valider', 'Retour']);
+    fireEvent.click(sheet.getByRole('button', { name: 'Retour' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Je mets la table/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
     await screen.findByText(/Ta demande est partie/);
+    fireEvent.click(screen.getByRole('button', { name: /Je mets la table/ }));
+    expect(screen.getByRole('button', { name: 'Valider' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Retour' }));
     fireEvent.click(screen.getByRole('button', { name: 'Accueil' }));
     fireEvent.click(screen.getByRole('button', { name: /Espace parent/ }));
     const code = await screen.findByLabelText('Code à quatre chiffres', {}, { timeout: 5000 });

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { FamilyAppController } from '../../app/controller/FamilyAppController';
 import { getAssetUrl } from '../../assets/registry/catalog';
-import { Button } from '../../components/primitives/Button';
+import { QuestDetail } from './QuestDetail';
 import { Card } from '../../components/primitives/Card';
 import { findQuestTemplate } from '../../content/quests/builtinQuests';
 import type { QuestOccurrence } from '../../domain/completion/QuestOccurrenceTypes';
 import type { WorldId } from '../../domain/world/WorldDefinition';
-import { speakText } from '../../platform/audio/speakText';
+
 
 import { findWorldDefinition } from '../../content/world/worldCatalog';
 import { SystemClock } from '../../platform/clock/SystemClock';
@@ -26,9 +26,7 @@ interface ChildQuestListProps {
 
 export function ChildQuestList({ app, childId, worldId }: ChildQuestListProps) {
   const [selectedId, setSelectedId] = useState<string>();
-  const [stepIndex, setStepIndex] = useState(0);
   const [notice, setNotice] = useState('');
-  const child = app.state.children.find((candidate) => candidate.id === childId);
   const scheduleFor = (occurrence: QuestOccurrence) => app.state.schedules.find((candidate) => candidate.id === occurrence.scheduleId);
   const today = new SystemClock().todayLocal();
   const occurrences = app.state.occurrences
@@ -48,9 +46,7 @@ export function ChildQuestList({ app, childId, worldId }: ChildQuestListProps) {
   const templateFor = (occurrence: QuestOccurrence) => findQuestTemplate(occurrence.questTemplateId, app.state.customQuestTemplates);
 
   function openQuest(occurrenceId: string) {
-    document.scrollingElement?.scrollTo?.(0, 0);
     setSelectedId(occurrenceId);
-    setStepIndex(0);
     setNotice('');
   }
 
@@ -61,29 +57,7 @@ export function ChildQuestList({ app, childId, worldId }: ChildQuestListProps) {
     if (schedule?.validationMode !== 'child') setNotice('Ta demande est partie vers ton adulte. Tu peux retourner jouer.');
   }
 
-  if (selected !== undefined) {
-    const template = templateFor(selected);
-    if (!template) return null;
-    const schedule = scheduleFor(selected);
-    const currentStep = child?.ageBand === '3-5' ? template.steps[stepIndex] : undefined;
-    return (
-      <Card as="section" className="quest-detail" data-quest-detail>
-        <img src={getAssetUrl(template.illustrationId)} alt="" />
-        <p className="eyebrow">{schedule?.priority === 'optional' ? 'Quête à choisir' : 'Petite quête'}</p>
-        <h3>{template.title}</h3><p className="quest-instruction">{template.instruction}</p>
-        {currentStep && <Card className="single-step"><strong>Étape {stepIndex + 1}</strong><p>{currentStep.instruction}</p>{stepIndex < template.steps.length - 1 && <Button variant="secondary" onClick={() => setStepIndex((current) => current + 1)}>Étape suivante</Button>}</Card>}
-        {child?.ageBand !== '3-5' && template.steps.length > 0 && <ol>{template.steps.map((step) => <li key={step.id}>{step.instruction}</li>)}</ol>}
-        {template.requiresAdultHelp && <p className="help-message">🤝 Cette quête se fait avec un adulte.</p>}
-        <div className="child-action-grid">
-          <Button variant="secondary" aria-label="Écouter la consigne" onClick={() => speakText(template.instruction, app.state.settings.narrationEnabled)}>🔊 Écouter</Button>
-          {selected.status === 'available' && <Button data-action="start-quest" onClick={() => void app.startQuest(selected.id)}>▶️ Je commence</Button>}
-          {selected.status !== 'validation-requested' && <Button data-action="finish-quest" onClick={() => void finish(selected)}>✨ J’ai terminé</Button>}
-          {selected.status === 'validation-requested' && <p className="waiting-message">🧭 Un adulte va regarder avec toi.</p>}
-          <Button variant="quiet" onClick={() => setSelectedId(undefined)}>Retour aux quêtes</Button>
-        </div>
-      </Card>
-    );
-  }
+  const template = selected && templateFor(selected);
 
   function entry(q: QuestOccurrence) {
     const template = templateFor(q);
@@ -105,7 +79,10 @@ export function ChildQuestList({ app, childId, worldId }: ChildQuestListProps) {
   const now = hour < 11 ? 0 : hour < 14 ? 1 : hour < 18 ? 2 : 3;
   return (
     <section aria-label="Carnet de quêtes">
-      {notice && <Card className="notice-card"><strong role="status">{notice}</strong><Button variant="quiet" onClick={() => setNotice('')}>D’accord</Button></Card>}
+      {selected && template && <QuestDetail template={template}
+        narration={app.state.settings.narrationEnabled} waiting={selected.status === 'validation-requested'}
+        onValidate={() => finish(selected)} onBack={() => setSelectedId(undefined)} />}
+      {notice && <Card className="notice-card"><strong role="status">{notice}</strong></Card>}
       {worldId ? <div className="local-quests">
         {occurrences.length ? occurrences.map(entry) : <p>Aucune quête ici pour le moment. Ouvre ton carnet pour voir les autres.</p>}
       </div> : <div className="spread">

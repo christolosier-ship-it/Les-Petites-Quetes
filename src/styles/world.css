@@ -13,10 +13,6 @@
 .child-quest-card span { display: grid; gap: var(--space-2); padding: var(--space-4); }
 .child-quest-card strong { color: var(--color-forest-900); font-size: 1.15rem; }
 .child-quest-card small { color: var(--color-muted); font-size: 0.95rem; line-height: 1.45; }
-.quest-detail { width: min(100%, 42rem); margin-inline: auto; text-align: center; }
-.quest-detail > img { width: min(100%, 19rem); margin-inline: auto; border-radius: var(--radius-md); }
-.quest-instruction { color: var(--color-forest-900); font-size: clamp(1.25rem, 4vw, 1.8rem); font-weight: 800; line-height: 1.35; }
-.child-action-grid { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
 .waiting-message, .celebration-card { padding: var(--space-4); border-radius: var(--radius-md); background: #fff1a8; color: var(--color-forest-900); font-weight: 900; }
 .empty-card { text-align: center; }
 .empty-card > div { font-size: 4rem; }
