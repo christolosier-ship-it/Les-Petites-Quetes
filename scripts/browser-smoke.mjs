@@ -77,10 +77,11 @@ try {
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
   await page.goto(url, { waitUntil: 'networkidle0' });
 
-  await clickLabel(page, 'usage familial privé');
-  await clickButton(page, 'Créer le premier profil');
+  await page.waitForSelector('.opening-book');
+  await assertNoOverflow(page, 'Premier profil');
   await page.type('input[maxlength="30"]', 'Maddie');
   await clickButton(page, 'Continuer');
+  await clickLabel(page, 'usage familial privé');
   await page.waitForSelector('input[pattern="[0-9]{4}"]');
   await page.type('input[pattern="[0-9]{4}"]', '1234');
   await clickButton(page, 'Ouvrir les univers');
@@ -175,9 +176,50 @@ try {
   await assertNoOverflow(page, 'Carnet hors ligne');
   await clickButton(page, 'Accueil');
   await page.click('.parents-link');
-  await page.waitForSelector('.lock-card .book-mark');
-  await page.waitForFunction(() => document.querySelector('.lock-card .book-mark')?.naturalWidth === 512);
+  await page.waitForSelector('.opening-book .story-art');
+  await page.waitForFunction(() => document.querySelector('.opening-book .story-art')?.naturalWidth === 960);
   await page.setOfflineMode(false);
+
+  // Un deuxième foyer démarre sans code, puis active et retire le verrou.
+  const context = await browser.createBrowserContext();
+  const family = await context.newPage();
+  await family.setViewport({ width: 1024, height: 768 });
+  await family.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await family.goto(url, { waitUntil: 'networkidle0' });
+  await family.waitForSelector('.turn-cover', { hidden:true });
+  await family.type('input[maxlength="30"]', 'Lou');
+  await clickButton(family, 'Continuer');
+  await clickLabel(family, 'Sans code');
+  await clickLabel(family, 'usage familial privé');
+  await clickButton(family, 'Ouvrir les univers');
+  await family.waitForSelector('.world-tile-grid');
+  await family.reload();
+  await family.waitForSelector('.parents-link');
+  await family.click('.parents-link');
+  await waitForText(family, 'À valider en famille');
+  async function accessSettings() {
+    await clickButton(family, 'Famille');
+    await family.click('.family-index > details:nth-child(3) > summary');
+  }
+  await accessSettings();
+  await family.type('[aria-label="Nouveau code parent"]', '0572');
+  await clickButton(family, 'Créer un code');
+  await waitForText(family, 'Code enregistré.');
+  await clickButton(family, 'Accueil');
+  await family.click('.parents-link');
+  await family.waitForSelector('.story-pin');
+  await family.type('.story-pin', '0572');
+  await clickButton(family, 'Ouvrir');
+  await waitForText(family, 'À valider en famille');
+  await accessSettings();
+  await clickButton(family, 'Retirer le code');
+  await clickButton(family, 'Confirmer le retrait');
+  await waitForText(family, 'Accès sans code activé.');
+  await family.reload();
+  await family.waitForSelector('.parents-link');
+  await family.click('.parents-link');
+  await waitForText(family, 'À valider en famille');
+  await context.close();
 
   console.log('Smoke V3 conforme : univers, validation, profils, variantes, responsive et hors ligne.');
 } finally {

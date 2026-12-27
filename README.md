@@ -217,3 +217,9 @@ Documents principaux :
 - [Archives du panorama de La Forêt](./docs/FIREFLY-FOREST-ASSETS.md)
 
 Les ADR conservent l’historique des décisions. Ils ne remplacent pas la documentation courante lorsqu’une architecture a depuis été implémentée ou consolidée.
+
+## Première ouverture
+
+Choisir le prénom, la tranche d’âge et le personnage, puis l’accès parental. Le code à quatre chiffres reste proposé par défaut. Avec « Sans code », toutes les personnes utilisant cet appareil peuvent ouvrir les réglages, modifier les profils et valider les quêtes. Le choix reste modifiable dans **Parents → Famille → Réglages**. Un code déjà enregistré reste en place après la mise à jour.
+
+L’animation d’ouverture se passe en touchant la couverture ou en commençant la saisie. Elle respecte la réduction des animations de l’appareil.

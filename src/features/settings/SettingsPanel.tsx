@@ -31,6 +31,16 @@ function previewImport(content: string): ImportPreview {
 
 export function SettingsPanel({ app }: SettingsPanelProps) {
   const [message, setMessage] = useState('');
+  const [removing, setRemoving] = useState(false);
+  const [pinNotice, setPinNotice] = useState('');
+  async function changeAccess(value: string | null) {
+    try {
+      await app.setParentPin(value);
+      setNewPin('');
+      setRemoving(false);
+      setPinNotice(value === null ? 'Accès sans code activé.' : 'Code enregistré.');
+    } catch { setPinNotice('Modification impossible. Réessaie.'); }
+  }
   const [newPin, setNewPin] = useState('');
   const [deletePhrase, setDeletePhrase] = useState('');
   const [pendingImport, setPendingImport] = useState<ImportPreview>();
@@ -102,8 +112,21 @@ export function SettingsPanel({ app }: SettingsPanelProps) {
       </Card>
 
       <Card as="section">
-        <p className="eyebrow">Séparation parent</p><h3>Changer le code</h3>
-        <div className="inline-form"><input aria-label="Nouveau code parent" type="password" inputMode="numeric" maxLength={4} value={newPin} onChange={(event) => setNewPin(event.target.value.replace(/\D/g, '').slice(0, 4))} /><Button disabled={newPin.length !== 4} onClick={() => void app.setParentPin(newPin)}>Enregistrer</Button></div>
+        <h3>Accès à l’espace parents</h3>
+        <p>{app.state.settings.parentPin === null ? 'Sans code · accès libre sur cet appareil.' : 'Accès protégé par un code.'}</p>
+        <div className="inline-form">
+          <input aria-label="Nouveau code parent" placeholder="4 chiffres" type="password" inputMode="numeric" maxLength={4}
+            value={newPin} onChange={event => setNewPin(event.target.value.replace(/\D/g, '').slice(0, 4))} />
+          <Button disabled={newPin.length !== 4} onClick={() => void changeAccess(newPin)}>
+            {app.state.settings.parentPin === null ? 'Créer un code' : 'Changer le code'}
+          </Button>
+        </div>
+        {app.state.settings.parentPin !== null && (removing ? <div>
+          <p>Tout le monde pourra modifier les réglages et valider des quêtes sur cet appareil.</p>
+          <Button onClick={() => void changeAccess(null)}>Confirmer le retrait</Button>
+          <Button variant="quiet" onClick={() => setRemoving(false)}>Annuler</Button>
+        </div> : <Button variant="quiet" onClick={() => setRemoving(true)}>Retirer le code</Button>)}
+        <p role="status">{pinNotice}</p>
       </Card>
 
       <Card as="section" className="danger-card">

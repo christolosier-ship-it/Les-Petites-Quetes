@@ -7,7 +7,7 @@ import type { QuestScheduleInput } from '../../domain/schedule/QuestSchedule';
 import type { ValidationMode } from '../../domain/shared/types';
 
 export interface OnboardingInput {
-  readonly pin: string;
+  readonly pin: string | null;
   readonly child: ChildProfileInput;
   readonly defaultValidationMode: ValidationMode;
   readonly automatic: boolean;
@@ -29,7 +29,7 @@ export interface FamilyAppController {
   readonly archiveChild: (childId: string) => Promise<void>;
   readonly restoreChild: (childId: string) => Promise<void>;
   readonly selectChild: (childId: string) => Promise<void>;
-  readonly setParentPin: (pin: string) => Promise<void>;
+  readonly setParentPin: (pin: string | null) => Promise<void>;
   readonly unlockParent: (pin: string) => boolean;
   readonly lockParent: () => void;
   readonly createSchedule: (input: QuestScheduleInput) => Promise<void>;

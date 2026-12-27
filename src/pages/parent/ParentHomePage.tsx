@@ -22,7 +22,7 @@ type ParentTab = typeof tabs[number]['id'];
 
 export function ParentHomePage({ app, onBack }: ParentHomePageProps) {
   const [tab, setTab] = useState<ParentTab>('today');
-  if (!app.parentUnlocked) return <ParentLock hasPin={app.state.settings.parentPin.length > 0} onSetPin={app.setParentPin} onUnlock={app.unlockParent} onBack={onBack} />;
+  if (!app.parentUnlocked) return <ParentLock onUnlock={app.unlockParent} onBack={onBack} />;
   const children = app.state.children.filter(child => !child.deletedAt && !child.isArchived);
   const current = children.find(child => child.id === app.state.settings.activeChildId) ?? children[0];
   const waiting = (id: string) => app.state.occurrences.filter(q =>
@@ -30,7 +30,7 @@ export function ParentHomePage({ app, onBack }: ParentHomePageProps) {
   return (
     <section className="workspace parent-book" data-page="parent">
       <header className="book-heading">
-        <Button variant="quiet" onClick={onBack} title="Verrouiller et revenir à l’accueil">Accueil</Button>
+        <Button variant="quiet" onClick={onBack} title="Revenir à l’accueil">Accueil</Button>
         <h2><img src={getAssetUrl('brand.app-icon')} alt="" />Espace parents</h2>
         {current ? <select aria-label="Changer de profil" value={current.id} onChange={event => void app.selectChild(event.target.value)}>
           {children.map(child => <option key={child.id} value={child.id}>

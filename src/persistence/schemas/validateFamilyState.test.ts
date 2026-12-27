@@ -41,6 +41,15 @@ describe('validation profonde de l’état familial', () => {
     expect(() => validateFamilyState({ ...fixture.state, settings: { ...fixture.state.settings, onboardingCompleted: true, parentPin: '' } })).toThrow(/onboarding terminé/);
   });
 
+  it('conserve le choix explicite sans code et refuse un code absent ou tronqué', () => {
+    const { state } = createFamilyWithQuest();
+    const settings = { ...state.settings, onboardingCompleted: true, parentPin: null };
+    expect(validateFamilyState({ ...state, settings }).settings.parentPin).toBeNull();
+    for (const parentPin of [undefined, '123', '12ab']) {
+      expect(() => validateFamilyState({ ...state, settings: { ...settings, parentPin } })).toThrow(/code parent/);
+    }
+  });
+
   it('refuse une célébration et un univers inconnus', () => {
     const state = completedState();
     expect(() => validateFamilyState({ ...state, acknowledgedRewardGrantIds: ['grant-absent'] })).toThrow(/célébration reconnue/);

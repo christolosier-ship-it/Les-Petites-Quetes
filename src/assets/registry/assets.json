@@ -1,4 +1,5 @@
 [
+  {"id":"book.opening","type":"illustration","ageBands":["3-5","6-8","9-10"],"states":[],"path":"book/opening.webp","alt":"Le souriceau ouvre son livre dans la forêt.","width":960,"height":1200,"maxBytes":300000},
   {"id":"brand.app-icon","type":"icon","path":"icons/souriceau-512.png","width":512,"height":512,"alt":"Le souriceau au foulard orange.","maxBytes":150000,"ageBands":["3-5","6-8","9-10"],"states":[]},
   {"id":"world.forest-placeholder","type":"illustration","path":"illustrations/forest-placeholder.svg","width":1200,"height":760,"alt":"Une scène provisoire de la Forêt des Lucioles.","maxBytes":18000,"ageBands":["3-5","6-8","9-10"],"states":[]},
   {"id":"world.forest-stage-0","type":"illustration","path":"illustrations/forest-placeholder.svg","width":1200,"height":760,"alt":"Une scène provisoire de la Forêt des Lucioles.","maxBytes":18000,"ageBands":["3-5","6-8","9-10"],"states":[]},

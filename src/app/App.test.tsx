@@ -6,13 +6,16 @@ describe('App', () => {
   it('termine l’onboarding et ouvre le carrefour des huit univers', async () => {
     render(<App />);
 
-    expect(await screen.findByRole('heading', { name: 'Bienvenue dans Les Petites Quêtes' })).toBeInTheDocument();
-    fireEvent.click(screen.getByLabelText('Je confirme un usage familial privé.'));
-    fireEvent.click(screen.getByRole('button', { name: 'Créer le premier profil' }));
-
+    expect(await screen.findByRole('heading', { name: 'Qui part à l’aventure ?' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Passer l’introduction' }));
     fireEvent.change(screen.getByLabelText('Prénom ou pseudonyme'), { target: { value: 'Maddie' } });
     fireEvent.click(screen.getByRole('button', { name: 'Continuer' }));
 
+    fireEvent.click(screen.getByLabelText('Je confirme un usage familial privé.'));
+    fireEvent.click(screen.getByLabelText('Sans code'));
+    expect(screen.queryByLabelText('Code parent à quatre chiffres')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('Avec code'));
+    expect(screen.getByRole('button', { name: 'Ouvrir les univers' })).toBeDisabled();
     fireEvent.change(screen.getByLabelText('Code parent à quatre chiffres'), { target: { value: '1234' } });
     fireEvent.click(screen.getByRole('button', { name: 'Ouvrir les univers' }));
 
@@ -36,7 +39,7 @@ describe('App', () => {
     await screen.findByText(/Ta demande est partie/);
     fireEvent.click(screen.getByRole('button', { name: 'Accueil' }));
     fireEvent.click(screen.getByRole('button', { name: /Espace parent/ }));
-    const code = await screen.findByLabelText('Code à quatre chiffres');
+    const code = await screen.findByLabelText('Code à quatre chiffres', {}, { timeout: 5000 });
     fireEvent.change(code, { target: { value: '1234' } });
     fireEvent.click(screen.getByRole('button', { name: 'Ouvrir' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Valider' }));
