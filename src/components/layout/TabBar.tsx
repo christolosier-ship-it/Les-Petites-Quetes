@@ -1,7 +1,7 @@
 interface TabDefinition<T extends string> {
   readonly id: T;
   readonly label: string;
-  readonly icon: string;
+  readonly icon?: string;
 }
 
 interface TabBarProps<T extends string> {
@@ -22,7 +22,7 @@ export function TabBar<T extends string>({ tabs, active, onChange, label }: TabB
           aria-current={tab.id === active ? 'page' : undefined}
           onClick={() => onChange(tab.id)}
         >
-          <span aria-hidden="true">{tab.icon}</span>
+          {tab.icon && <span aria-hidden="true">{tab.icon}</span>}
           <span>{tab.label}</span>
         </button>
       ))}

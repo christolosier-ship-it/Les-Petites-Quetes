@@ -1,3 +1,4 @@
+import { getAssetUrl } from '../../assets/registry/catalog';
 import { appCopy } from '../../content/validation/appCopy';
 import { useState, type FormEvent } from 'react';
 import { Button } from '../../components/primitives/Button';
@@ -36,14 +37,14 @@ export function ParentLock({ hasPin, onSetPin, onUnlock, onBack }: ParentLockPro
   return (
     <section className="centered-panel" data-page="parent-lock">
       <Card className="lock-card">
-        <div className="space-symbol" aria-hidden="true">🧭</div>
+        <img className="book-mark" src={getAssetUrl('brand.app-icon')} alt="" />
         <p className="eyebrow">{appCopy.parentSpaceLabel}</p>
         <h2>{hasPin ? 'Entre ton code' : 'Crée le code parent'}</h2>
-        <p>Ce code sépare simplement les écrans adulte et enfant sur cet appareil familial.</p>
+
         <form className="stack" onSubmit={(event) => void submit(event)}>
           <Field label="Code à quatre chiffres">
             <input
-              inputMode="numeric"
+              type="password" inputMode="numeric"
               pattern="[0-9]{4}"
               maxLength={4}
               value={pin}
@@ -55,7 +56,7 @@ export function ParentLock({ hasPin, onSetPin, onUnlock, onBack }: ParentLockPro
           {message && <p className="form-message" id="pin-message" role="alert">{message}</p>}
           <div className="button-row">
             <Button type="submit">{hasPin ? 'Ouvrir' : 'Créer le code'}</Button>
-            <Button variant="quiet" onClick={onBack}>Revenir</Button>
+            <Button variant="quiet" onClick={onBack}>Accueil</Button>
           </div>
         </form>
       </Card>

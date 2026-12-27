@@ -13,25 +13,26 @@ interface ChildWorldSpaceProps {
   readonly childId: string;
   readonly worldId: WorldId;
   readonly onBack: () => void;
-  readonly onJournal: () => void;
   readonly onHome: () => void;
+  readonly onJournal: () => void;
 }
 
 type ChildTab = 'world' | 'quests' | 'treasure';
 const tabs = [
-  { id: 'world', label: 'Mon univers', icon: '🌍' },
-  { id: 'quests', label: 'Mes quêtes', icon: '✨' },
-  { id: 'treasure', label: 'Mon trésor', icon: '🎒' },
+  { id: 'world', label: 'Décor' },
+  { id: 'quests', label: 'Mes quêtes' },
+  { id: 'treasure', label: 'Mon trésor' },
 ] as const;
 
-export function ChildWorldSpace({ app, childId, worldId, onBack, onHome, onJournal }: ChildWorldSpaceProps) {
+export function ChildWorldSpace({ app, childId, worldId, onHome, onBack, onJournal }: ChildWorldSpaceProps) {
   const [tab, setTab] = useState<ChildTab>('world');
   const world = findWorldDefinition(worldId);
   return (
     <section className="child-world-space" data-world-space={worldId}>
-      <header className="workspace-header child-header child-world-header">
-        <div className="child-world-heading"><span className="eyebrow">Avec {world.mascotName}</span><h2>{world.name}</h2></div>
-        <div className="child-world-actions"><Button variant="quiet" onClick={onJournal}>Mon carnet</Button><Button variant="quiet" onClick={onHome}>Accueil</Button><Button variant="quiet" onClick={onBack}>Tous les univers</Button></div>
+      <header className="book-heading">
+        <Button variant="quiet" onClick={onHome}>Accueil</Button>
+        <h2>{world.name}</h2>
+        <div className="book-links"><Button variant="quiet" onClick={onBack}>Mes univers</Button><Button variant="quiet" onClick={onJournal}>Mon carnet</Button></div>
       </header>
       <TabBar tabs={tabs} active={tab} onChange={setTab} label={`Navigation ${world.name}`} />
       <div className="workspace-content">

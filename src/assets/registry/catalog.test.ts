@@ -4,7 +4,7 @@ import { getAsset, getAssetUrl, listAssets } from './catalog';
 describe('asset catalog', () => {
   it('retourne un asset connu et son URL publique', () => {
     expect(getAsset('brand.app-icon').type).toBe('icon');
-    expect(getAssetUrl('brand.app-icon')).toContain('icons/icon.svg');
+    expect(getAssetUrl('brand.app-icon')).toContain('icons/souriceau-512.png');
   });
 
   it('expose le catalogue complet', () => {

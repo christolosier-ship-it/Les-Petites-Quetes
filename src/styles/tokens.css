@@ -5,15 +5,15 @@
   text-rendering: optimizeLegibility;
 
   --color-forest-900: #173e2e;
-  --color-forest-800: #214f3b;
-  --color-forest-600: #4f8060;
+  --color-forest-800: #345622;
+  --color-forest-600: #4a6531;
   --color-leaf-400: #9fc47e;
-  --color-firefly-400: #f8df84;
-  --color-cream-100: #f8f3e8;
-  --color-paper: #fffdf7;
+  --color-firefly-400: #ffdc95;
+  --color-cream-100: #fff1d2;
+  --color-paper: #fffbef;
   --color-ink: #20362c;
-  --color-muted: #60736a;
-  --color-border: #d7dfd2;
+  --color-muted: #576447;
+  --color-border: #ddcaa5;
   --color-focus: #1d6f8f;
 
   --space-1: 0.25rem;
@@ -27,7 +27,7 @@
   --radius-sm: 0.75rem;
   --radius-md: 1.25rem;
   --radius-lg: 2rem;
-  --shadow-soft: 0 1.2rem 3rem rgb(33 79 59 / 0.12);
+  --shadow-soft: 0 3px 0 #c5a36d59;
   --content-max: 72rem;
   --touch-min: 3rem;
 }

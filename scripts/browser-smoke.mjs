@@ -97,7 +97,7 @@ try {
     await page.click(`[data-world-tile="${id}"]`);
     await page.waitForSelector(`[data-world-space="${id}"] .parallax-scene[data-world-id="${id}"]`);
     if (await page.$('iframe')) throw new Error(`Contenu embarqué inattendu dans ${id}.`);
-    await clickButton(page, 'Tous les univers');
+    await clickButton(page, 'Mes univers');
     await page.waitForSelector('.world-tile-grid');
   }
   await page.click('[data-world-tile="world.firefly-forest"]');
@@ -120,7 +120,13 @@ try {
   await clickButton(page, 'Programme');
   await waitForText(page, 'Découvertes et routines');
   await assertNoOverflow(page, 'Programme');
-  await clickButton(page, 'Enfants');
+  await clickButton(page, 'Famille');
+  await page.click('.family-index > details:nth-child(3) > summary');
+  await assertNoOverflow(page, 'Réglages');
+  await page.click('.family-index > details:nth-child(2) > summary');
+  await assertNoOverflow(page, 'Progrès');
+  await page.click('.family-index summary');
+  await assertNoOverflow(page, 'Profils');
   const profileForm = await page.$('.panel-grid form');
   if (!profileForm) throw new Error('Formulaire de profil introuvable.');
   const nameInput = await profileForm.$('input[maxlength="30"]');
@@ -131,6 +137,11 @@ try {
   await waitForText(page, 'Nais');
 
   await clickButton(page, 'Quêtes');
+  await page.type('.quest-search', 'armure');
+  await page.waitForSelector('.library-group[open] .quest-template-card');
+  await assertNoOverflow(page, 'Recherche');
+  await page.click('.quest-search', { clickCount: 3 });
+  await page.keyboard.press('Backspace');
   await selectByLabel(page, 'Univers', 'world.dragon-mountain');
   await selectByLabel(page, 'Tranche d’âge', '3-5');
   await waitForText(page, 'L’armure du matin');
@@ -158,6 +169,14 @@ try {
   await page.setOfflineMode(true);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.app-shell');
+  await page.waitForSelector('.cover');
+  await page.click('.journal-link');
+  await page.waitForSelector('.timeline-row');
+  await assertNoOverflow(page, 'Carnet hors ligne');
+  await clickButton(page, 'Accueil');
+  await page.click('.parents-link');
+  await page.waitForSelector('.lock-card .book-mark');
+  await page.waitForFunction(() => document.querySelector('.lock-card .book-mark')?.naturalWidth === 512);
   await page.setOfflineMode(false);
 
   console.log('Smoke V3 conforme : univers, validation, profils, variantes, responsive et hors ligne.');

@@ -103,7 +103,7 @@ export function SettingsPanel({ app }: SettingsPanelProps) {
 
       <Card as="section">
         <p className="eyebrow">Séparation parent</p><h3>Changer le code</h3>
-        <div className="inline-form"><input aria-label="Nouveau code parent" inputMode="numeric" maxLength={4} value={newPin} onChange={(event) => setNewPin(event.target.value.replace(/\D/g, '').slice(0, 4))} /><Button disabled={newPin.length !== 4} onClick={() => void app.setParentPin(newPin)}>Enregistrer</Button></div>
+        <div className="inline-form"><input aria-label="Nouveau code parent" type="password" inputMode="numeric" maxLength={4} value={newPin} onChange={(event) => setNewPin(event.target.value.replace(/\D/g, '').slice(0, 4))} /><Button disabled={newPin.length !== 4} onClick={() => void app.setParentPin(newPin)}>Enregistrer</Button></div>
       </Card>
 
       <Card as="section" className="danger-card">
