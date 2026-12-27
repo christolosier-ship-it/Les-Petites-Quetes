@@ -1,3 +1,4 @@
+import { getAssetUrl } from '../assets/registry/catalog';
 import { lazy, Suspense, useReducer, useState } from 'react';
 import { AppShell } from '../components/layout/AppShell';
 import { OnboardingFlow } from '../features/onboarding/OnboardingFlow';
@@ -16,7 +17,7 @@ export function App() {
 
   return (
     <AppShell reducedMotion={app.state.settings.reducedMotion}>
-      {!app.ready && <section className="loading-page" aria-live="polite"><div className="loading-firefly">✦</div><h2>La forêt se réveille…</h2></section>}
+      {!app.ready && <section className="loading-page" aria-live="polite"><img className="book-mark" src={getAssetUrl('brand.app-icon')} alt="" /><h2>Le livre s’ouvre…</h2></section>}
       {app.ready && !app.state.settings.onboardingCompleted && (
         <OnboardingFlow app={app} onComplete={() => dispatch({ type: 'OPEN_CHILD_SPACE' })} />
       )}

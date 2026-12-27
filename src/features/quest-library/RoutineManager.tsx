@@ -17,7 +17,9 @@ interface RoutineManagerProps {
 
 export function RoutineManager({ app }: RoutineManagerProps) {
   const [editing, setEditing] = useState<QuestSchedule>();
-  const schedules = app.state.schedules.filter((schedule) => schedule.deletedAt === undefined && !isSuggestion(schedule.id));
+  const childId = app.state.settings.activeChildId;
+  const schedules = app.state.schedules.filter(schedule => !schedule.deletedAt && !isSuggestion(schedule.id)
+    && (!childId || schedule.childIds.includes(childId)));
 
   if (editing !== undefined) {
     const template = findQuestTemplate(editing.questTemplateId, app.state.customQuestTemplates);
@@ -25,7 +27,7 @@ export function RoutineManager({ app }: RoutineManagerProps) {
     return (
       <Card as="section" className="editor-card">
         <p className="eyebrow">Modifier une routine</p><h3>{template.title}</h3>
-        <p>La nouvelle configuration remplacera les occurrences encore ouvertes de l’ancienne routine.</p>
+        <p>Les quêtes encore ouvertes suivront ces nouveaux réglages.</p>
         <QuestScheduleForm app={app} template={template} existingSchedule={editing} onDone={() => setEditing(undefined)} />
       </Card>
     );
@@ -33,13 +35,13 @@ export function RoutineManager({ app }: RoutineManagerProps) {
 
   return (
     <section className="stack" aria-labelledby="routine-title">
-      <div><p className="eyebrow">Organisation</p><h3 id="routine-title">Routines et planifications</h3></div>
-      {schedules.length === 0 && <Card><p>Aucune routine enregistrée.</p></Card>}
+      <div><p className="eyebrow">Organisation</p><h3 id="routine-title">Quêtes planifiées par la famille</h3></div>
+      {schedules.length === 0 && <Card><p>Aucune quête ajoutée manuellement.</p></Card>}
       {schedules.map((schedule) => {
         const template = findQuestTemplate(schedule.questTemplateId, app.state.customQuestTemplates);
         const childNames = schedule.childIds.map((id) => app.state.children.find((child) => child.id === id)?.displayName ?? 'Profil inconnu');
         const recurrence = schedule.kind === 'weekly'
-          ? `Chaque semaine · ${schedule.weekdays?.join(', ') ?? ''}`
+          ? `Chaque semaine · ${schedule.weekdays?.map(day => ({mon:'lun.',tue:'mar.',wed:'mer.',thu:'jeu.',fri:'ven.',sat:'sam.',sun:'dim.'})[day]).join(', ') ?? ''}`
           : schedule.kind === 'one-off' ? `Le ${schedule.startDate}` : 'Disponible immédiatement';
         return (
           <Card key={schedule.id} className="routine-card">

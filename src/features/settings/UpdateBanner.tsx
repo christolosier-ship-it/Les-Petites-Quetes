@@ -17,7 +17,7 @@ export function UpdateBanner() {
   if (!available) return null;
   return (
     <aside className="update-banner" role="status">
-      <span>Une nouvelle version de la forêt est prête.</span>
+      <span>Une mise à jour des Petites Quêtes est prête.</span>
       <Button onClick={applyServiceWorkerUpdate}>Mettre à jour</Button>
       <Button variant="quiet" onClick={() => setAvailable(false)}>Plus tard</Button>
     </aside>

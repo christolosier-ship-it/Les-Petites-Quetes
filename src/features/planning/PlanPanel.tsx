@@ -15,11 +15,8 @@ function toggle<T>(values: readonly T[], item: T) {
 export function PlanPanel({ app }: Props) {
   const profiles = app.state.children.filter(child => !child.deletedAt && !child.isArchived);
   const child = profiles.find(profile => profile.id === app.state.settings.activeChildId) ?? profiles[0];
-  if (!child) return <p>Crée un profil dans Enfants pour préparer son programme.</p>;
+  if (!child) return <p>Crée un profil dans Famille pour préparer son programme.</p>;
   return <section className="day-plan">
-    <select aria-label="Programme de" value={child.id} onChange={event => void app.selectChild(event.target.value)}>
-      {profiles.map(profile => <option key={profile.id} value={profile.id}>{profile.displayName}</option>)}
-    </select>
     <Editor key={child.id} child={child} app={app} />
   </section>;
 }
@@ -42,7 +39,8 @@ function Editor({ child, app }: Props & { child: ChildProfile }) {
     } catch { setMessage('Le programme n’a pas été enregistré.'); }
     finally { setBusy(false); }
   }
-  return <div className="spread">
+  return <>
+  <div className="spread">
     <section>
       <h3>Le rythme de {child.displayName}</h3>
       <label><input type="checkbox" checked={plan.enabled} onChange={() => change({ enabled: !plan.enabled })} /> Préparer le carnet chaque jour</label>
@@ -65,8 +63,6 @@ function Editor({ child, app }: Props & { child: ChildProfile }) {
         onClick={() => change({ schoolDays: toggle(plan.schoolDays, day) })}>{['Lu','Ma','Me','Je','Ve','Sa','Di'][i]}</button>)}</div>
       <label><input type="checkbox" checked={plan.outdoors} onChange={() => change({ outdoors: !plan.outdoors })} /> Proposer des sorties</label>
       <label><input type="checkbox" checked={plan.plant} onChange={() => change({ plant: !plan.plant })} /> Une plante à arroser</label>
-      <Button disabled={busy} onClick={() => void save()}>{!saved?.enabled && plan.enabled ? 'Activer le programme' : 'Enregistrer'}</Button>
-      <p role="status">{message}</p>
     </section>
     <section>
       <h3>Découvertes et routines</h3>
@@ -93,5 +89,10 @@ function Editor({ child, app }: Props & { child: ChildProfile }) {
       </details>)}
       {plan.routines.length > plan.target && <p role="alert">Il y a plus de routines que de places. Les premières seront prioritaires.</p>}
     </section>
-  </div>;
+  </div>
+  <div className="plan-save">
+      <Button disabled={busy} onClick={() => void save()}>{!saved?.enabled && plan.enabled ? 'Activer le programme' : 'Enregistrer'}</Button>
+      <p role="status">{message}</p>
+  </div>
+  </>;
 }

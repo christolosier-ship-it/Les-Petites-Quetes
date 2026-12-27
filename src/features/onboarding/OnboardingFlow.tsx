@@ -1,3 +1,4 @@
+import { getAssetUrl } from '../../assets/registry/catalog';
 import { appCopy } from '../../content/validation/appCopy';
 import { useState, type FormEvent } from 'react';
 import type { FamilyAppController } from '../../app/controller/FamilyAppController';
@@ -67,6 +68,7 @@ export function OnboardingFlow({ app, onComplete }: OnboardingFlowProps) {
   return (
     <section className="onboarding" data-page="onboarding">
       <Card className="onboarding-card">
+        <img className="book-mark" src={getAssetUrl('brand.app-icon')} alt="" />
         <p className="eyebrow">Première aventure · étape {step + 1} sur 3</p>
         {step === 0 && (
           <div className="stack">
@@ -98,7 +100,7 @@ export function OnboardingFlow({ app, onComplete }: OnboardingFlowProps) {
         {step === 2 && (
           <form className="stack" onSubmit={(event) => void finish(event)}>
             <h2>Préparer les premières quêtes</h2>
-            <Field label="Code parent à quatre chiffres"><input inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={pin} onChange={(event) => setPin(event.target.value.replace(/\D/g, '').slice(0, 4))} /></Field>
+            <Field label="Code parent à quatre chiffres"><input type="password" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={pin} onChange={(event) => setPin(event.target.value.replace(/\D/g, '').slice(0, 4))} /></Field>
             <Field label="Validation par défaut"><select value={validationMode} onChange={(event) => setValidationMode(event.target.value as ValidationMode)}><option value="parent">Par un adulte</option><option value="together">Ensemble</option><option value="child">Immédiate par l’enfant</option></select></Field>
             <label className="toggle-row"><span>Compléter automatiquement le carnet chaque jour · 5 quêtes au total</span>
               <input type="checkbox" checked={automatic} onChange={event => setAutomatic(event.target.checked)} /></label>

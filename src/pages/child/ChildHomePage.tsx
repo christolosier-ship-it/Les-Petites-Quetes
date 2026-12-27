@@ -32,11 +32,11 @@ export function ChildHomePage({ app, onBack, initialJournal }: ChildHomePageProp
       {app.error && <p role="alert">{app.error}</p>}
       <RewardCelebration app={app} childId={activeChildId} onViewWorld={setWorldId} />
       {worldId ? <ChildWorldSpace key={worldId} app={app} childId={activeChildId} worldId={worldId}
-        onBack={() => { setWorldId(undefined); setJournal(false); }} onHome={onBack}
+        onHome={onBack} onBack={() => { setWorldId(undefined); setJournal(false); }}
         onJournal={() => { setWorldId(undefined); setJournal(true); }} />
         : journal ? <>
-          <header className="workspace-header"><Button onClick={onBack}>Accueil</Button><h2>Mon carnet</h2>
-            <Button onClick={() => setJournal(false)}>Mes univers</Button></header>
+          <header className="book-heading"><Button variant="quiet" onClick={onBack}>Accueil</Button><h2>Mon carnet</h2>
+            <Button variant="quiet" onClick={() => setJournal(false)}>Mes univers</Button></header>
           <ChildQuestList app={app} childId={activeChildId} />
         </> : <WorldHub app={app} childId={activeChildId} onOpenWorld={setWorldId} onJournal={() => setJournal(true)} onHome={onBack} />}
     </section>

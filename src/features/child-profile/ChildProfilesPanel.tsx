@@ -73,11 +73,11 @@ export function ChildProfilesPanel({ app }: ChildProfilesPanelProps) {
   return (
     <div className="panel-grid">
       <Card as="section">
-        <p className="eyebrow">Nouveau profil</p><h3>Ajouter un enfant</h3>
+        <h3>Ajouter un enfant</h3>
         <form className="form-grid" onSubmit={(event) => void create(event)}><ProfileFields draft={draft} onChange={setDraft} /><small>Le carnet automatique démarre avec cinq quêtes par jour. Tu peux le régler dans Programme.</small><Button type="submit">Créer le profil</Button></form>
       </Card>
       <section className="stack" aria-labelledby="children-title">
-        <div><p className="eyebrow">Famille</p><h3 id="children-title">Profils actifs</h3></div>
+        <div><h3 id="children-title">Profils actifs</h3></div>
         {activeChildren.length === 0 && <Card><p>Aucun profil actif pour le moment.</p></Card>}
         {activeChildren.map((child) => {
           const avatar = findAvatarDefinition(child.avatarId);
@@ -86,7 +86,7 @@ export function ChildProfilesPanel({ app }: ChildProfilesPanelProps) {
               {editingId === child.id ? (
                 <form className="form-grid" onSubmit={(event) => void saveEdit(event)}><ProfileFields draft={editingDraft} onChange={setEditingDraft} /><div className="button-row"><Button type="submit">Enregistrer</Button><Button variant="quiet" onClick={() => setEditingId(undefined)}>Annuler</Button></div></form>
               ) : (
-                <div className="list-card"><div className="profile-summary"><span className="avatar-token" aria-hidden="true">{avatar && <AvatarImage assetId={avatar.assetId} className="avatar-image" />}</span><div><strong>{child.displayName}</strong><p>{child.ageBand} ans · {child.readingLevel} · {avatar?.label}</p></div></div><div className="button-row"><Button variant="quiet" onClick={() => startEdit(child)}>Modifier</Button><Button variant="quiet" onClick={() => void app.archiveChild(child.id)}>Archiver</Button></div></div>
+                <div className="list-card"><div className="profile-summary"><span className="avatar-token" aria-hidden="true">{avatar && <AvatarImage assetId={avatar.assetId} className="avatar-image" />}</span><div><strong>{child.displayName}</strong><p>{child.ageBand} ans · {avatar?.label}</p></div></div><div className="button-row"><Button variant="quiet" onClick={() => startEdit(child)}>Modifier</Button><Button variant="quiet" onClick={() => void app.archiveChild(child.id)}>Archiver</Button></div></div>
               )}
             </Card>
           );

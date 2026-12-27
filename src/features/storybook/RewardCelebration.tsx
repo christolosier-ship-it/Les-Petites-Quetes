@@ -51,7 +51,6 @@ export function RewardCelebration({ app, childId, onViewWorld }: RewardCelebrati
       <p className="eyebrow">Nouvelle découverte dans {world.shortName}</p>
       <h3>{reward.label}</h3>
       <p>{reward.description}</p>
-      <p>Cette petite action a fait grandir {world.name}.</p>
       <div className="button-row">
         <Button onClick={() => void close(true)}>Voir dans mon univers</Button>
         <Button variant="quiet" onClick={() => void close(false)}>Continuer</Button>

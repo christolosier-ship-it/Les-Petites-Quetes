@@ -48,6 +48,7 @@ export function ChildQuestList({ app, childId, worldId }: ChildQuestListProps) {
   const templateFor = (occurrence: QuestOccurrence) => findQuestTemplate(occurrence.questTemplateId, app.state.customQuestTemplates);
 
   function openQuest(occurrenceId: string) {
+    document.scrollingElement?.scrollTo?.(0, 0);
     setSelectedId(occurrenceId);
     setStepIndex(0);
     setNotice('');
@@ -105,7 +106,9 @@ export function ChildQuestList({ app, childId, worldId }: ChildQuestListProps) {
   return (
     <section aria-label="Carnet de quêtes">
       {notice && <Card className="notice-card"><strong role="status">{notice}</strong><Button variant="quiet" onClick={() => setNotice('')}>D’accord</Button></Card>}
-      <div className="spread">
+      {worldId ? <div className="local-quests">
+        {occurrences.length ? occurrences.map(entry) : <p>Aucune quête ici pour le moment. Ouvre ton carnet pour voir les autres.</p>}
+      </div> : <div className="spread">
         <section><h3>Ma journée</h3>
           {periods.map((group, index) => {
             const list = occurrences.filter(q => group.moments.includes(q.dayMoment));
@@ -119,7 +122,7 @@ export function ChildQuestList({ app, childId, worldId }: ChildQuestListProps) {
           <div className="free-tasks">{free.map(entry)}</div>
           {!free.length && <p>Les quêtes sans horaire apparaîtront ici.</p>}
         </section>
-      </div>
+      </div>}
     </section>
   );
 }

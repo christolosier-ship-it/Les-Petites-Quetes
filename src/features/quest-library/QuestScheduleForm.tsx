@@ -77,9 +77,12 @@ export function QuestScheduleForm({ app, template, existingSchedule, onDone }: Q
       {kind !== 'immediate' && <Field label="Date de départ"><input type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} required /></Field>}
       {kind === 'weekly' && <><fieldset className="weekday-picker"><legend>Jours</legend>{weekdayOptions.map((weekday) => <label key={weekday.id}><input type="checkbox" checked={weekdays.includes(weekday.id)} onChange={() => toggleValue(weekday.id, weekdays, setWeekdays)} />{weekday.label}</label>)}</fieldset><Field label="Date de fin facultative"><input type="date" value={endDate} min={startDate} onChange={(event) => setEndDate(event.target.value)} /></Field></>}
       <Field label="Moment"><select value={dayMoment} onChange={(event) => setDayMoment(event.target.value as DayMoment)}>{Object.entries(dayMomentLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Field>
+      <details className="fold" open={!!existingSchedule}><summary>Heure, validation et priorité</summary>
+      <div className="stack">
       <Field label="Heure facultative"><input type="time" value={exactTime} onChange={(event) => setExactTime(event.target.value)} /></Field>
       <Field label="Validation"><select value={validationMode} onChange={(event) => setValidationMode(event.target.value as ValidationMode)}>{Object.entries(validationLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Field>
       <Field label="Type"><select value={priority} onChange={(event) => setPriority(event.target.value as typeof priority)}><option value="required">Proposée en priorité</option><option value="optional">Facultative</option></select></Field>
+      </div></details>
       {message && <p className="form-message" role="alert">{message}</p>}
       <div className="button-row"><Button type="submit">{existingSchedule ? 'Remplacer la routine' : 'Ajouter la quête'}</Button><Button variant="quiet" onClick={onDone}>Annuler</Button></div>
     </form>

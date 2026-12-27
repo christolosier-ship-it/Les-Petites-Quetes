@@ -37,14 +37,14 @@ export function ParentTodayPanel({ app, onManage, onPlan }: ParentTodayPanelProp
     return schedule !== undefined && !schedule.isSuspended && schedule.deletedAt === undefined;
   };
   const pending = app.state.occurrences.filter(
-    (item) => item.deletedAt === undefined && item.status === 'validation-requested',
+    (item) => item.childId === current?.id && item.deletedAt === undefined && item.status === 'validation-requested',
   );
   const open = app.state.occurrences.filter(
-    (item) => item.deletedAt === undefined && activeSchedule(item) &&
+    (item) => item.childId === current?.id && item.deletedAt === undefined && activeSchedule(item) &&
       ['available', 'started', 'upcoming', 'postponed'].includes(item.status),
   );
   const recent = app.state.occurrences
-    .filter((item) => item.deletedAt === undefined && ['completed', 'ignored'].includes(item.status) &&
+    .filter((item) => item.childId === current?.id && item.deletedAt === undefined && ['completed', 'ignored'].includes(item.status) &&
       !(isSuggestion(item.scheduleId) && item.status === 'ignored' && item.revision === 1))
     .slice(-12)
     .reverse();
@@ -57,23 +57,15 @@ export function ParentTodayPanel({ app, onManage, onPlan }: ParentTodayPanelProp
 
   return (
     <div className="stack">
-      <div className="spread family-spread">
-      <section><h3>Aujourd’hui</h3>
-        {current && <select aria-label="Changer de profil" value={current.id} onChange={event => void app.selectChild(event.target.value)}>
-          {profiles.map(child => <option key={child.id} value={child.id}>{child.displayName}</option>)}
-        </select>}
-        <p>{total} quête{total === 1 ? ' validée' : 's validées'}</p>
-        <img src="/book/tree.webp" alt="" />
-        {current && <Button onClick={onPlan}>{app.state.settings.plans?.[current.id]?.enabled ? 'Mon programme' : 'Activer les quêtes automatiques'}</Button>}
-        <Button variant="secondary" onClick={onManage}>Gérer les quêtes</Button>
-        <Button variant="quiet" onClick={() => document.getElementById('history-title')?.scrollIntoView()}>Historique</Button>
-      </section>
-      <section className="stack" aria-labelledby="validation-title">
+      {profiles.filter(child => child.id !== current?.id && app.state.occurrences.some(q =>
+        q.childId === child.id && !q.deletedAt && q.status === 'validation-requested')).map(child =>
+        <Button key={child.id} variant="secondary" onClick={() => void app.selectChild(child.id)}>Voir les demandes de {child.displayName}</Button>)}
+      <section className="stack inbox" aria-labelledby="validation-title">
         <h3 id="validation-title">À valider en famille</h3>
         {current && batch.length > 1 && <Button onClick={() => void app.approveGroup(current.id, batch.map(q => q.id))}>
           Confirmer les {batch.length} quêtes de {current.displayName} · aujourd’hui
         </Button>}
-        {pending.length === 0 && <Card><p>Aucune demande en attente. Le sentier est calme.</p></Card>}
+        {pending.length === 0 && <p>Aucune demande en attente.</p>}
         {pending.map((item) => {
           const { quest, child } = labels(item);
           const requestedAt = item.validationRequestedAt
@@ -88,25 +80,32 @@ export function ParentTodayPanel({ app, onManage, onPlan }: ParentTodayPanelProp
         })}
       </section>
 
-      </div>
-      <section className="stack" aria-labelledby="planned-title">
-        <div><p className="eyebrow">Calendrier léger</p><h3 id="planned-title">Quêtes ouvertes</h3></div>
+      {current && <div className="daily-summary">
+        <img src="/book/tree.webp" alt="" />
+        <div><h3>La journée de {current.displayName}</h3>
+          <p>{total} quête{total === 1 ? ' validée' : 's validées'} · {open.filter(q => q.status === 'available' || q.status === 'started').length} à faire</p>
+          <div className="button-row">
+            {!app.state.settings.plans?.[current.id]?.enabled && <Button onClick={onPlan}>Activer les quêtes automatiques</Button>}
+            <Button variant="secondary" onClick={onManage}>Ajouter une quête</Button>
+          </div>
+        </div>
+      </div>}
+      <details className="fold"><summary>Quêtes en cours et à venir ({open.length})</summary>
+      <div className="stack">
         {open.length === 0 && <Card><p>Aucune quête ouverte.</p></Card>}
-        {open.slice(0, 20).map((item) => {
+        {open.map((item) => {
           const { quest, child } = labels(item);
           return (
             <Card key={item.id} className="list-card">
-              <div><strong>{quest?.title ?? 'Quête'}</strong><p>{child?.displayName} · {item.localDate} · {statusLabels[item.status]}</p></div>
+              <div><strong>{quest?.title ?? 'Quête'}</strong><p>{child?.displayName} · {new Date(item.localDate + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long'})} · {statusLabels[item.status]}</p></div>
               <div className="button-row"><Button variant="quiet" onClick={() => void app.postponeQuest(item.id)}>Demain</Button><Button variant="quiet" onClick={() => void app.ignoreQuest(item.id)}>Laisser de côté</Button></div>
             </Card>
           );
         })}
-      </section>
-
-      <section className="stack" aria-labelledby="history-title">
-        <div><p className="eyebrow">Historique</p><h3 id="history-title">Derniers passages</h3></div>
+      </div></details>
+      <details className="fold"><summary>Historique</summary>
         <div className="compact-list">{recent.length === 0 ? <p>Aucun passage enregistré.</p> : recent.map((item) => { const { quest, child } = labels(item); return <p key={item.id}><strong>{child?.displayName}</strong> · {quest?.title} · {statusLabels[item.status]}</p>; })}</div>
-      </section>
+      </details>
     </div>
   );
 }
