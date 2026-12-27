@@ -105,8 +105,17 @@ try {
   if (await page.$('[data-dev-scene-tools]')) throw new Error('Outils de développement visibles.');
   await clickButton(page, 'Mes quêtes');
   await page.click('.child-quest-card');
-  await clickButton(page, 'Je commence');
-  await clickButton(page, 'J’ai terminé');
+  await page.waitForSelector('dialog[open]');
+  for (const [width, height] of [[320, 640], [844, 390], [1024, 768], [390, 844]]) {
+    await page.setViewport({ width, height });
+    const good = await page.$$eval('dialog[open] button', buttons =>
+      buttons.map(b => b.textContent).join('/') === 'Écouter/Valider/Retour' && buttons.every(button => {
+        const rect = button.getBoundingClientRect();
+        return rect.width >= 80 && rect.height >= 64 && rect.right <= innerWidth && rect.bottom <= innerHeight;
+      }));
+    if (!good) throw new Error('Commandes de quête inadaptées à ' + width);
+  }
+  await page.click('[data-action="finish-quest"]');
   await waitForText(page, 'Ta demande est partie vers ton adulte');
 
   await clickButton(page, 'Accueil');

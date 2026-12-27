@@ -146,7 +146,7 @@ body {
 .living .scene-tools button:disabled { opacity:1; }
 
 /* Le même papier pour la préparation, la lecture et la validation. */
-.app-main :is(.quest-detail,.parent-book,.child-world-space) {
+.app-main :is(.parent-book,.child-world-space) {
   background: linear-gradient(100deg,#fff8e6,#faedce);
   border: .35rem solid #385837;
   box-shadow: 0 5px #bf9b68,0 10px 24px #48361524;
@@ -207,12 +207,8 @@ body {
 .family-index > details,.fold { padding:.5rem; background:#fffaf0; border:1px solid var(--color-border); border-radius:1rem; }
 .family-index > details > summary,.fold > summary { font-size:1.05rem; line-height:1.4; }
 details[open] > summary { margin-bottom:.65rem; color:#993910; }
-.quest-detail > img { width:min(42%,10rem); margin-bottom:.8rem; }
-.quest-detail h3 { font-size:1.6rem; margin-bottom:.45rem; }
-.quest-instruction { font-size:1.15rem; font-weight:600; }
 @media (min-width:44rem) {
   .parent-book .filter-panel { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .child-action-grid { grid-template-columns:1fr 1fr; }
 }
 @media (max-width:44rem) {
   .app-main:not(:has(.picture-book)) { width:calc(100% - 1rem); padding-block:.55rem 1.1rem; }
@@ -240,7 +236,6 @@ details[open] > summary { margin-bottom:.65rem; color:#993910; }
 }
 .panel-grid { align-items:start; }
 .profile-card,.panel-grid > .stack { align-content:start; }
-.child-world-space .quest-detail { background:none; padding:0; border:none; box-shadow:none; }
 .local-quests { display:grid; gap:.7rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
 .local-quests .paper-task { grid-template-columns:30% 1fr; max-width:32rem; justify-self:center; min-height:6rem; }
 .plan-save { position:sticky; bottom:.5rem; display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; background:#fff4da; border:1px solid #dcbf87; padding:.55rem; margin-top:.75rem; border-radius:1.75rem; box-shadow:0 3px 8px #55341629; }
@@ -261,3 +256,54 @@ details[open] > summary { margin-bottom:.65rem; color:#993910; }
 .reward-celebration .button-row { justify-content:center; }
 .reward-celebration p { margin-bottom:.45rem; }
 .reward-celebration h3 { margin-bottom:.5rem; }
+
+/* La fiche occupe seule le premier plan. Les trois gestes restent à portée. */
+html:has(.quest-detail[open]) { overflow:hidden; }
+.quest-detail::backdrop { background:radial-gradient(ellipse at top,#fff9e8,#dfca99); }
+.quest-detail {
+  width:min(94vw,58rem); max-width:none; max-height:94vh; max-height:94dvh;
+  padding:0; border:clamp(5px,.8vw,10px) solid #2e5335; border-radius:clamp(1.3rem,3vw,2.4rem);
+  background:linear-gradient(115deg,#fff9e8,#ffefc9); color:#183e31;
+  box-shadow:0 6px #b08a54,0 11px #284a2f,0 18px 35px #60431745;
+}
+.quest-sheet { display:flex; flex-direction:column; max-height:89vh; max-height:89dvh; }
+.quest-copy { overflow-y:auto; overscroll-behavior:contain; padding:clamp(1.1rem,3vw,2rem); display:flex; align-items:center; gap:clamp(1rem,3vw,2rem); }
+.quest-copy > img { width:35%; max-height:38vh; object-fit:contain; border-radius:18%; }
+.quest-copy > div { min-width:0; margin-block:auto; }
+.quest-copy h2 { font-size:clamp(1.7rem,4vw,2.85rem); line-height:1.08; margin:0 0 .4em; }
+.quest-copy p { margin:0; font-size:clamp(1.15rem,2.55vw,1.7rem); font-weight:650; line-height:1.38; }
+.quest-copy strong { display:block; margin-top:.7rem; color:#903911; }
+.quest-copy ol { text-align:left; font-size:clamp(1rem,2vw,1.25rem); padding-left:1.6em; line-height:1.55; margin-bottom:0; }
+.quest-copy li::marker { font-weight:900; color:#963911; }
+.quest-controls { flex:none; text-align:center; padding:0 clamp(.55rem,2.5vw,1.6rem) clamp(1.2rem,3vw,2rem); }
+.quest-controls p { font-weight:750; margin:0 0 .75rem; }
+.quest-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.45rem,2vw,1.3rem); }
+.quest-actions button {
+  --paint:#166184; --edge:#093e56; --shift:0%;
+  display:grid; align-content:center; justify-items:center; gap:.25rem;
+  padding:.65rem .1rem; min-height:clamp(5.4rem,18vh,10rem); cursor:pointer;
+  background:linear-gradient(#ffffff10,transparent),var(--paint);
+  border:2px solid var(--edge); border-radius:clamp(1rem,3vw,2rem);
+  color:#fff9de; font-size:clamp(1rem,2.9vw,1.9rem); font-weight:900;
+  box-shadow:inset 0 3px #ffffff35,0 6px var(--edge),0 10px 9px #60441726;
+}
+.quest-actions button:nth-child(2) { --paint:#39722c; --edge:#204b1b; --shift:-33.3333%; }
+.quest-actions button:nth-child(3) { --paint:#b74716; --edge:#82310f; --shift:-66.6667%; }
+.quest-actions button:focus-visible { outline:4px solid #163b30; outline-offset:3px; }
+.quest-actions button:disabled { filter:grayscale(.95); opacity:.62; cursor:default; }
+.quest-actions button:active:enabled { transform:translateY(4px); box-shadow:0 2px var(--edge); }
+.quest-actions span { width:clamp(2.8rem,min(13vw,11vh),5.7rem); aspect-ratio:1; overflow:hidden; pointer-events:none; }
+.quest-actions img { max-width:none; width:300%; transform:translateX(var(--shift)); }
+@media (max-width:38rem) and (orientation:portrait) {
+  .quest-copy { display:block; text-align:center; }
+  .quest-copy > img { width:min(62%,25vh); margin:0 auto 1rem; }
+}
+@media (max-height:30rem) {
+  .quest-copy { padding:.65rem 1rem; }
+  .quest-copy > img { width:23%; max-height:30vh; align-self:flex-start; }
+  .quest-copy h2 { font-size:1.5rem; }
+  .quest-copy p { font-size:1rem; }
+  .quest-actions button { min-height:4rem; display:flex; justify-content:center; align-items:center; gap:.5rem; font-size:1rem; }
+  .quest-actions span { width:2.5rem; }
+  .quest-controls { padding-bottom:1rem; }
+}
