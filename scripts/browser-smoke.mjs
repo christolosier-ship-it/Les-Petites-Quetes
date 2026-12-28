@@ -97,6 +97,19 @@ try {
   for (const id of worlds) {
     await page.click(`[data-world-tile="${id}"]`);
     await page.waitForSelector(`[data-world-space="${id}"] .parallax-scene[data-world-id="${id}"]`);
+    if (id === 'world.mouse-house') {
+      await page.waitForSelector('.mouse-kitchen .target-lamp');
+      if (await page.$('[data-dev-scene-tools], .target-bowl')) throw new Error('Cuisine initiale incorrecte.');
+      await page.click('.target-lamp');
+      await page.waitForSelector('.kitchen-stage .shower');
+      const response = await page.evaluate(async () => Promise.all(['tartine', 'pantry', 'bakery'].map(async name => {
+        const image = new Image();
+        image.src = '/book/' + name + '.webp';
+        await image.decode();
+        return image.naturalWidth;
+      })));
+      if (response.join() !== '1440,1152,1152') throw new Error('Illustrations de cuisine incorrectes.');
+    }
     if (await page.$('iframe')) throw new Error(`Contenu embarqué inattendu dans ${id}.`);
     await clickButton(page, 'Mes univers');
     await page.waitForSelector('.world-tile-grid');

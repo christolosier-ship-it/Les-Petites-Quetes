@@ -1,4 +1,7 @@
 [
+  {"id":"book.bakery","type":"illustration","path":"book/bakery.webp","width":1152,"height":576,"alt":"Le petit boulanger et le fauteuil de lecture","maxBytes":400000,"ageBands":["3-5","6-8","9-10"],"states":[]},
+  {"id":"book.pantry","type":"illustration","path":"book/pantry.webp","width":1152,"height":1152,"alt":"Les objets et habitants de la cuisine","maxBytes":400000,"ageBands":["3-5","6-8","9-10"],"states":[]},
+  {"id":"book.tartine","type":"illustration","path":"book/tartine.webp","width":1440,"height":810,"alt":"Tartine dans la cuisine du chêne","maxBytes":400000,"ageBands":["3-5","6-8","9-10"],"states":[]},
   {"id":"book.quest-actions","type":"icon","ageBands":["3-5","6-8","9-10"],"states":[],"path":"book/quest-actions.webp","alt":"Haut-parleur, coche et flèche de retour","width":576,"height":192,"maxBytes":50000},
   {"id":"book.opening","type":"illustration","ageBands":["3-5","6-8","9-10"],"states":[],"path":"book/opening.webp","alt":"Le souriceau ouvre son livre dans la forêt.","width":960,"height":1200,"maxBytes":300000},
   {"id":"brand.app-icon","type":"icon","path":"icons/souriceau-512.png","width":512,"height":512,"alt":"Le souriceau au foulard orange.","maxBytes":150000,"ageBands":["3-5","6-8","9-10"],"states":[]},

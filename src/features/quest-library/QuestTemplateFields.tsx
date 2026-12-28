@@ -1,6 +1,6 @@
 import { Field } from '../../components/primitives/Field';
 import { categoryLabels, validationLabels } from '../../content/copy/labels';
-import { defaultRewardForWorld, rewardsForWorld, worldCatalog } from '../../content/world/worldCatalog';
+import { defaultRewardForWorld, worldCatalog } from '../../content/world/worldCatalog';
 import type { AgeBand, QuestCategoryId, ReadingLevel, ValidationMode } from '../../domain/shared/types';
 import type { WorldId } from '../../domain/world/WorldDefinition';
 import type { QuestTemplateDraft } from './QuestTemplateDraft';
@@ -24,7 +24,6 @@ export function QuestTemplateFields({ draft, onChange }: { readonly draft: Quest
       <Field label="Étapes facultatives" hint="Une étape par ligne."><textarea rows={4} value={draft.stepsText} onChange={(event) => onChange({ ...draft, stepsText: event.target.value })} /></Field>
       <label className="toggle-row"><span>Une aide adulte est nécessaire</span><input type="checkbox" checked={draft.requiresAdultHelp} onChange={(event) => onChange({ ...draft, requiresAdultHelp: event.target.checked })} /></label>
       <Field label="Validation proposée"><select value={draft.defaultValidation} onChange={(event) => onChange({ ...draft, defaultValidation: event.target.value as ValidationMode })}>{Object.entries(validationLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Field>
-      <Field label="Récompense de cet univers"><select value={draft.rewardDefinitionId} onChange={(event) => onChange({ ...draft, rewardDefinitionId: event.target.value })}>{rewardsForWorld(draft.worldId).map((reward) => <option key={reward.id} value={reward.id}>{reward.label}</option>)}</select></Field>
       <Field label="Note réservée au parent"><textarea rows={2} maxLength={500} value={draft.parentNote} onChange={(event) => onChange({ ...draft, parentNote: event.target.value })} /></Field>
     </>
   );

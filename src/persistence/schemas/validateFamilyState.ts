@@ -64,6 +64,16 @@ function hydrateSettings(value: unknown): AppSettings {
     ...(source.plans === undefined ? {} : {
       plans: Object.fromEntries(Object.entries(record(source.plans, 'programmes')).map(([id, plan]) => [id, hydratePlan(plan)])),
     }),
+    ...(source.kitchens === undefined ? {} : {
+      kitchens: Object.fromEntries(Object.entries(record(source.kitchens, 'cuisines')).map(([id, value]) => {
+        const kitchen = record(value, 'cuisine');
+        return [id, {
+          cloth: oneOf(kitchen, 'cloth', ['checks', 'dots'] as const),
+          bouquet: oneOf(kitchen, 'bouquet', ['daisies', 'poppies'] as const),
+          lights: oneOf(kitchen, 'lights', ['stars', 'moons'] as const),
+        }];
+      })),
+    }),
     ...(source.decorations === undefined ? {} : {
       decorations: Object.fromEntries(Object.keys(record(source.decorations, 'décorations')).map(key =>
         [key, oneOf(record(source.decorations, 'décorations'), key, ['stars', 'flowers', 'none'] as const)])),

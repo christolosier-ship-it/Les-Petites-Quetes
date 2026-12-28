@@ -11,7 +11,14 @@ export const CONTENT_VERSION = '3.0.0';
 
 export type CelebrationDurationSeconds = 3 | 5 | 8;
 
+export interface KitchenStyle {
+  readonly cloth: 'checks' | 'dots';
+  readonly bouquet: 'daisies' | 'poppies';
+  readonly lights: 'stars' | 'moons';
+}
+
 export interface AppSettings {
+  readonly kitchens?: Readonly<Record<string, KitchenStyle>>;
   readonly schemaVersion: typeof SCHEMA_VERSION;
   readonly contentVersion: string;
   readonly activeChildId?: string;

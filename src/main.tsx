@@ -9,6 +9,7 @@ import './styles/world.css';
 import './styles/finalization.css';
 import './styles/book.css';
 import './styles/opening.css';
+import './styles/kitchen.css';
 import { registerServiceWorker } from './platform/pwa/registerServiceWorker';
 
 createRoot(document.getElementById('root')!).render(

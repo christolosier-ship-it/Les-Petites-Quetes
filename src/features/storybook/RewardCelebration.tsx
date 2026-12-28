@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import type { FamilyAppController } from '../../app/controller/FamilyAppController';
 import { Button } from '../../components/primitives/Button';
-import { Card } from '../../components/primitives/Card';
 import { findRewardDefinition, findWorldDefinition } from '../../content/world/worldCatalog';
 import type { WorldId } from '../../domain/world/WorldDefinition';
 import { playCelebrationSound } from '../../platform/audio/playCelebrationSound';
@@ -40,21 +39,14 @@ export function RewardCelebration({ app, childId, onViewWorld }: RewardCelebrati
   const activeGrantId = grant.id;
   const activeWorldId = world.id;
 
-  async function close(showWorld: boolean) {
-    await app.acknowledgeReward(activeGrantId);
-    if (showWorld) onViewWorld(activeWorldId);
-  }
-
   return (
-    <Card as="section" className="reward-celebration" aria-live="polite" data-reward-celebration>
-      <div className="celebration-sparkles" aria-hidden="true">✨ ✦ ✨</div>
-      <p className="eyebrow">Nouvelle découverte dans {world.shortName}</p>
-      <h3>{reward.label}</h3>
-      <p>{reward.description}</p>
-      <div className="button-row">
-        <Button onClick={() => void close(true)}>Voir dans mon univers</Button>
-        <Button variant="quiet" onClick={() => void close(false)}>Continuer</Button>
-      </div>
-    </Card>
+    <div className="reward-celebration" data-reward-celebration>
+      <Button onClick={() => {
+        void app.acknowledgeReward(activeGrantId);
+        onViewWorld(activeWorldId);
+      }}>
+        <span className="celebration-sparkles" aria-hidden="true">✦ </span>{world.shortName}
+      </Button>
+    </div>
   );
 }
