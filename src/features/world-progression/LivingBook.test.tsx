@@ -8,7 +8,7 @@ import { LivingBook } from './LivingBook';
 afterEach(cleanup);
 
 describe('Livre et progression', () => {
-  it('conserve les choix de chaque enfant et débloque la maison par étapes', () => {
+  it('conserve les choix de chaque enfant et débloque la maison par étapes', async () => {
     const updatePreferences = vi.fn();
     const app = { state: createEmptyFamilyState(), updatePreferences } as unknown as FamilyAppController;
     const scene = (count: number) => <LivingBook world={findWorldDefinition('world.mouse-house')}
@@ -33,13 +33,16 @@ describe('Livre et progression', () => {
     fireEvent.click(screen.getByLabelText('La cloche du goûter'));
     expect(container.querySelector('.mouse-kitchen')).toHaveAttribute('data-playing', 'feast');
     rerender(scene(20));
-    expect(screen.getByLabelText('Un nouvel ami')).toBeInTheDocument();
-    for (const [count, covers] of [[30, 3], [60, 2], [90, 1], [120, 0], [150, 0]] as const) {
+    expect(await screen.findByLabelText('Papi Noisette')).toBeInTheDocument();
+    for (const [count, room] of [[30, 'La salle à manger'], [60, 'La réserve'], [90, 'La chambre'], [120, 'L’atelier']] as const) {
       rerender(scene(count));
-      expect(container.querySelectorAll('.room-cover')).toHaveLength(covers);
+      expect(await screen.findByDisplayValue(room)).toBeInTheDocument();
+      fireEvent.click(screen.getByText('Maison'));
+      expect(screen.getByLabelText(room)).toBeInTheDocument();
+      fireEvent.click(screen.getByLabelText(room));
     }
-    fireEvent.click(screen.getByRole('button', { name: 'Le fauteuil' }));
-    expect(container.querySelector('.shower')).toBeInTheDocument();
+    rerender(scene(150));
+    fireEvent.click(await screen.findByLabelText('Rejouer la fête du grand chêne'));
     fireEvent.click(screen.getByText('Visiter la cuisine'));
     expect(screen.getByLabelText('La cloche du goûter')).toBeInTheDocument();
     expect(screen.getByText('Ton tableau est complet !')).toBeInTheDocument();
@@ -68,7 +71,7 @@ describe('Livre et progression', () => {
     expect(screen.getByText('+1')).toBeDisabled();
   });
 
-  it('simule toutes les découvertes sans toucher au profil ni à ses préférences', () => {
+  it('simule toutes les découvertes sans toucher au profil ni à ses préférences', async () => {
     const updatePreferences = vi.fn();
     const app = { state: createEmptyFamilyState(), updatePreferences } as unknown as FamilyAppController;
     const { container } = render(<LivingBook app={app} childId="lou" count={3}
@@ -90,8 +93,9 @@ describe('Livre et progression', () => {
     fireEvent.click(screen.getByLabelText('La cloche du goûter'));
     expect(screen.getByLabelText('Quêtes simulées')).toHaveValue('12');
     fireEvent.change(screen.getByLabelText('Palier'), { target: { value: '150' } });
-    fireEvent.click(screen.getByText('Décorer'));
-    fireEvent.click(screen.getByText('Étoiles'));
+    fireEvent.click(await screen.findByLabelText('Rejouer la fête du grand chêne'));
+    fireEvent.change(screen.getByLabelText('Choisir une pièce'), { target: { value: '141' } });
+    fireEvent.click(screen.getByLabelText('Le décor de fête'));
     fireEvent.click(screen.getByText('Remise à zéro'));
     expect(screen.getByLabelText('Quêtes simulées')).toHaveValue('0');
     fireEvent.click(screen.getByText('+10'));

@@ -106,13 +106,33 @@ try {
       await page.waitForSelector('.target-bowl', { hidden: true });
       await page.click('.target-lamp');
       await page.waitForSelector('.kitchen-stage .shower');
-      const response = await page.evaluate(async () => Promise.all(['tartine', 'pantry', 'bakery'].map(async name => {
-        const image = new Image();
-        image.src = '/book/' + name + '.webp';
-        await image.decode();
-        return image.naturalWidth;
-      })));
-      if (response.join() !== '1440,1152,1152') throw new Error('Illustrations de cuisine incorrectes.');
+      await page.evaluate(async () => {
+        const files = ['tartine', 'pantry', 'bakery', 'oak', 'rooms', 'oak-0', 'oak-1', 'oak-2', 'oak-3'];
+        await Promise.all(files.map(async name => {
+          const image = new Image();
+          image.src = '/book/' + name + '.webp';
+          await image.decode();
+          if (!image.naturalWidth) throw new Error(name);
+        }));
+        for (let count = 1; count <= 150; count++) {
+          document.querySelector('.quest-stepper button:last-child').click();
+          const selector = count === 150 ? '.oak-replay' : count >= 13 ? '[data-goal="' + count + '"]' : '.mouse-kitchen';
+          let loaded = false;
+          for (let retry = 0; retry < 100; retry++) {
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            if (!document.querySelector(selector)) continue;
+            loaded = true;
+            break;
+          }
+          if (!loaded) throw new Error('Découverte absente à ' + count);
+        }
+        const replay = document.querySelector('.oak-replay');
+        replay.click();
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        if (replay.isConnected) throw new Error('La fête ne redémarre pas.');
+      });
+      await page.click('.quest-stepper button:first-child');
+      await page.waitForSelector('[data-goal="149"]');
     }
     if (await page.$('iframe')) throw new Error(`Contenu embarqué inattendu dans ${id}.`);
     await clickButton(page, 'Mes univers');

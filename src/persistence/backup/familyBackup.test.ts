@@ -22,7 +22,7 @@ describe('sauvegarde familiale', () => {
   it('retrouve la nappe, les fleurs et la guirlande de chaque enfant', () => {
     const state = createEmptyFamilyState();
     const kitchens = {
-      lou: { cloth: 'dots', bouquet: 'daisies', lights: 'moons' },
+      lou: { variants: [25, 95, 145], cloth: 'dots', bouquet: 'daisies', lights: 'moons' },
       leo: { cloth: 'checks', bouquet: 'poppies', lights: 'stars' },
     } as const;
     const data = serializeFamilyBackup({ ...state, settings: { ...state.settings, kitchens } }, '2026-12-28T10:00:00.000Z');

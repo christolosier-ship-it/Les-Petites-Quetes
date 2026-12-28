@@ -1,4 +1,10 @@
 [
+  {"id":"book.oak","type":"illustration","path":"book/oak.webp","width":1448,"height":1086,"alt":"Le grand chêne en fête","maxBytes":560000,"ageBands":["3-5","6-8","9-10"],"states":[]},
+  {"id":"book.rooms","type":"illustration","path":"book/rooms.webp","width":1254,"height":1254,"alt":"Les six décors du chêne","maxBytes":560000,"ageBands":["3-5","6-8","9-10"],"states":[]},
+  {"id":"book.oak-0","type":"illustration","path":"book/oak-0.webp","width":1032,"height":1032,"alt":"Du fournil au jardin","maxBytes":415000,"ageBands":["3-5","6-8","9-10"],"states":[]},
+  {"id":"book.oak-1","type":"illustration","path":"book/oak-1.webp","width":1032,"height":1032,"alt":"Les provisions et le passage","maxBytes":415000,"ageBands":["3-5","6-8","9-10"],"states":[]},
+  {"id":"book.oak-2","type":"illustration","path":"book/oak-2.webp","width":1032,"height":1032,"alt":"De la chambre au balcon","maxBytes":415000,"ageBands":["3-5","6-8","9-10"],"states":[]},
+  {"id":"book.oak-3","type":"illustration","path":"book/oak-3.webp","width":1032,"height":1032,"alt":"Le grenier et les habitants","maxBytes":415000,"ageBands":["3-5","6-8","9-10"],"states":[]},
   {"id":"book.bakery","type":"illustration","path":"book/bakery.webp","width":1152,"height":576,"alt":"Le petit boulanger et le fauteuil de lecture","maxBytes":400000,"ageBands":["3-5","6-8","9-10"],"states":[]},
   {"id":"book.pantry","type":"illustration","path":"book/pantry.webp","width":1152,"height":1152,"alt":"Les objets et habitants de la cuisine","maxBytes":400000,"ageBands":["3-5","6-8","9-10"],"states":[]},
   {"id":"book.tartine","type":"illustration","path":"book/tartine.webp","width":1440,"height":810,"alt":"Tartine dans la cuisine du chêne","maxBytes":400000,"ageBands":["3-5","6-8","9-10"],"states":[]},
