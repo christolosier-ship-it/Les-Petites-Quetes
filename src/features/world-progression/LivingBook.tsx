@@ -30,7 +30,7 @@ export function LivingBook({ app, childId, world, count: actual, onJournal, onBa
   const [night, setNight] = useState(false);
   const [season, setSeason] = useState('spring');
   const [take, setTake] = useState(0);
-  const simulated = import.meta.env.DEV && preview !== null;
+  const simulated = preview !== null;
   const count = simulated ? preview : actual;
   const [spark, setSpark] = useState(0);
   const settings = app.state.settings;
@@ -42,6 +42,16 @@ export function LivingBook({ app, childId, world, count: actual, onJournal, onBa
   const expanded = house && count >= 30 && !visitKitchen && !!onJournal;
   const kitchen = house && !expanded;
   const style = simulated ? sample : settings.kitchens?.[childId] ?? initialKitchen;
+  function step(delta: -1 | 1) {
+    if (!simulated) {
+      setSample(style);
+      setSampleDecor(decoration);
+    }
+    setPreview(current => Math.max(0, Math.min(150, (current ?? Math.min(actual, 150)) + delta)));
+    setEditing(false);
+    setSpark(0);
+  }
+
   function choose(nextStyle: typeof initialKitchen) {
     if (simulated) setSample(nextStyle);
     else void app.updatePreferences({ kitchens: { ...settings.kitchens, [childId]: nextStyle } });
@@ -55,7 +65,7 @@ export function LivingBook({ app, childId, world, count: actual, onJournal, onBa
       {simulated ? <>
         <label>Simulation · {count} / 150 <input aria-label="Quêtes simulées" type="range" min="0" max="150"
           value={count} onChange={event => setPreview(event.target.valueAsNumber)} /></label>
-        {[1, 10].map(n => <button key={n} onClick={() => setPreview(Math.min(150, count + n))}>+{n}</button>)}
+        <button onClick={() => setPreview(Math.min(150, count + 10))}>+10</button>
         <select aria-label="Palier" value={count} onChange={event => setPreview(Number(event.target.value))}>
           {Array.from({ length: 151 }, (_, n) => <option key={n} value={n}>{n} {kitchenGoals.find(([id]) => id === n)?.[1]}</option>)}
         </select>
@@ -105,7 +115,11 @@ export function LivingBook({ app, childId, world, count: actual, onJournal, onBa
         {Array.from({ length: count >= 10 ? 15 : 3 }, (_, i) => <i key={i} style={{ left: (i * 37 + 8) % 93 + '%', animationDelay: i * 0.06 + 's' }}>★</i>)}
       </div>}
       <div className="scene-tools">
-        <strong>{Math.min(count, 150)} / 150</strong>
+        {house && onJournal ? <div className="quest-stepper" role="group" aria-label="Simuler la progression">
+          <button type="button" disabled={count <= 0} onClick={() => step(-1)}>−1</button>
+          <strong aria-live="polite">{simulated && <small>Essai</small>}{Math.min(count, 150)} / 150</strong>
+          <button type="button" disabled={count >= 150} onClick={() => step(1)}>+1</button>
+        </div> : <strong>{Math.min(count, 150)} / 150</strong>}
         <button disabled={count < 5} onClick={() => setEditing(!editing)} aria-expanded={editing}>{count < 5 ? 'Décorer dès 5 quêtes' : 'Décorer'}</button>
       </div>
     </div>
@@ -115,7 +129,7 @@ export function LivingBook({ app, childId, world, count: actual, onJournal, onBa
         aria-pressed={decoration === id} onClick={() => simulated ? setSampleDecor(id) : void app.updatePreferences({ decorations: { ...settings.decorations, [key]: id } })}>
         {options[id]}</Button>)}
     </div>}
-    <progress max={150} value={Math.min(count, 150)} aria-label="Quêtes validées" />
+    <progress max={150} value={Math.min(count, 150)} aria-label={simulated ? 'Progression simulée' : 'Quêtes validées'} />
     {kitchen && <p className="k-hint">{count < 1 ? 'Touche la lampe de Tartine !' : count >= 12 ? 'Sonne la cloche pour le goûter !' : 'Touche les objets pour les faire bouger !'}</p>}
     <p>{next ? next[1] + ' à ' + next[0] + (next[0] === 1 ? ' quête' : ' quêtes') : 'Ton tableau est complet !'}</p>
   </section>;

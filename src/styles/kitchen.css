@@ -171,3 +171,12 @@
   content:""; position:absolute; inset:0; pointer-events:none;
   background:radial-gradient(circle at 32% 15%,#ffb72436,transparent 24%,#1d184a55 65%,#0a144986);
 }
+
+.scene-tools .quest-stepper { display:flex; align-items:center; gap:.4rem; padding:0; }
+.quest-stepper strong { min-width:5.5em; font-variant-numeric:tabular-nums; }
+.quest-stepper small { display:block; font-size:.65em; color:#914016; }
+.quest-stepper button { width:3rem; height:3rem; border:0; border-radius:50%; font:inherit; font-size:1.15rem; }
+.quest-stepper button:disabled { opacity:.55; cursor:default; }
+.kitchen-stage .scene-tools { flex-wrap:wrap; justify-content:space-evenly; }
+.house-stage .scene-tools { min-height:3.3rem; }
+.house-stage .scene-tools > button { padding:.45em .65em; }

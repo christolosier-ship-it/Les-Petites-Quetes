@@ -100,6 +100,10 @@ try {
     if (id === 'world.mouse-house') {
       await page.waitForSelector('.mouse-kitchen .target-lamp');
       if (await page.$('[data-dev-scene-tools], .target-bowl')) throw new Error('Cuisine initiale incorrecte.');
+      await page.click('.quest-stepper button:last-child');
+      await page.waitForSelector('.target-bowl');
+      await page.click('.quest-stepper button:first-child');
+      await page.waitForSelector('.target-bowl', { hidden: true });
       await page.click('.target-lamp');
       await page.waitForSelector('.kitchen-stage .shower');
       const response = await page.evaluate(async () => Promise.all(['tartine', 'pantry', 'bakery'].map(async name => {

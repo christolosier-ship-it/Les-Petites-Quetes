@@ -45,6 +45,29 @@ describe('Livre et progression', () => {
     expect(screen.getByText('Ton tableau est complet !')).toBeInTheDocument();
   });
 
+  it('permet un essai depuis le compteur réel et le rétablit en quittant le décor', () => {
+    const updatePreferences = vi.fn();
+    const app = { state: createEmptyFamilyState(), updatePreferences } as unknown as FamilyAppController;
+    const scene = (count: number) => <LivingBook app={app} childId="lou" count={count}
+      world={findWorldDefinition('world.mouse-house')} onJournal={vi.fn()} />;
+    const view = render(scene(11));
+    fireEvent.click(screen.getByText('+1'));
+    fireEvent.click(screen.getByLabelText('Changer la nappe'));
+    expect(screen.getByLabelText('La cloche du goûter')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('−1'));
+    expect(screen.queryByLabelText('La cloche du goûter')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText('−1'));
+    expect(screen.getByLabelText('Progression simulée')).toHaveValue(10);
+    expect(updatePreferences).not.toHaveBeenCalled();
+    view.unmount();
+    const next = render(scene(11));
+    expect(screen.getByLabelText('Quêtes validées')).toHaveValue(11);
+    next.rerender(scene(0));
+    expect(screen.getByText('−1')).toBeDisabled();
+    next.rerender(scene(150));
+    expect(screen.getByText('+1')).toBeDisabled();
+  });
+
   it('simule toutes les découvertes sans toucher au profil ni à ses préférences', () => {
     const updatePreferences = vi.fn();
     const app = { state: createEmptyFamilyState(), updatePreferences } as unknown as FamilyAppController;
