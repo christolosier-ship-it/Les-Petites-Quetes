@@ -1,4 +1,7 @@
 [
+  {"id":"book.great-oak","type":"illustration","path":"book/great-oak.webp","width":1672,"height":941,"alt":"Les quatre étages du grand chêne","maxBytes":560000,"ageBands":["3-5","6-8","9-10"],"states":[]},
+  {"id":"book.work","type":"illustration","path":"book/work.webp","width":1672,"height":941,"alt":"Le fournil, le passage, l’atelier et le ciel","maxBytes":560000,"ageBands":["3-5","6-8","9-10"],"states":[]},
+  {"id":"book.inside","type":"illustration","path":"book/inside.webp","width":1672,"height":941,"alt":"Le salon, la chambre, la salle de bain et le balcon","maxBytes":560000,"ageBands":["3-5","6-8","9-10"],"states":[]},
   {"id":"book.oak","type":"illustration","path":"book/oak.webp","width":1448,"height":1086,"alt":"Le grand chêne en fête","maxBytes":560000,"ageBands":["3-5","6-8","9-10"],"states":[]},
   {"id":"book.rooms","type":"illustration","path":"book/rooms.webp","width":1254,"height":1254,"alt":"Les six décors du chêne","maxBytes":560000,"ageBands":["3-5","6-8","9-10"],"states":[]},
   {"id":"book.oak-0","type":"illustration","path":"book/oak-0.webp","width":1032,"height":1032,"alt":"Du fournil au jardin","maxBytes":415000,"ageBands":["3-5","6-8","9-10"],"states":[]},

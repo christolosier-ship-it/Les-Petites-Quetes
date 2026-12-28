@@ -107,7 +107,7 @@ try {
       await page.click('.target-lamp');
       await page.waitForSelector('.kitchen-stage .shower');
       await page.evaluate(async () => {
-        const files = ['tartine', 'pantry', 'bakery', 'oak', 'rooms', 'oak-0', 'oak-1', 'oak-2', 'oak-3'];
+        const files = ['tartine', 'pantry', 'bakery', 'great-oak', 'inside', 'work', 'rooms', 'oak-0', 'oak-1', 'oak-2', 'oak-3'];
         await Promise.all(files.map(async name => {
           const image = new Image();
           image.src = '/book/' + name + '.webp';
@@ -125,6 +125,24 @@ try {
             break;
           }
           if (!loaded) throw new Error('Découverte absente à ' + count);
+          if (count >= 13 && count < 150) {
+            const room = document.querySelector('.oak-stage').getBoundingClientRect();
+            const prop = document.querySelector(selector).getBoundingClientRect();
+            const x = (prop.left + prop.width / 2 - room.left) / room.width;
+            const y = (prop.top + prop.height / 2 - room.top) / room.height;
+            if (!(prop.width > 0 && prop.height > 0 && x > 0 && x < 1 && y > 0 && y < 1)) {
+              throw new Error('Découverte hors cadre à ' + count);
+            }
+            if (count === 90) {
+              const bed = document.querySelector('[data-goal="90"]');
+              if (Math.abs(prop.width / prop.height - 1) > .02 || prop.height / room.height < .6) {
+                throw new Error('Le lit a perdu ses proportions.');
+              }
+              bed.click();
+              await new Promise(resolve => requestAnimationFrame(resolve));
+              if (bed.getBoundingClientRect().bottom !== prop.bottom) throw new Error('Le lit quitte son appui.');
+            }
+          }
         }
         const replay = document.querySelector('.oak-replay');
         replay.click();

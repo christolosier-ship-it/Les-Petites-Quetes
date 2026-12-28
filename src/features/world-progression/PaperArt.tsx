@@ -11,6 +11,11 @@ export function Cutout({ id, className = '' }: { id: number; className?: string 
 }
 
 export function Wall({ scene }: { scene: number }) {
-  return <div className="oak-wall" style={{ backgroundImage: 'url("' + getAssetUrl('book.rooms') + '")',
-    backgroundPosition: (scene % 2) * 100 + '% ' + Math.floor(scene / 2) * 50 + '%' }} />;
+  const bank = scene < 6 ? 'rooms' : scene < 10 ? 'inside' : 'work';
+  const index = scene < 6 ? scene : (scene - 6) % 4;
+  return <div className="oak-wall" style={{
+    backgroundImage: 'url("' + getAssetUrl('book.' + bank) + '")',
+    backgroundSize: scene < 6 ? '200% 300%' : '200% 200%',
+    backgroundPosition: (index % 2) * 100 + '% ' + Math.floor(index / 2) * (scene < 6 ? 50 : 100) + '%',
+  }} />;
 }

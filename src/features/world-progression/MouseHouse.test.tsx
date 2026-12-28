@@ -29,3 +29,18 @@ it('propose chaque découverte dans sa pièce, sans dévoiler les suivantes', ()
   expect(screen.getByLabelText('Rejouer la fête du grand chêne')).toBeInTheDocument();
   expect(choose).toHaveBeenCalledTimes(houseChoices.length);
 });
+
+it('conserve le même socle pour les objets et ferme les étages encore inconnus', () => {
+  const { container } = render(<MouseHouse count={60} choose={vi.fn()} style={initialKitchen} visitKitchen={vi.fn()} />);
+  expect(screen.getByLabelText('La réserve')).toBeInTheDocument();
+  fireEvent.click(screen.getByText('Maison'));
+  expect(container.querySelector('.oak-portrait')).toBeInTheDocument();
+  expect(screen.queryByLabelText('La chambre')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByLabelText('Le coin de Papi'));
+  const papi = screen.getByLabelText('Papi Noisette');
+  const box = papi.style.cssText;
+  fireEvent.click(screen.getByLabelText('Les lunettes'));
+  expect(papi.style.cssText).toBe(box);
+  expect(container.querySelectorAll('[data-mouse="154"]')).toHaveLength(0);
+  expect(container.querySelector('.oak-companion')).not.toBeInTheDocument();
+});

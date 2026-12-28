@@ -4,7 +4,7 @@ import { getAssetUrl } from '../../assets/registry/catalog';
 import type { KitchenStyle } from '../../application/model/FamilyState';
 import { Cutout, Wall } from './PaperArt';
 import { HouseStage } from './HouseStage';
-import { discoveries, spaces } from './discoveries';
+import { spaces } from './discoveries';
 import '../../styles/oak.css';
 import '../../styles/feast.css';
 
@@ -15,46 +15,53 @@ interface Props {
   visitKitchen: () => void;
 }
 
-const floors = [[120, 133], [90, 101], [13, 30], [60, 40]];
+// The same cutaway is used during exploration and at the end of the celebration.
+const wings = [
+  [120, 10, 4, 45, 22], [133, 55, 4, 34, 22],
+  [90, 10, 28, 44, 20], [96, 54, 28, 28, 20], [101, 82, 28, 16, 20],
+  [13, 6, 51, 30, 24], [30, 36, 51, 29, 24], [20, 65, 51, 28, 24],
+  [60, 8, 78, 32, 19], [76, 40, 78, 20, 19], [40, 60, 78, 34, 19],
+] as const;
 
 function HouseMap({ count, open }: { count: number; open: (id: number) => void }) {
   return <div className="oak-map">
-    {floors.map(row => <div key={row[0]}>{row.map(start => {
-      const room = spaces.find(space => space.start === start)!;
-      if (count < start) return <div key={start} className="oak-wood" />;
-      const last = spaces[spaces.indexOf(room) + 1]?.start ?? 150;
-      return <button key={start} type="button" onClick={() => open(start)} aria-label={room.title}>
-        <Wall scene={room.backdrop} />
-        {discoveries.filter(([n]) => n >= start && n < last && n <= count).map(([id, , x, y, w]) =>
-          <span key={id} style={position(x, y, w)}><Cutout id={id} /></span>)}
-        <span className="mini-mouse" style={position(54, 74, 20)}><Cutout id={room.cast[0]} /></span>
-        <b>{room.title}</b>
-      </button>;
-    })}</div>)}
+    <img className="oak-portrait" src={getAssetUrl('book.great-oak')} alt="La Maison des Souris en coupe" />
+    {wings.map(([id, x, y, w, h]) => {
+      const area = { left: x + '%', top: y + '%', width: w + '%', height: h + '%' };
+      return count < id ? <div key={id} style={area} className="oak-shutters" /> :
+        <button key={id} type="button" onClick={() => open(id)} style={area}
+          aria-label={spaces.find(space => space.start === id)?.title} />;
+    })}
+    {count === 150 && <button className="oak-replay" type="button" aria-label="Rejouer la fête" onClick={() => open(150)}>
+      <Cutout id={149} />
+    </button>}
   </div>;
 }
 
 function Feast({ style }: Pick<Props, 'style'>) {
   const [take, replay] = useState(0);
   return <div className="oak-show" key={take} aria-label="La fête du grand chêne">
-    <img className="oak-portrait" alt="La famille réunie dans le grand chêne illuminé" src={getAssetUrl('book.oak')} />
+    <img className="oak-portrait" alt="La famille dans le grand chêne illuminé" src={getAssetUrl('book.great-oak')} />
     <div className="oak-supper" aria-hidden="true">
       <Wall scene={1} />
-      {[151, 152, 153, 154, 155, 156].map((id, i) => <div className="oak-guest" key={id}
-        style={{ ...position(10 + 16 * i, 57, 18), animationDelay: i * .12 + 's' }}><Cutout id={id} /></div>)}
-      <div className={'tablecloth long ' + style.cloth} />
-      <div className="oak-cake"><Cutout id={144} /></div>
-      <div className="oak-bell"><Cutout id={150} /></div>
+      <div className="oak-guest" style={position(151, 18, 83, 43)}><Cutout id={151} /></div>
+      <div className="oak-guest" style={position(152, 34, 74, 34)}><Cutout id={152} /></div>
+      <div className="oak-guest" style={position(153, 66, 74, 34)}><Cutout id={153} /></div>
+      <div className={'tablecloth ' + style.cloth} />
+      <div className="oak-cake" style={position(144, 48, 56, 22)}><Cutout id={144} /></div>
+      <div className="oak-bell" style={position(150, 29, 56, 12)}><Cutout id={150} /></div>
       <div className="oak-bowl"><Cutout id={1} /></div>
       <div className="oak-flip"><Cutout id={2} /></div>
     </div>
-    <div className="oak-lift"><Wall scene={3} /><div><Cutout id={64} /><Cutout id={148} /></div></div>
+    <div className="oak-lift" aria-hidden="true">
+      <Wall scene={3} />
+      <div className="oak-guest" style={position(155, 38, 84, 40)}><Cutout id={155} /></div>
+      <div className="oak-basket" style={position(64, 59, 83, 44)}><Cutout id={64} /><Cutout id={148} /></div>
+    </div>
     <div className="oak-ray"><Cutout id={148} /></div>
     {[85, 65, 41, 18].map((y, i) => <div className="oak-light" key={y} style={{
       top: y + '%', animationDelay: (11 + i * .92) + 's',
     }} />)}
-    <div className="oak-applause">{[151, 152, 153, 154, 155, 156].map(id =>
-      <div key={id}><Cutout id={id} /></div>)}</div>
     <button className="oak-replay" type="button" aria-label="Rejouer la fête du grand chêne" onClick={() => replay(take + 1)}>
       <Cutout id={149} />
     </button>
