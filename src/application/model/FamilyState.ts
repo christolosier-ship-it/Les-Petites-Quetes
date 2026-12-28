@@ -11,7 +11,18 @@ export const CONTENT_VERSION = '3.0.0';
 
 export type CelebrationDurationSeconds = 3 | 5 | 8;
 
+export const houseChoices = [25, 35, 45, 55, 65, 75, 85, 95, 105, 115, 125, 135, 145] as const;
+export type HouseChoice = typeof houseChoices[number];
+
+export interface KitchenStyle {
+  readonly variants?: readonly HouseChoice[];
+  readonly cloth: 'checks' | 'dots';
+  readonly bouquet: 'daisies' | 'poppies';
+  readonly lights: 'stars' | 'moons';
+}
+
 export interface AppSettings {
+  readonly kitchens?: Readonly<Record<string, KitchenStyle>>;
   readonly schemaVersion: typeof SCHEMA_VERSION;
   readonly contentVersion: string;
   readonly activeChildId?: string;

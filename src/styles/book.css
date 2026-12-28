@@ -120,15 +120,6 @@ body {
   .picture-book,.light,.wake,.magic,.shower i,.world-art { animation:none; transition:none; }
 }
 
-.world-art > .parallax-scene { height:100%; }
-.world-art .parallax-scene__content { display:none; }
-.world-art .parallax-layer--backdrop { filter:none; }
-.world-art .parallax-layer--world { opacity:.15; mask-image:linear-gradient(black,transparent 45%); }
-.world-art .parallax-layer--discoveries { mask-image:linear-gradient(transparent 70%,black); }
-.world-art .parallax-layer--foreground { mask-image:linear-gradient(transparent 85%,black); }
-.world-art .parallax-layer--particles { opacity:.25; animation:glow 8s steps(6) infinite; }
-[data-motion=reduce] .parallax-layer--particles { animation:none; }
-
 .picture-book .hit { min-width: 0; min-height: 0; }
 .picture-book .map-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .picture-book [role=alert] { position: absolute; top: 20%; padding: 1rem; background: ivory; }
@@ -142,7 +133,6 @@ body {
 
 .house-stage .secret { width:14%; height:12%; }
 .house-magic { left:12%; top:54%; }
-.story-note { position:absolute; z-index:3; top:42%; left:10%; width:80%; background:#fff2cf; padding:1rem; color:#204633; border:2px solid #d59d48; border-radius:1rem; cursor:pointer; font-weight:800; }
 .living .scene-tools button:disabled { opacity:1; }
 
 /* Le même papier pour la préparation, la lecture et la validation. */
@@ -253,9 +243,6 @@ details[open] > summary { margin-bottom:.65rem; color:#993910; }
   .parent-book .panel-grid > .stack[aria-labelledby=children-title] { grid-row:1; }
   .library-group .quest-template-card { grid-template-columns:3.75rem 1fr; }
 }
-.reward-celebration .button-row { justify-content:center; }
-.reward-celebration p { margin-bottom:.45rem; }
-.reward-celebration h3 { margin-bottom:.5rem; }
 
 /* La fiche occupe seule le premier plan. Les trois gestes restent à portée. */
 html:has(.quest-detail[open]) { overflow:hidden; }

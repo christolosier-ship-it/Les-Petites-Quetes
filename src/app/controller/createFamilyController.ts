@@ -57,6 +57,7 @@ interface ControllerRuntime {
 
 function preferenceChanges(changes: Partial<FamilyState['settings']>): Partial<FamilyState['settings']> {
   return {
+    ...(changes.kitchens ? { kitchens: changes.kitchens } : {}),
     ...(changes.decorations ? { decorations: changes.decorations } : {}),
     ...(changes.soundEnabled !== undefined ? { soundEnabled: changes.soundEnabled } : {}),
     ...(changes.narrationEnabled !== undefined ? { narrationEnabled: changes.narrationEnabled } : {}),

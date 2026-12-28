@@ -2,6 +2,7 @@ import type { DayPlan } from '../../application/model/DayPlan';
 import { WEEKDAYS, belongsTo } from '../../domain/shared/types';
 import { isWorldId } from '../../domain/world/WorldDefinition';
 import {
+  houseChoices,
   CONTENT_VERSION,
   SCHEMA_VERSION,
   type AppSettings,
@@ -63,6 +64,23 @@ function hydrateSettings(value: unknown): AppSettings {
   return {
     ...(source.plans === undefined ? {} : {
       plans: Object.fromEntries(Object.entries(record(source.plans, 'programmes')).map(([id, plan]) => [id, hydratePlan(plan)])),
+    }),
+    ...(source.kitchens === undefined ? {} : {
+      kitchens: Object.fromEntries(Object.entries(record(source.kitchens, 'cuisines')).map(([id, value]) => {
+        const kitchen = record(value, 'cuisine');
+        return [id, {
+          ...(kitchen.variants === undefined ? {} : {
+            variants: list(kitchen.variants, 'motifs').map(number => {
+              const goal = houseChoices.find(id => id === number);
+              if (!goal) throw new Error('Motif de maison inconnu.');
+              return goal;
+            }),
+          }),
+          cloth: oneOf(kitchen, 'cloth', ['checks', 'dots'] as const),
+          bouquet: oneOf(kitchen, 'bouquet', ['daisies', 'poppies'] as const),
+          lights: oneOf(kitchen, 'lights', ['stars', 'moons'] as const),
+        }];
+      })),
     }),
     ...(source.decorations === undefined ? {} : {
       decorations: Object.fromEntries(Object.keys(record(source.decorations, 'décorations')).map(key =>

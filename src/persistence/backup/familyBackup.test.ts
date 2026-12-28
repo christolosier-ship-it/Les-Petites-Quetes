@@ -19,6 +19,16 @@ describe('sauvegarde familiale', () => {
     expect(parseFamilyBackup(data).state.settings.decorations).toEqual(decorations);
   });
 
+  it('retrouve la nappe, les fleurs et la guirlande de chaque enfant', () => {
+    const state = createEmptyFamilyState();
+    const kitchens = {
+      lou: { variants: [25, 95, 145], cloth: 'dots', bouquet: 'daisies', lights: 'moons' },
+      leo: { cloth: 'checks', bouquet: 'poppies', lights: 'stars' },
+    } as const;
+    const data = serializeFamilyBackup({ ...state, settings: { ...state.settings, kitchens } }, '2026-12-28T10:00:00.000Z');
+    expect(parseFamilyBackup(data).state.settings.kitchens).toEqual(kitchens);
+  });
+
   it('refuse un JSON étranger ou incomplet', () => {
     expect(() => parseFamilyBackup('{')).toThrow(/JSON valide/);
     expect(() => parseFamilyBackup('{"format":"autre"}')).toThrow(/Les Petites Quêtes/);

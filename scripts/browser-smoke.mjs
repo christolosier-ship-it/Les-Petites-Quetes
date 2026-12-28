@@ -97,6 +97,61 @@ try {
   for (const id of worlds) {
     await page.click(`[data-world-tile="${id}"]`);
     await page.waitForSelector(`[data-world-space="${id}"] .parallax-scene[data-world-id="${id}"]`);
+    if (id === 'world.mouse-house') {
+      await page.waitForSelector('.mouse-kitchen .target-lamp');
+      if (await page.$('[data-dev-scene-tools], .target-bowl')) throw new Error('Cuisine initiale incorrecte.');
+      await page.click('.quest-stepper button:last-child');
+      await page.waitForSelector('.target-bowl');
+      await page.click('.quest-stepper button:first-child');
+      await page.waitForSelector('.target-bowl', { hidden: true });
+      await page.click('.target-lamp');
+      await page.waitForSelector('.kitchen-stage .shower');
+      await page.evaluate(async () => {
+        const files = ['tartine', 'pantry', 'bakery', 'great-oak', 'inside', 'work', 'rooms', 'oak-0', 'oak-1', 'oak-2', 'oak-3'];
+        await Promise.all(files.map(async name => {
+          const image = new Image();
+          image.src = '/book/' + name + '.webp';
+          await image.decode();
+          if (!image.naturalWidth) throw new Error(name);
+        }));
+        for (let count = 1; count <= 150; count++) {
+          document.querySelector('.quest-stepper button:last-child').click();
+          const selector = count === 150 ? '.oak-replay' : count >= 13 ? '[data-goal="' + count + '"]' : '.mouse-kitchen';
+          let loaded = false;
+          for (let retry = 0; retry < 100; retry++) {
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            if (!document.querySelector(selector)) continue;
+            loaded = true;
+            break;
+          }
+          if (!loaded) throw new Error('Découverte absente à ' + count);
+          if (count >= 13 && count < 150) {
+            const room = document.querySelector('.oak-stage').getBoundingClientRect();
+            const prop = document.querySelector(selector).getBoundingClientRect();
+            const x = (prop.left + prop.width / 2 - room.left) / room.width;
+            const y = (prop.top + prop.height / 2 - room.top) / room.height;
+            if (!(prop.width > 0 && prop.height > 0 && x > 0 && x < 1 && y > 0 && y < 1)) {
+              throw new Error('Découverte hors cadre à ' + count);
+            }
+            if (count === 90) {
+              const bed = document.querySelector('[data-goal="90"]');
+              if (Math.abs(prop.width / prop.height - 1) > .02 || prop.height / room.height < .6) {
+                throw new Error('Le lit a perdu ses proportions.');
+              }
+              bed.click();
+              await new Promise(resolve => requestAnimationFrame(resolve));
+              if (bed.getBoundingClientRect().bottom !== prop.bottom) throw new Error('Le lit quitte son appui.');
+            }
+          }
+        }
+        const replay = document.querySelector('.oak-replay');
+        replay.click();
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        if (replay.isConnected) throw new Error('La fête ne redémarre pas.');
+      });
+      await page.click('.quest-stepper button:first-child');
+      await page.waitForSelector('[data-goal="149"]');
+    }
     if (await page.$('iframe')) throw new Error(`Contenu embarqué inattendu dans ${id}.`);
     await clickButton(page, 'Mes univers');
     await page.waitForSelector('.world-tile-grid');

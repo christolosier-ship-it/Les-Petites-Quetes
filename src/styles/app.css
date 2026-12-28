@@ -18,7 +18,7 @@
 .welcome-stats, .filter-row, .button-row, .inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .welcome-stats { margin-top: var(--space-5); color: var(--color-forest-800); font-weight: 800; }
 .welcome-hint, .muted, .compact-list, .field__hint, .field-hint { color: var(--color-muted); }
-.quest-library-grid, .child-quest-grid, .reward-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.quest-library-grid, .child-quest-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
 .quest-template-card { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-3); }
 .quest-template-card img { width: 100%; aspect-ratio: 1; border-radius: var(--radius-sm); object-fit: cover; }
 .category-tag { display: inline-block; margin-bottom: var(--space-2); color: var(--color-forest-600); font-size: 0.76rem; font-weight: 900; text-transform: uppercase; }

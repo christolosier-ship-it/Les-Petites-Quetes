@@ -5,7 +5,6 @@ import { Button } from '../../components/primitives/Button';
 import { findWorldDefinition } from '../../content/world/worldCatalog';
 import type { WorldId } from '../../domain/world/WorldDefinition';
 import { ChildQuestList } from '../../features/daily-quests/ChildQuestList';
-import { TreasurePanel } from '../../features/storybook/TreasurePanel';
 import { WorldView } from '../../features/world-progression/WorldView';
 
 interface ChildWorldSpaceProps {
@@ -17,11 +16,10 @@ interface ChildWorldSpaceProps {
   readonly onJournal: () => void;
 }
 
-type ChildTab = 'world' | 'quests' | 'treasure';
+type ChildTab = 'world' | 'quests';
 const tabs = [
   { id: 'world', label: 'Décor' },
   { id: 'quests', label: 'Mes quêtes' },
-  { id: 'treasure', label: 'Mon trésor' },
 ] as const;
 
 export function ChildWorldSpace({ app, childId, worldId, onHome, onBack, onJournal }: ChildWorldSpaceProps) {
@@ -38,7 +36,6 @@ export function ChildWorldSpace({ app, childId, worldId, onHome, onBack, onJourn
       <div className="workspace-content">
         {tab === 'world' && <WorldView app={app} childId={childId} worldId={worldId} onJournal={onJournal} onBack={onBack} compact />}
         {tab === 'quests' && <ChildQuestList app={app} childId={childId} worldId={worldId} />}
-        {tab === 'treasure' && <TreasurePanel app={app} childId={childId} worldId={worldId} />}
       </div>
     </section>
   );
